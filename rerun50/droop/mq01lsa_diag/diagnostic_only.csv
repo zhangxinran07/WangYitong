@@ -1,0 +1,2 @@
+﻿tag,n,mode,frequency_Hz,damping_pct,phase_deg_A,sigma,tau_s,positive_real,max_real,A_real_gt_0p01,mismatch,questionable
+mq01lsa,52,9,2.85253,14.2129,172.31,-2.5735,0.3886,,3.2e-08,,0,4

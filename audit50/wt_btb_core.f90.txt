@@ -1,0 +1,778 @@
+! =====================================================================
+!  wt_btb_core.f90
+!  1MW 高空风力发电系统（S500 机型，多机等效并联）背靠背一体化核心
+!  纯 Fortran，无 PSS/E 依赖
+!
+!  —— 对齐《高空风能发电系统多时间尺度动态建模与参数辨识》
+!     （杨焌棋 5.30 初稿）第 2/3/4 章 ——
+!
+!  物理链路（机侧 + 直流 + 网侧全在模型内闭环，PCC 无需 swing）：
+!     气动(CT 插值表) -> PMSG(变速) -> 机侧换流器 -> 直流(C_dc+chopper)
+!          -> 网侧换流器(控 V_dc + Q) -> 电流注入 PCC
+!
+!  1MW 等效并联规则（论文 S500 单台 ~20kW，N=50 台并联）：
+!     电压等级不变(反电动势 1600V 线电压峰值)，转速不变(7500rpm)；
+!     阻抗 Rs/Ld/Lq 除以 N，惯量 J 乘以 N，转矩系数 CT 表乘以 N；
+!     额定 1MW，极对数 P=5。
+!     等效参数：Rs=0.002 Ω, Ld=Lq=0.05 mH, psi_f=0.2352 Wb, J=1.0 kg*m2
+!
+!  气动模型（论文 2.2.1，式 2.4/2.5）：
+!     转矩系数 CT 仅与叶尖速比 lambda 有关（定桨距 beta=0），
+!     Tm = CT(lambda) * v^2，lambda = omega_m * R_eff / v
+!     R_eff = R/G 为折算到发电机高速侧的等效半径。
+!     CT 表由论文表 2.3 静态出力反推（12.5 m/s 风速，含“平台特性”）。
+!     传统 Heier 经验 Cp 公式对涵道式 S500 不适用（论文已论证），故弃用。
+!
+!  机侧换流器（论文 2.3 / 3.3）双工况，ICON rect_mode 切换：
+!   rect_mode=1 可控整流(默认)：
+!     MPPT 最优叶尖速比法 omega_ref = lambda_opt * v / R_eff
+!     转速外环 PI(论文 Kp_w/Ki_w) -> iq_ref，电流内环简化为受控电流源
+!     弱磁控制(论文 2.3.3)：omega_e*psi_f > Vdc/sqrt3 时 id_ref<0
+!     Te = 1.5*P*psi_f*iq（表贴式 Ld=Lq），Pe = 1.5*(ud*id+uq*iq)
+!   rect_mode=2 不控整流(二极管平均值模型，论文 3.2)：
+!     Vdc = alpha*V_LLN_peak - 3/pi*omega_e*Ls*Idc   (alpha=1.660)
+!     Te  = 3/sqrt2*beta*P*psi_f*Idc - 3/sqrt6*beta*P*Ls*Idc^2 (beta=0.840)
+!
+!  直流环节（论文 3.3.2 式 3.28 + chopper）：
+!     C_dc * V_dc * dV_dc/dt = Pe - P_gsc - P_chopper
+!     chopper：V_dc 超阈值时按 V_dc^2/R_chop 泄放（平滑过渡，无滞环）
+!
+!  网侧换流器（控 V_dc + Q，论文第 5 章“未来工作”，本模型已实现）：
+!     P_gsc = Kp*(V_dc - V_dc_ref) + Ki*x_pi；dx_pi/dt = V_dc - V_dc_ref
+!     LVRT：PCC 电压低于阈值时限制 P_gsc、注入无功支撑
+!
+!  气动-电气耦合（论文第 4 章，ICON coupling 开关，默认关）：
+!     俯仰角二阶系统(式 4.36)：theta'' + a1*theta' + a2*theta = b0*v^2
+!     等效风速修正(4.4.1)：每偏离来流 10 度，等效风速 +1%
+!
+!  状态 x(9)：omega_m(rad/s), V_dc(V), x_pi(V*s), x_w(rad),
+!             theta(deg), theta_dot(deg/s), iq(A, 电流内环一阶滞后),
+!             z(m, 运行高度，能量分布层次2 状态),
+!             t(s, 仿真时钟，层次3 湍流谐波叠加用)
+!  输出 y(34)：见 btb_eval 末尾注释
+!
+!  能量分布（层次1 + 层次2 + 层次3，2026-11-17/18 加入）：
+!    层次1 风廓线幂律 + 密度随高度：
+!      rho(z) = rho0 - k_rho*z        （线性密度递减，k_rho=1.194e-4）
+!      v(z)   = v_ref * (z/z_ref)^shear （幂律，shear≈1/7）
+!      气动转矩按密度缩放：T_drive = (rho(z)/rho0) * CT(lam) * v(z)^2
+!      （CT 表在标准海平面密度 rho0 下标定）
+!    层次2 高度状态 + 能量密度升降寻优（opt_z=1 时）：
+!      风功率密度 WPD(z) = 1/2*rho(z)*v(z)^3，在 z* 处取极大
+!      z* = 3*shear*rho0 / (k_rho*(1+3*shear))   （dWPD/dz=0，约 3.08 km）
+!      tau_z * dz/dt = z* - z   （高度以时间常数 tau_z 爬升/下降至最优）
+!    层次3 湍流脉动 + Weibull 统计（turb_mode=1 时）：
+!      湍流强度随高度 I(z) = I_ref*(z_ref/z)^(1/7)（IEC 经验衰减）
+!      确定性谐波叠加 v_turb(t)=I(z)*v_mean*sqrt(2/N)*Σ sin(2π f_k t+φ_k)，
+!      频率 f_k 在 [turb_f_min,turb_f_max] 对数等距，脉动 RMS=I(z)*v_mean；
+!      Weibull 风速分布采样（场景生成）在 calibrate_btb.py 侧实现。
+!
+!  符号约定：发电机模式 T_drive>0 驱动、Te>0 制动(发电)、Pe>0 发电
+!             J*d(omega_m)/dt = T_drive - Te - B*omega_m
+! =====================================================================
+module wt_btb_core
+  use iso_fortran_env, only: dp => real64
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+  implicit none
+  private
+  public :: dp, btb_params, btb_valid
+  public :: btb_ct, btb_eval, btb_init
+
+  real(dp), parameter :: PI_DP = 3.14159265358979323846_dp
+  real(dp), parameter :: SQRT2 = 1.4142135623730951_dp
+  real(dp), parameter :: SQRT3 = 1.7320508075688772_dp
+  real(dp), parameter :: SQRT6 = 2.449489742783178_dp
+
+  ! -------------------------------------------------------------------
+  ! S500 气动转矩系数 CT 插值表（论文表 2.3 反推，等效 1MW = 50x 单台）
+  !   lambda 为折算到发电机高速侧的叶尖速比 lambda = omega_m * R_eff / v
+  !   CT 单位为 N*m/(m/s)^2；Tm(发电机侧) = CT * v^2
+  !   数据点：12.5 m/s 风速下，转速 3009.55 ~ 7968.15 rpm
+  !   注意 S500 的 CT*lambda 在最大功率附近为“平台”而非“尖峰”(论文 2.2.1)
+  ! -------------------------------------------------------------------
+  integer,  parameter :: N_CT = 17
+  real(dp), parameter :: LAM_TAB(N_CT) = [ &
+       0.0000_dp, 3.7819_dp, 4.8865_dp, 5.4508_dp, 6.2552_dp, 6.9996_dp, &
+       7.6599_dp, 8.2602_dp, 8.7765_dp, 9.2327_dp, 9.4969_dp, 9.6049_dp, &
+       9.7010_dp, 9.7730_dp, 9.8451_dp, 9.9051_dp, 10.0131_dp]
+  real(dp), parameter :: CT_TAB(N_CT) = [ &
+       0.000_dp, 12.590_dp, 14.617_dp, 13.949_dp, 12.646_dp, 11.631_dp, &
+       10.828_dp, 10.181_dp,  9.582_dp,  9.109_dp,  8.491_dp,  7.916_dp, &
+       7.363_dp,  6.916_dp,  6.514_dp,  6.164_dp,  5.561_dp]
+  ! 最优叶尖速比（CT*lambda 平台中心，功率最大点）
+  real(dp), parameter :: LAMBDA_OPT = 8.75_dp
+
+  ! -------------------------------------------------------------------
+  ! 能量分布层次3：湍流确定性谐波叠加参数（2026-11-18 加入）
+  ! -------------------------------------------------------------------
+  integer,  parameter :: N_TURB = 8
+  ! 确定性相位（固定无理数间距，避免谐波间整比锁定、保证可复现）
+  real(dp), parameter :: TURB_PHASE(N_TURB) = [ &
+       0.000_dp, 1.318_dp, 2.653_dp, 0.727_dp, &
+       2.094_dp, 1.905_dp, 0.436_dp, 3.062_dp]
+
+  ! -------------------------------------------------------------------
+  ! 参数集合：全部 SI 物理单位（1MW 等效尺度，S500 x 50 并联）
+  ! -------------------------------------------------------------------
+  type :: btb_params
+    ! ---- 电机本体（S500 等效 1MW）----
+    real(dp) :: rs      = 0.002_dp      ! 定子电阻          ohm  (0.1/50)
+    real(dp) :: ld      = 5.0e-5_dp     ! d 轴电感          H    (2.5mH/50)
+    real(dp) :: lq      = 5.0e-5_dp     ! q 轴电感          H
+    real(dp) :: psi_f   = 0.2352_dp     ! 永磁磁链          Wb   (不变)
+    real(dp) :: inertia = 1.0_dp        ! 发电机侧惯量      kg*m^2 (0.02x50)
+    real(dp) :: damping = 0.0_dp        ! 阻尼              N*m/(rad/s)
+    integer  :: pole_pairs = 5          ! 极对数
+    integer  :: rect_mode  = 1          ! 1=可控整流 2=不控整流
+    integer  :: coupling   = 0          ! 0=关 1=开(气动-电气耦合)
+    ! ---- 气动 ----
+    real(dp) :: rho0    = 1.225_dp      ! 海平面空气密度(CT 表基准)  kg/m^3
+    real(dp) :: r_eff   = 0.15_dp       ! 折算高速侧等效半径 R/G  m
+    real(dp) :: v_ref   = 7.15_dp       ! 参考高度 z_ref 处风速      m/s
+    ! ---- 能量分布层次1：风廓线幂律 + 密度随高度 ----
+    real(dp) :: z_ref   = 10.0_dp       ! 风廓线参考高度              m
+    real(dp) :: z_op    = 500.0_dp      ! 运行高度(层次1 固定/层次2 初值) m
+    real(dp) :: shear   = 1.0_dp/7.0_dp ! 风切变指数 alpha (幂律)
+    real(dp) :: k_rho   = 1.194e-4_dp   ! 空气密度递减率             kg/m^3/m
+    ! ---- 能量分布层次2：高度寻优 ----
+    real(dp) :: tau_z   = 60.0_dp       ! 垂直运动惯性时间常数        s
+    real(dp) :: z_min   = 10.0_dp       ! 高度下限                   m
+    real(dp) :: z_max   = 8000.0_dp     ! 高度上限                   m
+    integer  :: opt_z    = 0            ! 0=固定高度 1=能量密度升降寻优
+    ! ---- 额定功率限幅（区域3 等效变桨，2026-11-18 加入）----
+    real(dp) :: p_rated     = 1.0e6_dp   ! 额定电磁功率             W
+    real(dp) :: omega_rated = 785.398_dp ! 额定转速(7500rpm=785.4)  rad/s
+    integer  :: pitch_mode  = 0          ! 0=关 1=额定功率限幅(等效变桨)
+    ! ---- 能量分布层次3：湍流脉动（2026-11-18 加入）----
+    integer  :: turb_mode   = 0          ! 0=关 1=开(确定性谐波叠加湍流)
+    real(dp) :: i_ref      = 0.10_dp    ! 参考高度 z_ref 处湍流强度(无量纲)
+    real(dp) :: turb_f_min = 0.05_dp    ! 湍流谱下限频率        Hz
+    real(dp) :: turb_f_max = 1.0_dp     ! 湍流谱上限频率        Hz
+    ! ---- 机侧可控整流控制（论文 2.4.2，标幺折算到 1MW 尺度）----
+    real(dp) :: kp_w    = 10.0_dp       ! 转速外环比例      A/(rad/s)（论文37页 Kp_w=10）
+    real(dp) :: ki_w    = 220.0_dp      ! 转速外环积分      A/(rad/s^2)（论文37页 Ki_w=220）
+    real(dp) :: t_i     = 5.0e-3_dp     ! 电流内环时间常数  s（一阶滞后，论文 2.4.2 <10ms）
+    ! ---- 机侧不控整流可辨识系数（论文 3.2.4 / 3.4.2）----
+    real(dp) :: alpha   = 1.660_dp      ! 整流电压系数      (标幺)
+    real(dp) :: beta    = 0.840_dp      ! 整流转矩系数      (标幺)
+    ! ---- 直流环节 ----
+    real(dp) :: c_dc    = 0.01_dp       ! 直流电容          F
+    real(dp) :: vdc_ref = 2000.0_dp     ! 直流电压参考      V
+    real(dp) :: r_chop  = 4.0_dp        ! chopper 电阻      ohm (1MW@2kV 全泄放)
+    real(dp) :: v_chop_on  = 2200.0_dp  ! chopper 开通阈值  V（1.10 pu）
+    real(dp) :: v_chop_off = 2060.0_dp  ! chopper 关断阈值  V（1.03 pu）
+    ! ---- 网侧换流器（控 V_dc + Q）----
+    real(dp) :: kp_vdc  = 1000.0_dp     ! V_dc PI 比例      W/V
+    real(dp) :: ki_vdc  = 10000.0_dp    ! V_dc PI 积分      W/(V*s)
+    real(dp) :: q_ref   = 0.0_dp        ! 网侧无功参考      var
+    ! ---- LVRT ----
+    real(dp) :: v_lvrt   = 0.90_dp      ! 低压穿越阈值      pu
+    real(dp) :: k_lvrt   = 5.0e5_dp     ! 无功支撑增益      var/pu
+    real(dp) :: p_lvrt_max = 2.0e5_dp   ! 故障期间有功上限  W
+    ! ---- 网侧换流器电流限幅（pu，基于换流器自身额定 MBASE）----
+    real(dp) :: i_max   = 1.1_dp        ! 换流器最大电流  pu
+    ! ---- 气动-电气耦合二阶系统（论文 4.3.3）----
+    real(dp) :: a1      = 0.015779_dp   ! 阻尼项系数        (度/s 单位)
+    real(dp) :: a2      = 0.000749_dp   ! 刚度项系数        (度/s^2 单位)
+    real(dp) :: b0      = -0.000028_dp  ! 风速激励系数
+    real(dp) :: k_veff  = 0.001_dp      ! 等效风速增益      1/度(每偏10度+1%)
+  end type btb_params
+
+contains
+
+  ! -------------------------------------------------------------------
+  logical function btb_valid(p)
+    type(btb_params), intent(in) :: p
+    btb_valid = ieee_is_finite(p%rs) .and. ieee_is_finite(p%ld) .and. &
+         ieee_is_finite(p%lq) .and. ieee_is_finite(p%psi_f) .and. &
+         ieee_is_finite(p%inertia) .and. ieee_is_finite(p%damping) .and. &
+         ieee_is_finite(p%rho0) .and. ieee_is_finite(p%r_eff) .and. &
+         ieee_is_finite(p%v_ref) .and. ieee_is_finite(p%c_dc) .and. &
+         ieee_is_finite(p%vdc_ref) .and. ieee_is_finite(p%r_chop) .and. &
+         ieee_is_finite(p%kp_vdc) .and. ieee_is_finite(p%ki_vdc) .and. &
+         ieee_is_finite(p%z_ref) .and. ieee_is_finite(p%z_op) .and. &
+         ieee_is_finite(p%shear) .and. ieee_is_finite(p%k_rho) .and. &
+         ieee_is_finite(p%tau_z) .and. ieee_is_finite(p%z_min) .and. &
+         ieee_is_finite(p%z_max) .and. ieee_is_finite(p%p_rated) .and. &
+         ieee_is_finite(p%omega_rated) .and. ieee_is_finite(p%i_ref) .and. &
+         ieee_is_finite(p%turb_f_min) .and. ieee_is_finite(p%turb_f_max)
+    if (.not. btb_valid) return
+    btb_valid = p%rs >= 0 .and. p%ld > 0 .and. p%lq > 0 .and. p%psi_f > 0 .and. &
+         p%inertia > 0 .and. p%damping >= 0 .and. p%pole_pairs > 0 .and. &
+         (p%rect_mode == 1 .or. p%rect_mode == 2) .and. &
+         (p%coupling == 0 .or. p%coupling == 1) .and. &
+         (p%opt_z == 0 .or. p%opt_z == 1) .and. &
+         (p%pitch_mode == 0 .or. p%pitch_mode == 1) .and. &
+         (p%turb_mode == 0 .or. p%turb_mode == 1) .and. &
+         p%rho0 > 0 .and. p%r_eff > 0 .and. p%v_ref >= 0 .and. &
+         p%c_dc > 0 .and. p%vdc_ref > 0 .and. p%r_chop > 0 .and. &
+         p%v_chop_on > p%v_chop_off .and. p%v_chop_off > 0 .and. &
+         p%kp_vdc >= 0 .and. p%ki_vdc >= 0 .and. p%i_max > 0 .and. &
+         p%alpha > 0 .and. p%beta > 0 .and. p%t_i > 0 .and. &
+         p%z_ref > 0 .and. p%z_op > 0 .and. p%shear >= 0 .and. &
+         p%k_rho >= 0 .and. p%tau_z > 0 .and. p%z_max > p%z_min .and. &
+         p%z_min > 0 .and. p%p_rated > 0 .and. p%omega_rated > 0 .and. &
+         p%i_ref >= 0 .and. p%turb_f_min > 0 .and. p%turb_f_max > p%turb_f_min
+  end function btb_valid
+
+  ! -------------------------------------------------------------------
+  ! 能量分布层次1：空气密度 rho(z) = rho0 - k_rho*z（线性递减，下限钳位）
+  ! -------------------------------------------------------------------
+  real(dp) function btb_rho(p, z) result(rho)
+    type(btb_params), intent(in) :: p
+    real(dp), intent(in) :: z
+    rho = p%rho0 - p%k_rho * z
+    if (rho < 0.05_dp * p%rho0) rho = 0.05_dp * p%rho0   ! 防非正
+  end function btb_rho
+
+  ! -------------------------------------------------------------------
+  ! 能量分布层次1：风廓线幂律 v(z) = v_ref*(z/z_ref)^shear
+  ! -------------------------------------------------------------------
+  real(dp) function btb_vwind(p, z) result(v)
+    type(btb_params), intent(in) :: p
+    real(dp), intent(in) :: z
+    real(dp) :: zz
+    zz = max(z, tiny(1.0_dp))
+    if (zz <= 0.0_dp) then
+      v = 0.0_dp
+    else
+      v = p%v_ref * (zz / p%z_ref)**p%shear
+    endif
+    if (v < 0.0_dp) v = 0.0_dp
+  end function btb_vwind
+
+  ! -------------------------------------------------------------------
+  ! 能量分布：风功率密度 WPD(z) = 1/2*rho(z)*v(z)^3   [W/m^2]
+  ! -------------------------------------------------------------------
+  real(dp) function btb_wpd(p, z) result(wpd)
+    type(btb_params), intent(in) :: p
+    real(dp), intent(in) :: z
+    wpd = 0.5_dp * btb_rho(p, z) * btb_vwind(p, z)**3
+  end function btb_wpd
+
+  ! -------------------------------------------------------------------
+  ! 能量分布层次3：湍流强度随高度衰减  I(z) = I_ref*(z_ref/z)^(1/7)
+  !   （IEC 61400-1 经验式：大气边界层内湍流强度按 -1/7 幂律随高度衰减）
+  ! -------------------------------------------------------------------
+  real(dp) function btb_turb_i(p, z) result(i_z)
+    type(btb_params), intent(in) :: p
+    real(dp), intent(in) :: z
+    real(dp) :: zz
+    zz = max(z, tiny(1.0_dp))
+    i_z = p%i_ref * (p%z_ref / zz)**(1.0_dp/7.0_dp)
+    if (.not. ieee_is_finite(i_z)) i_z = 0.0_dp
+  end function btb_turb_i
+
+  ! -------------------------------------------------------------------
+  ! 能量分布层次3：确定性谐波叠加湍流脉动（零均值，标准差 = I(z)*v_mean）
+  !   v_turb(t) = I(z)*v_mean*sqrt(2/N)*Σ_k sin(2π f_k t + φ_k)
+  !   频率 f_k 在 [turb_f_min, turb_f_max] 对数等距，相位 φ_k 固定，
+  !   幅值均匀 sqrt(2/N)，故 Σ a_k²/2 = I(z)² -> 脉动 RMS = I(z)*v_mean。
+  !   （确定性版本，便于复现；如需 Kaimal 谱形加权可在幅值上再乘谱因子）
+  ! -------------------------------------------------------------------
+  subroutine btb_turb(p, z, v_mean, t, v_turb, i_z)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: z, v_mean, t
+    real(dp), intent(out) :: v_turb, i_z
+    real(dp) :: f_k, fspan, amp, s
+    integer  :: k
+    v_turb = 0.0_dp
+    i_z = btb_turb_i(p, z)
+    if (p%turb_mode /= 1) return
+    if (.not. ieee_is_finite(t)) return
+    fspan = p%turb_f_max / p%turb_f_min
+    s = 0.0_dp
+    do k = 1, N_TURB
+      if (N_TURB == 1) then
+        f_k = p%turb_f_min
+      else
+        f_k = p%turb_f_min * fspan**(real(k-1, dp)/real(N_TURB-1, dp))
+      endif
+      s = s + sin(2.0_dp*PI_DP*f_k*t + TURB_PHASE(k))
+    enddo
+    amp = i_z * v_mean * sqrt(2.0_dp / real(N_TURB, dp))
+    v_turb = amp * s
+  end subroutine btb_turb
+
+  ! -------------------------------------------------------------------
+  ! 能量分布层次2：WPD 最优高度 z*（dWPD/dz=0 的解析解）
+  !   WPD(z)=1/2*(rho0-k_rho*z)*v_ref^3*(z/z_ref)^(3*shear)
+  !   => z* = 3*shear*rho0 / (k_rho*(1+3*shear))  ≈ 3.08 km
+  ! -------------------------------------------------------------------
+  real(dp) function btb_zstar(p) result(zs)
+    type(btb_params), intent(in) :: p
+    real(dp) :: den
+    den = p%k_rho * (1.0_dp + 3.0_dp * p%shear)
+    if (den <= tiny(1.0_dp)) then
+      zs = p%z_op
+    else
+      zs = 3.0_dp * p%shear * p%rho0 / den
+    endif
+  end function btb_zstar
+
+  ! -------------------------------------------------------------------
+  ! 转矩系数 CT 线性插值（论文 2.2.1，式 2.4/2.5）
+  !   lambda 超出表范围时外推：lambda<0 -> 0，lambda>max -> 边界值
+  ! -------------------------------------------------------------------
+  real(dp) function btb_ct(lam) result(ct)
+    real(dp), intent(in) :: lam
+    integer :: i
+    real(dp) :: w
+    ct = 0.0_dp
+    if (.not. ieee_is_finite(lam)) return
+    if (lam <= LAM_TAB(1)) then
+      ct = 0.0_dp
+      return
+    endif
+    if (lam >= LAM_TAB(N_CT)) then
+      ct = CT_TAB(N_CT)
+      return
+    endif
+    do i = 1, N_CT - 1
+      if (lam >= LAM_TAB(i) .and. lam <= LAM_TAB(i+1)) then
+        w = (lam - LAM_TAB(i)) / (LAM_TAB(i+1) - LAM_TAB(i))
+        ct = CT_TAB(i) + w * (CT_TAB(i+1) - CT_TAB(i))
+        return
+      endif
+    end do
+    ct = CT_TAB(N_CT)
+  end function btb_ct
+
+  ! -------------------------------------------------------------------
+  ! 气动：给定发电机侧转速 omega_m、等效风速 v_eff 与空气密度 rho，
+  !       返回驱动转矩 T_drive、叶尖速比 lam、转矩系数 ct
+  !   T_drive(发电机侧) = (rho/rho0) * CT(lam) * v_eff^2，lam = omega_m*R_eff/v_eff
+  !   （CT 表在标准海平面密度 rho0 下标定，按当前密度 rho 缩放）
+  ! -------------------------------------------------------------------
+  subroutine btb_aero(p, omega_m, v_eff, rho, t_drive, lam, ct, ierr)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: omega_m, v_eff, rho
+    real(dp), intent(out) :: t_drive, lam, ct
+    integer,  intent(out) :: ierr
+    t_drive = 0.0_dp; lam = 0.0_dp; ct = 0.0_dp; ierr = 1
+    if (.not. ieee_is_finite(omega_m) .or. omega_m < 0.0_dp) return
+    if (.not. ieee_is_finite(v_eff) .or. v_eff < 0.0_dp) return
+    if (.not. ieee_is_finite(rho) .or. rho <= 0.0_dp) return
+    if (v_eff <= tiny(1.0_dp) .or. omega_m <= tiny(1.0_dp)) then
+      ierr = 0; return
+    endif
+    lam = omega_m * p%r_eff / v_eff
+    ! CT 表为 1MW(50 台 S500 等效)基准；并联放大到 n_units 台时 CT 线性放大，
+    ! 缩放系数 = 额定功率放大系数 p_rated/1e6（标定脚本严格保证 p_rated=1e6*k，
+    ! k=n_units/50）。Rs/Ld/Lq 已由标定脚本 ÷k、惯量 ×k，此处只补 CT ×k。
+    ct  = btb_ct(lam) * (p%p_rated / 1.0e6_dp)
+    t_drive = (rho / p%rho0) * ct * v_eff**2
+    ierr = 0
+  end subroutine btb_aero
+
+  ! -------------------------------------------------------------------
+  ! 机侧电气 — 可控整流（论文 2.3.3 + 3.3.1 机电暂态简化）
+  !   MPPT 最优叶尖速比法给出 omega_ref；转速外环 PI 给出 iq_ref；
+  !   电流内环简化为受控电流源 iq=iq_ref（时间常数 <10ms 忽略）；
+  !   弱磁：omega_e*psi_f > Vdc/sqrt3 时 id_ref<0 降磁链。
+  !   输入 x_w(转速环积分), omega_m, vdc；返回 id/iq/ud/uq/Te/Pe/Pcu/we
+  ! -------------------------------------------------------------------
+  subroutine btb_machine_ctrl(p, omega_m, vdc, x_w, iq, v_eff, &
+                              id, iq_ref, id_ref, omega_ref, &
+                              ud, uq, te, pe, pcu, we, ierr)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: omega_m, vdc, x_w, iq, v_eff
+    real(dp), intent(out) :: id, iq_ref, id_ref, omega_ref
+    real(dp), intent(out) :: ud, uq, te, pe, pcu, we
+    integer,  intent(out) :: ierr
+    real(dp) :: e_omega, v_ph_max
+
+    id = 0.0_dp; iq_ref = 0.0_dp; id_ref = 0.0_dp
+    omega_ref = 0.0_dp
+    ud = 0.0_dp; uq = 0.0_dp; te = 0.0_dp; pe = 0.0_dp; pcu = 0.0_dp
+    we = 0.0_dp; ierr = 1
+    if (.not. btb_valid(p)) return
+    if (.not. ieee_is_finite(omega_m) .or. omega_m < 0.0_dp) return
+    if (.not. ieee_is_finite(vdc) .or. vdc <= 0.0_dp) return
+    if (.not. ieee_is_finite(iq)) return
+    if (.not. ieee_is_finite(v_eff) .or. v_eff < 0.0_dp) return
+
+    we = p%pole_pairs * omega_m
+
+    ! ---- MPPT：最优叶尖速比法（论文 2.3.1.1）----
+    omega_ref = LAMBDA_OPT * v_eff / p%r_eff
+    ! 额定转速上限（区域3：风速超额定后转速锁定在额定值）
+    if (p%pitch_mode == 1 .and. omega_ref > p%omega_rated) omega_ref = p%omega_rated
+
+    ! ---- 转速外环 PI（论文 2.4.2：Kp_w/Ki_w 标幺折算 1MW）----
+    !   符号约定：转速偏高(omega_m > omega_ref)时需增大电磁制动转矩 iq，
+    !   故误差取 omega_m - omega_ref（负反馈），否则正反馈发散。
+    e_omega = omega_m - omega_ref
+    iq_ref = p%kp_w * e_omega + p%ki_w * x_w
+
+    ! ---- 弱磁控制（论文 2.3.3，式 2.28 过调制判据）----
+    !   SVPWM 线性区上限：相电压峰值 V_ph_max = Vdc/sqrt3
+    v_ph_max = vdc / SQRT3
+    if (we * p%psi_f > v_ph_max) then
+      ! 降磁链使反电动势回到线性区边界：psi_f + Ld*id = Vdc/(sqrt3*we)
+      id_ref = (v_ph_max - we * p%psi_f) / (we * p%ld)
+      if (id_ref > 0.0_dp) id_ref = 0.0_dp
+    else
+      id_ref = 0.0_dp
+    endif
+
+    ! ---- 电流内环：id 仍为受控电流源，iq 为一阶滞后状态（导数见 btb_eval）----
+    id = id_ref
+
+    ! ---- dq 电压方程（论文 2.3.3 前馈解耦后的稳态）----
+    ud = p%rs*id - we*p%lq*iq
+    uq = p%rs*iq + we*p%ld*id + we*p%psi_f
+
+    ! ---- 电磁转矩（表贴式 Ld=Lq，论文 2.21）----
+    te = 1.5_dp * p%pole_pairs * (p%psi_f*iq + (p%ld - p%lq)*id*iq)
+    ! ---- 电磁功率（发出为正）----
+    pe  = 1.5_dp * (ud*id + uq*iq)
+    pcu = 1.5_dp * p%rs * (id**2 + iq**2)
+    ierr = 0
+  end subroutine btb_machine_ctrl
+
+  ! -------------------------------------------------------------------
+  ! 机侧电气 — 不控整流（二极管平均值模型，论文 3.2.2/3.2.3）
+  !   Vdc = alpha*V_LLN_peak - 3/pi*omega_e*Ls*Idc   (式 3.22)
+  !   Te  = 3/sqrt2*beta*P*psi_f*Idc - 3/sqrt6*beta*P*Ls*Idc^2 (式 3.23)
+  !   给定 omega_m 与 vdc 反解 Idc（二极管截止时 Idc=0），再求 Te/Pe
+  ! -------------------------------------------------------------------
+  subroutine btb_machine_diode(p, omega_m, vdc, idc, te, pe, we, ierr)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: omega_m, vdc
+    real(dp), intent(out) :: idc, te, pe, we
+    integer,  intent(out) :: ierr
+    real(dp) :: v_lln_peak, denom
+
+    idc = 0.0_dp; te = 0.0_dp; pe = 0.0_dp; we = 0.0_dp; ierr = 1
+    if (.not. btb_valid(p)) return
+    if (.not. ieee_is_finite(omega_m) .or. omega_m < 0.0_dp) return
+    if (.not. ieee_is_finite(vdc) .or. vdc <= 0.0_dp) return
+
+    we = p%pole_pairs * omega_m
+    v_lln_peak = we * p%psi_f          ! 相电压峰值 = omega_e * psi_f
+    ! Vdc = alpha*V_LLN_peak - 3/pi*omega_e*Ls*Idc  -> 反解 Idc
+    denom = (3.0_dp / PI_DP) * we * p%ld
+    if (denom > 1.0e-12_dp) then
+      idc = (p%alpha * v_lln_peak - vdc) / denom
+    else
+      idc = 0.0_dp
+    endif
+    if (idc < 0.0_dp) idc = 0.0_dp      ! 二极管截止
+
+    ! 电磁转矩（式 3.23，制动/发电为正）
+    te = (3.0_dp / SQRT2) * p%beta * p%pole_pairs * p%psi_f * idc &
+       - (3.0_dp / SQRT6) * p%beta * p%pole_pairs * p%ld * idc**2
+    if (te < 0.0_dp) te = 0.0_dp
+    pe = vdc * idc                       ! 机侧送入直流的功率
+    ierr = 0
+  end subroutine btb_machine_diode
+
+  ! -------------------------------------------------------------------
+  ! 单步求值：给定状态 x 与并网点电压幅值 v_pcc_pu，计算导数 dx 与输出 y
+  !   x(1)=omega_m rad/s, x(2)=V_dc V, x(3)=x_pi V*s, x(4)=x_w rad,
+  !   x(5)=theta deg, x(6)=theta_dot deg/s, x(7)=iq A, x(8)=z m(运行高度),
+  !   x(9)=t s(仿真时钟，层次3 湍流谐波叠加用)
+  !   y(34)：y(1..13) 物理量, y(14..18) 占位, y(19..25) 控制/耦合量,
+  !           y(26..30) 能量分布量(rho,v_geo,z,z_star,WPD),
+  !           y(31..32) 限幅量(k_pitch,P_aero_raw), y(33..34) 湍流量(v_turb,I_z)
+  ! -------------------------------------------------------------------
+  subroutine btb_eval(p, x, v_pcc_pu, dx, y, ierr)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: x(9), v_pcc_pu
+    real(dp), intent(out) :: dx(9), y(34)
+    integer,  intent(out) :: ierr
+    real(dp) :: omega_m, vdc, x_pi, x_w, theta, theta_dot
+    real(dp) :: id, iq, id_ref, iq_ref, omega_ref, ud, uq, te, pe, pcu, we
+    real(dp) :: idc
+    real(dp) :: t_drive, lam, ct
+    real(dp) :: v_eff, v_geo, rho, z_use, z_star, wpd
+    real(dp) :: v_turb, i_z, t
+    real(dp) :: p_gsc, q_gsc, p_chop, frac, e_vdc
+    real(dp) :: p_aero, p_aero_raw, k_pitch, residual
+
+    dx = 0.0_dp; y = 0.0_dp; ierr = 1
+    if (.not. btb_valid(p)) return
+    if (.not. all(ieee_is_finite(x))) return
+    if (.not. ieee_is_finite(v_pcc_pu)) return
+
+    omega_m = x(1); vdc = x(2); x_pi = x(3); x_w = x(4)
+    theta = x(5); theta_dot = x(6); iq = x(7); z_use = x(8); t = x(9)
+    if (omega_m < 0.0_dp) return
+    if (vdc <= 0.0_dp) return
+
+    ! ---- 运行高度钳位（层次2 状态，防越界）----
+    if (z_use < p%z_min) z_use = p%z_min
+    if (z_use > p%z_max) z_use = p%z_max
+
+    ! ---- 能量分布层次1：当前高度的密度与几何风速 ----
+    rho   = btb_rho(p, z_use)
+    v_geo = btb_vwind(p, z_use)
+
+    ! ---- 能量分布层次3：确定性谐波叠加湍流脉动（叠加到几何平均风）----
+    call btb_turb(p, z_use, v_geo, t, v_turb, i_z)
+    v_eff = v_geo + v_turb
+    if (v_eff < 0.0_dp) v_eff = 0.0_dp
+
+    ! ---- 气动-电气耦合：等效风速（论文 4.4.1，俯仰角修正）----
+    if (p%coupling == 1) then
+      v_eff = v_eff * (1.0_dp + p%k_veff * theta)
+      if (v_eff < 0.0_dp) v_eff = 0.0_dp
+    endif
+
+    ! ---- 气动 ----
+    call btb_aero(p, omega_m, v_eff, rho, t_drive, lam, ct, ierr)
+    if (ierr /= 0) return
+    p_aero_raw = t_drive * omega_m
+    p_aero = p_aero_raw
+    k_pitch = 1.0_dp
+    ! ---- 额定功率限幅（区域3 等效变桨，仅可控整流 MPPT 工况）----
+    !   风速超额定：等效增大桨距角、降低 Cp，把捕获功率钳在额定。
+    !   用转矩削减系数 k_pitch=P_rated/P_aero_raw 代替变桨角（无需 Cp-λ-β 曲面），
+    !   稳态等价：转速环仍控 ω→min(ω_opt,ω_rated)，电磁转矩自动=P_rated/ω。
+    if (p%rect_mode == 1 .and. p%pitch_mode == 1 .and. p_aero_raw > p%p_rated) then
+      k_pitch = p%p_rated / p_aero_raw
+      t_drive = t_drive * k_pitch
+      p_aero = p%p_rated
+    endif
+
+    ! ---- 机侧电气（按工况分支）----
+    if (p%rect_mode == 1) then
+      call btb_machine_ctrl(p, omega_m, vdc, x_w, iq, v_eff, &
+                            id, iq_ref, id_ref, omega_ref, &
+                            ud, uq, te, pe, pcu, we, ierr)
+      if (ierr /= 0) return
+      idc = 0.0_dp
+      ! 电流内环一阶滞后：实际 iq 跟踪转速环给出的 iq_ref
+      dx(7) = (iq_ref - iq) / p%t_i
+    else
+      call btb_machine_diode(p, omega_m, vdc, idc, te, pe, we, ierr)
+      if (ierr /= 0) return
+      id = 0.0_dp; iq = 0.0_dp; id_ref = 0.0_dp; iq_ref = 0.0_dp
+      omega_ref = 0.0_dp; pcu = 0.0_dp
+      dx(7) = 0.0_dp
+    endif
+
+    ! ---- 机械方程：J*d(omega_m)/dt = T_drive - Te - B*omega_m ----
+    dx(1) = (t_drive - te - p%damping*omega_m) / p%inertia
+
+    ! ---- 转速外环积分（仅可控整流）----
+    if (p%rect_mode == 1) then
+      dx(4) = omega_m - omega_ref
+    else
+      dx(4) = 0.0_dp
+    endif
+
+    ! ---- chopper（平滑过渡，无滞环）----
+    frac = (vdc - p%v_chop_off) / (p%v_chop_on - p%v_chop_off)
+    if (frac < 0.0_dp) frac = 0.0_dp
+    if (frac > 1.0_dp) frac = 1.0_dp
+    p_chop = vdc**2 / p%r_chop * frac
+
+    ! ---- 网侧换流器（控 V_dc + Q）----
+    e_vdc = vdc - p%vdc_ref
+    p_gsc = p%kp_vdc * e_vdc + p%ki_vdc * x_pi
+    q_gsc = p%q_ref
+    ! LVRT：并网点电压跌落
+    if (v_pcc_pu < p%v_lvrt) then
+      p_gsc = min(p_gsc, p%p_lvrt_max * (v_pcc_pu / p%v_lvrt))
+      q_gsc = p%q_ref + p%k_lvrt * (p%v_lvrt - v_pcc_pu)
+    endif
+
+    ! ---- 直流电压 + 网侧 PI 积分导数 ----
+    dx(2) = (pe - p_gsc - p_chop) / (p%c_dc * vdc)
+    dx(3) = e_vdc
+
+    ! ---- 气动-电气耦合二阶系统（论文 4.3.3 式 4.36）----
+    if (p%coupling == 1) then
+      dx(5) = theta_dot
+      dx(6) = p%b0 * v_geo**2 - p%a1 * theta_dot - p%a2 * theta
+    else
+      dx(5) = 0.0_dp
+      dx(6) = 0.0_dp
+    endif
+
+    ! ---- 能量分布层次2：高度寻优（能量密度 WPD 最大化 + 垂直惯性）----
+    z_star = btb_zstar(p)
+    if (z_star < p%z_min) z_star = p%z_min
+    if (z_star > p%z_max) z_star = p%z_max
+    if (p%opt_z == 1) then
+      dx(8) = (z_star - z_use) / p%tau_z
+      ! 边界钳位：到达上下限且继续越界则停
+      if (z_use <= p%z_min .and. dx(8) < 0.0_dp) dx(8) = 0.0_dp
+      if (z_use >= p%z_max .and. dx(8) > 0.0_dp) dx(8) = 0.0_dp
+    else
+      dx(8) = 0.0_dp
+    endif
+
+    ! ---- 时间状态（仿真时钟，供层次3 湍流谐波叠加使用）----
+    dx(9) = 1.0_dp
+
+    ! ---- 输出 y(34) ----
+    ! 功率平衡残差（机械输入 - 电气输出 - 损耗 - 动能变化）
+    residual = p_aero - pe - pcu - p%damping*omega_m**2 - p%inertia*omega_m*dx(1)
+    wpd = btb_wpd(p, z_use)
+    y = [id, iq, te, pe, pcu, t_drive, lam, p_aero, &
+         p_gsc, q_gsc, p_chop, we/(2.0_dp*PI_DP), residual, &
+         0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp, 0.0_dp, &
+         omega_ref, id_ref, iq_ref, idc, theta, v_eff, ct, &
+         rho, v_geo, z_use, z_star, wpd, &
+         k_pitch, p_aero_raw, &
+         v_turb, i_z]
+    ierr = 0
+  end subroutine btb_eval
+
+  ! -------------------------------------------------------------------
+  ! 初始化：求稳态 x(8)
+  !   可控整流：omega_m = omega_ref = lambda_opt*v/R_eff（MPPT 稳态），
+  !     机械平衡 T_drive = Te + B*omega_m，iq 由 Te 反推，x_w = iq/Ki_w，
+  !     直流 V_dc=V_dc_ref，x_pi = Pe/Ki_vdc。
+  !   不控整流：网侧控 V_dc=V_dc_ref，Idc 由整流特性反解，Te=f(Idc)，
+  !     Newton 求解机械平衡 omega_m。
+  !   diagnostics(4)：(1) 转矩残差 (2) Pe(MW) (3) omega_m (4) T_drive
+  ! -------------------------------------------------------------------
+  subroutine btb_init(p, v_pcc_pu, x, diagnostics, ierr)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: v_pcc_pu
+    real(dp), intent(out) :: x(9)
+    real(dp), intent(out), optional :: diagnostics(4)
+    integer,  intent(out) :: ierr
+    real(dp) :: omega_m, t_drive, lam, ct
+    real(dp) :: id, iq, ud, uq, te, pe, pcu, we, v_ph_max
+    real(dp) :: idc
+    real(dp) :: f, fp, om_p, eps, om_cond, delta, maxstep
+    real(dp) :: z0, rho, v_geo
+    integer  :: iter, ierr2
+
+    x = 0.0_dp; ierr = 1
+    if (present(diagnostics)) diagnostics = 0.0_dp
+    if (.not. btb_valid(p)) return
+    if (.not. ieee_is_finite(v_pcc_pu)) return
+
+    ! ---- 能量分布层次1：运行高度 -> 密度与几何风速 ----
+    z0 = p%z_op
+    if (z0 < p%z_min) z0 = p%z_min
+    if (z0 > p%z_max) z0 = p%z_max
+    rho   = btb_rho(p, z0)
+    v_geo = btb_vwind(p, z0)
+
+    eps = 1.0e-4_dp
+
+    if (p%rect_mode == 1) then
+      ! ---- 可控整流：MPPT 稳态 omega_m = omega_ref（含额定转速上限）----
+      omega_m = LAMBDA_OPT * v_geo / p%r_eff
+      if (p%pitch_mode == 1 .and. omega_m > p%omega_rated) omega_m = p%omega_rated
+      if (omega_m <= tiny(1.0_dp)) return
+      call btb_aero(p, omega_m, v_geo, rho, t_drive, lam, ct, ierr2)
+      if (ierr2 /= 0) return
+      ! 额定功率限幅（区域3 等效变桨，与 btb_eval 一致）
+      if (p%pitch_mode == 1 .and. t_drive*omega_m > p%p_rated) then
+        t_drive = t_drive * (p%p_rated / (t_drive*omega_m))
+      endif
+      we = p%pole_pairs * omega_m
+      ! 机械平衡 -> Te = T_drive - B*omega_m
+      te = t_drive - p%damping*omega_m
+      ! iq = Te/(1.5*P*psi_f)
+      iq = te / (1.5_dp * p%pole_pairs * p%psi_f)
+      ! 弱磁 id（论文 2.3.3）
+      v_ph_max = p%vdc_ref / SQRT3
+      if (we * p%psi_f > v_ph_max) then
+        id = (v_ph_max - we * p%psi_f) / (we * p%ld)
+        if (id > 0.0_dp) id = 0.0_dp
+      else
+        id = 0.0_dp
+      endif
+      ! 电气量评估
+      call btb_machine_ctrl_at(p, omega_m, id, iq, ud, uq, te, pe, pcu, we, ierr2)
+      if (ierr2 /= 0) return
+      ! 转速环积分稳态：iq = Kp_w*0 + Ki_w*x_w -> x_w = iq/Ki_w
+      x(1) = omega_m
+      x(2) = p%vdc_ref
+      x(3) = pe / p%ki_vdc
+      x(4) = iq / p%ki_w
+      x(5) = 0.0_dp
+      x(6) = 0.0_dp
+      x(7) = iq
+      x(8) = z0
+      f = t_drive - te - p%damping*omega_m
+      if (present(diagnostics)) then
+        diagnostics(1) = f
+        diagnostics(2) = pe / 1.0e6_dp
+        diagnostics(3) = omega_m
+        diagnostics(4) = t_drive
+      endif
+      ierr = 0
+      return
+    else
+      ! ---- 不控整流：Newton 求解机械平衡（从 MPPT 转速出发，确保二极管导通）----
+      omega_m = LAMBDA_OPT * v_geo / p%r_eff
+      om_cond = p%vdc_ref / (p%alpha * p%pole_pairs * p%psi_f)  ! 二极管导通阈值
+      if (omega_m < om_cond) omega_m = om_cond * 1.01_dp
+      do iter = 1, 60
+        call btb_aero(p, omega_m, v_geo, rho, t_drive, lam, ct, ierr2)
+        if (ierr2 /= 0) return
+        call btb_machine_diode(p, omega_m, p%vdc_ref, idc, te, pe, we, ierr2)
+        if (ierr2 /= 0) return
+        f = t_drive - te - p%damping*omega_m
+        if (abs(f) < 1.0e-6_dp) exit
+        om_p = omega_m + max(eps, 1.0e-6_dp*omega_m)
+        call btb_aero(p, om_p, v_geo, rho, t_drive, lam, ct, ierr2)
+        if (ierr2 /= 0) return
+        call btb_machine_diode(p, om_p, p%vdc_ref, idc, te, pe, we, ierr2)
+        if (ierr2 /= 0) return
+        fp = (t_drive - te - p%damping*om_p - f) / (om_p - omega_m)
+        if (abs(fp) < 1.0e-12_dp) exit
+        delta = f / fp
+        maxstep = 0.5_dp * omega_m                 ! 限步，防止过冲跌回非导通区
+        if (abs(delta) > maxstep) delta = sign(maxstep, delta)
+        omega_m = omega_m - delta
+        if (omega_m < om_cond) omega_m = om_cond * 1.01_dp
+      end do
+      call btb_aero(p, omega_m, v_geo, rho, t_drive, lam, ct, ierr2)
+      if (ierr2 /= 0) return
+      call btb_machine_diode(p, omega_m, p%vdc_ref, idc, te, pe, we, ierr2)
+      if (ierr2 /= 0) return
+      f = t_drive - te - p%damping*omega_m
+      if (abs(f) > 1.0e-4_dp .or. idc <= 0.0_dp) then
+        ierr = 7; return
+      endif
+      x(1) = omega_m
+      x(2) = p%vdc_ref
+      x(3) = pe / p%ki_vdc
+      x(4) = 0.0_dp
+      x(5) = 0.0_dp
+      x(6) = 0.0_dp
+      x(7) = 0.0_dp
+      x(8) = z0
+      if (present(diagnostics)) then
+        diagnostics(1) = f
+        diagnostics(2) = pe / 1.0e6_dp
+        diagnostics(3) = omega_m
+        diagnostics(4) = t_drive
+      endif
+      ierr = 0
+      return
+    endif
+  end subroutine btb_init
+
+  ! -------------------------------------------------------------------
+  ! 可控整流电气量直接求值（给定 id/iq，用于初始化，避免转速环干扰）
+  ! -------------------------------------------------------------------
+  subroutine btb_machine_ctrl_at(p, omega_m, id, iq, ud, uq, te, pe, pcu, we, ierr)
+    type(btb_params), intent(in)  :: p
+    real(dp), intent(in)  :: omega_m, id, iq
+    real(dp), intent(out) :: ud, uq, te, pe, pcu, we
+    integer,  intent(out) :: ierr
+    ud = 0.0_dp; uq = 0.0_dp; te = 0.0_dp; pe = 0.0_dp; pcu = 0.0_dp
+    we = 0.0_dp; ierr = 1
+    if (.not. btb_valid(p)) return
+    we = p%pole_pairs * omega_m
+    ud = p%rs*id - we*p%lq*iq
+    uq = p%rs*iq + we*p%ld*id + we*p%psi_f
+    te = 1.5_dp * p%pole_pairs * (p%psi_f*iq + (p%ld - p%lq)*id*iq)
+    pe = 1.5_dp * (ud*id + uq*iq)
+    pcu = 1.5_dp * p%rs * (id**2 + iq**2)
+    ierr = 0
+  end subroutine btb_machine_ctrl_at
+
+end module wt_btb_core

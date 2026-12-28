@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "pair0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.25,
+      "Xdpp": 0.2
+    },
+    "diesel_zx": 0.2
+  },
+  {
+    "tag": "pair1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.23,
+      "Xdpp": 0.18
+    },
+    "diesel_zx": 0.18
+  },
+  {
+    "tag": "pair2",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.27,
+      "Xdpp": 0.22
+    },
+    "diesel_zx": 0.22
+  },
+  {
+    "tag": "pair3",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.23,
+      "Xdpp": 0.2
+    },
+    "diesel_zx": 0.2
+  },
+  {
+    "tag": "pair4",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.27,
+      "Xdpp": 0.2
+    },
+    "diesel_zx": 0.2
+  },
+  {
+    "tag": "pair5",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.25,
+      "Xdpp": 0.18
+    },
+    "diesel_zx": 0.18
+  },
+  {
+    "tag": "pair6",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.25,
+      "Xdpp": 0.22
+    },
+    "diesel_zx": 0.22
+  },
+  {
+    "tag": "pair7",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.24,
+      "Xdpp": 0.21
+    },
+    "diesel_zx": 0.21
+  },
+  {
+    "tag": "pair8",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.26,
+      "Xdpp": 0.19
+    },
+    "diesel_zx": 0.19
+  }
+]

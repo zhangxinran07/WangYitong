@@ -1,0 +1,2 @@
+﻿tag,n,mode,frequency_Hz,damping_pct,phase_deg_A,sigma,tau_s,positive_real,max_real,A_real_gt_0p01,mismatch,questionable
+legacy,52,9,2.87084,13.6287,178.25,-2.4815,0.403,51=0.00011121,0.036892,,0,3

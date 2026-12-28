@@ -1,0 +1,458 @@
+[
+  {
+    "tag": "control",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {}
+  },
+  {
+    "tag": "Tdo10",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tdo1": 2.4
+    }
+  },
+  {
+    "tag": "Tdo11",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tdo1": 3.6
+    }
+  },
+  {
+    "tag": "Tdo0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tdo": 0.04
+    }
+  },
+  {
+    "tag": "Tdo1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tdo": 0.06
+    }
+  },
+  {
+    "tag": "Tqo0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tqo": 0.04
+    }
+  },
+  {
+    "tag": "Tqo1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tqo": 0.06
+    }
+  },
+  {
+    "tag": "H0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "H": 1.2
+    }
+  },
+  {
+    "tag": "H1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "H": 1.8
+    }
+  },
+  {
+    "tag": "D0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "D": 0.4
+    }
+  },
+  {
+    "tag": "D1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "D": 0.6
+    }
+  },
+  {
+    "tag": "Xd0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xd": 1.71
+    }
+  },
+  {
+    "tag": "Xd1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xd": 2.16
+    }
+  },
+  {
+    "tag": "Xq0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xq": 1.36
+    }
+  },
+  {
+    "tag": "Xq1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xq": 1.78
+    }
+  },
+  {
+    "tag": "Xdp0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.225
+    }
+  },
+  {
+    "tag": "Xdp1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdp": 0.3
+    }
+  },
+  {
+    "tag": "Xdpp0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdpp": 0.16
+    },
+    "diesel_zx": 0.16
+  },
+  {
+    "tag": "Xdpp1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xdpp": 0.22
+    },
+    "diesel_zx": 0.22
+  },
+  {
+    "tag": "Xl0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xl": 0.096
+    }
+  },
+  {
+    "tag": "Xl1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Xl": 0.144
+    }
+  },
+  {
+    "tag": "S100",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "S10": 0.08
+    }
+  },
+  {
+    "tag": "S101",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "S10": 0.12
+    }
+  },
+  {
+    "tag": "S120",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "S12": 0.24
+    }
+  },
+  {
+    "tag": "S121",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "S12": 0.36
+    }
+  },
+  {
+    "tag": "ratio0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "ratio": 0.08
+    }
+  },
+  {
+    "tag": "ratio1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "ratio": 0.12
+    }
+  },
+  {
+    "tag": "TB0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "TB": 8
+    }
+  },
+  {
+    "tag": "TB1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "TB": 12
+    }
+  },
+  {
+    "tag": "Ka0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Ka": 80
+    }
+  },
+  {
+    "tag": "Ka1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Ka": 120
+    }
+  },
+  {
+    "tag": "TE0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "TE": 0.08
+    }
+  },
+  {
+    "tag": "TE1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "TE": 0.12
+    }
+  },
+  {
+    "tag": "Emin0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Emin": -0.2
+    }
+  },
+  {
+    "tag": "Emin1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Emin": 0.2
+    }
+  },
+  {
+    "tag": "Emax0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Emax": 3.2
+    }
+  },
+  {
+    "tag": "Emax1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Emax": 4.8
+    }
+  },
+  {
+    "tag": "T10",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T1": 0.016
+    }
+  },
+  {
+    "tag": "T11",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T1": 0.024
+    }
+  },
+  {
+    "tag": "T20",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T2": 0.016
+    }
+  },
+  {
+    "tag": "T21",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T2": 0.024
+    }
+  },
+  {
+    "tag": "T30",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T3": 0.12
+    }
+  },
+  {
+    "tag": "T31",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T3": 0.18
+    }
+  },
+  {
+    "tag": "Kgov0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Kgov": 4
+    }
+  },
+  {
+    "tag": "Kgov1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Kgov": 6
+    }
+  },
+  {
+    "tag": "T40",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T4": 0.08
+    }
+  },
+  {
+    "tag": "T41",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T4": 0.12
+    }
+  },
+  {
+    "tag": "T50",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T5": 0.024
+    }
+  },
+  {
+    "tag": "T51",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T5": 0.036
+    }
+  },
+  {
+    "tag": "T60",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T6": 0.004
+    }
+  },
+  {
+    "tag": "T61",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "T6": 0.006
+    }
+  },
+  {
+    "tag": "Td0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Td": 0.016
+    }
+  },
+  {
+    "tag": "Td1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Td": 0.02
+    }
+  },
+  {
+    "tag": "Tmax0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tmax": 0.9
+    }
+  },
+  {
+    "tag": "Tmax1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tmax": 1.2
+    }
+  },
+  {
+    "tag": "Tmin0",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tmin": -0.05
+    }
+  },
+  {
+    "tag": "Tmin1",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tmin": 0.1
+    }
+  }
+]

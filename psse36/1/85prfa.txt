@@ -1,0 +1,531 @@
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE     1:  -97.113       102.11    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    40     52
+ 0.63790    42     55
+ 0.37624     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.30894     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.20119     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.20107    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.11902     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.11889     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.01103    43     56
+ 0.00073    44     57
+ 0.00067     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00066     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00053    50     64
+ 0.00053    48     62
+ 0.00021    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00018    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00012    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00010     6    K    GENSAL                8      BUS8        69  1 
+ 0.00009     1    K    GENSAL                2      BUS2        69  1 
+ 0.00003    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00003    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00003    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00003    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00003    51     67
+ 0.00002    46     60
+ 0.00001    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00001    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00001    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00001    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00000    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00000    49     63
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    47     61
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    52     69
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    45     59
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    41     54
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE     3:  -24.975       43.343    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.99886    30    K    DEGOV                 2      BUS2        69  1 
+ 0.70246    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.70165    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00191    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00182     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.00144     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.00125    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00103     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.00102    42     55
+ 0.00092     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.00068     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.00053    40     52
+ 0.00051    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.00047    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00035    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00026    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00017    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00003    43     56
+ 0.00002     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00001    50     64
+ 0.00001    48     62
+ 0.00001    44     57
+ 0.00001     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00000     1    K    GENSAL                2      BUS2        69  1 
+ 0.00000    51     67
+ 0.00000     6    K    GENSAL                8      BUS8        69  1 
+ 0.00000    46     60
+ 0.00000    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00000    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00000    49     63
+ 0.00000    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    47     61
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    52     69
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    45     59
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    41     54
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE     5:  -25.023       43.194    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    35    K    DEGOV                 8      BUS8        69  1 
+ 0.99641    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.70321    30    K    DEGOV                 2      BUS2        69  1 
+ 0.70062    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00421     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.00416    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00390     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.00367     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.00303    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00238     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.00207    42     55
+ 0.00180     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.00164    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.00106    40     52
+ 0.00093    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00074    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00065    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00064    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00007    43     56
+ 0.00005     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00003    50     64
+ 0.00003    48     62
+ 0.00002    44     57
+ 0.00001     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00001     1    K    GENSAL                2      BUS2        69  1 
+ 0.00001    51     67
+ 0.00000     6    K    GENSAL                8      BUS8        69  1 
+ 0.00000    46     60
+ 0.00000    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00000    49     63
+ 0.00000    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00000    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    47     61
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    52     69
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    45     59
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    41     54
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE     7:  -48.700       14.803    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    48     62
+ 1.00000    50     64
+ 0.08341     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.05393    51     67
+ 0.02708    44     57
+ 0.02632    42     55
+ 0.02594    40     52
+ 0.02482    43     56
+ 0.02271     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.01482     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.01477     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.01468     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.01432    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.01247     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00851     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.00124    46     60
+ 0.00121     6    K    GENSAL                8      BUS8        69  1 
+ 0.00113    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00085     1    K    GENSAL                2      BUS2        69  1 
+ 0.00060    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00054    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00041    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00024    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00022    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00014    49     63
+ 0.00011    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00011    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00011    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00010    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00003    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00002    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00001    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    47     61
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    52     69
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    45     59
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    41     54
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE     9:  -2.2773       10.771    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.99473     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.48359     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.46809    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.32053     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.16433     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.04750     1    K    GENSAL                2      BUS2        69  1 
+ 0.02709     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.01793    35    K    DEGOV                 8      BUS8        69  1 
+ 0.01620    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.01186    42     55
+ 0.00594    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00477    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00438    43     56
+ 0.00433     6    K    GENSAL                8      BUS8        69  1 
+ 0.00406    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00233    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00226     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00180    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00139    51     67
+ 0.00103    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00059    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00054    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00049    48     62
+ 0.00049    50     64
+ 0.00030    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00028    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00024    44     57
+ 0.00023    26    K    SEXS                  2      BUS2        69  1 
+ 0.00009    40     52
+ 0.00008    46     60
+ 0.00005    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    49     63
+ 0.00000    47     61
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    52     69
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    45     59
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    41     54
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE    11:  -1.5696       5.2445    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.99861    11    K    WTBTB60              15      BUS15       69  1 
+ 0.02644    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00000     6    K    GENSAL                8      BUS8        69  1 
+ 0.00000     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00000     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    44     57
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    48     62
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    52     69
+ 0.00000    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00000    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00000    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00000    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+ 0.00000    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00000    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00000    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00000    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00000    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00000    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00000    40     52
+ 0.00000    41     54
+ 0.00000    42     55
+ 0.00000    43     56
+ 0.00000     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.00000    45     59
+ 0.00000    46     60
+ 0.00000    47     61
+ 0.00000     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.00000    49     63
+ 0.00000    50     64
+ 0.00000    51     67
+ 0.00000     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00000     1    K    GENSAL                2      BUS2        69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE    13:  -1.5696       5.2445    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.99861    21    K    WTBTB60              17      BUS17       13  1 
+ 0.02644    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00000     6    K    GENSAL                8      BUS8        69  1 
+ 0.00000     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    42     55
+ 0.00000    44     57
+ 0.00000    46     60
+ 0.00000    48     62
+ 0.00000    50     64
+ 0.00000    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00000    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00000    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00000    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00000    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00000    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00000    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00000    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00000    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00000    40     52
+ 0.00000    41     54
+ 0.00000    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00000    43     56
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 
+ 0.00000    45     59
+ 0.00000     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.00000    47     61
+ 0.00000     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.00000    49     63
+ 0.00000     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00000    51     67
+ 0.00000    52     69
+ 0.00000     1    K    GENSAL                2      BUS2        69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE    15:  -1.5696       5.2445    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.99861    16    K    WTBTB60              16      BUS16       69  1 
+ 0.02644    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.00000     6    K    GENSAL                8      BUS8        69  1 
+ 0.00000     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.00000    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00000    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00000     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.00000    40     52
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    26    K    SEXS                  2      BUS2        69  1 
+ 0.00000    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00000    28    K    SEXS                  8      BUS8        69  1 
+ 0.00000    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00000    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00000    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00000    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00000    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00000    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00000    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00000     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.00000    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00000     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.00000    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00000     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.00000    41     54
+ 0.00000    42     55
+ 0.00000    43     56
+ 0.00000    44     57
+ 0.00000    45     59
+ 0.00000    46     60
+ 0.00000    47     61
+ 0.00000    48     62
+ 0.00000    49     63
+ 0.00000    50     64
+ 0.00000    51     67
+ 0.00000    52     69
+ 0.00000     1    K    GENSAL                2      BUS2        69  1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  18:43
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NORMALIZED PARTICIPATION FACTORS FOR MODE    17:  -24.852       1.1106    
+
+  FACTOR   ROW  STATE  MODEL     BUS  X-- NAME --X  ID
+ 1.00000     2    K+1  GENSAL                2      BUS2        69  1 
+ 0.84107     7    K+1  GENSAL                8      BUS8        69  1 
+ 0.17772     8    K+2  GENSAL                8      BUS8        69  1 
+ 0.05438     5    K+4  GENSAL                2      BUS2        69  1 
+ 0.05419     4    K+3  GENSAL                2      BUS2        69  1 
+ 0.04314    10    K+4  GENSAL                8      BUS8        69  1 
+ 0.04112    42     55
+ 0.04092     9    K+3  GENSAL                8      BUS8        69  1 
+ 0.04082     3    K+2  GENSAL                2      BUS2        69  1 
+ 0.02964     6    K    GENSAL                8      BUS8        69  1 
+ 0.02935     1    K    GENSAL                2      BUS2        69  1 
+ 0.02187    48     62
+ 0.02187    50     64
+ 0.01706    40     52
+ 0.01049    51     67
+ 0.00850    29    K+1  SEXS                  8      BUS8        69  1 
+ 0.00821    38    K+3  DEGOV                 8      BUS8        69  1 
+ 0.00488    43     56
+ 0.00464    35    K    DEGOV                 8      BUS8        69  1 
+ 0.00444    27    K+1  SEXS                  2      BUS2        69  1 
+ 0.00409    44     57
+ 0.00200    37    K+2  DEGOV                 8      BUS8        69  1 
+ 0.00158    33    K+3  DEGOV                 2      BUS2        69  1 
+ 0.00092    30    K    DEGOV                 2      BUS2        69  1 
+ 0.00090    36    K+1  DEGOV                 8      BUS8        69  1 
+ 0.00059    46     60
+ 0.00036    32    K+2  DEGOV                 2      BUS2        69  1 
+ 0.00025    39    K+4  DEGOV                 8      BUS8        69  1 
+ 0.00019    28    K    SEXS                  8      BUS8        69  1 
+ 0.00018    31    K+1  DEGOV                 2      BUS2        69  1 
+ 0.00010    26    K    SEXS                  2      BUS2        69  1 
+ 0.00008    34    K+4  DEGOV                 2      BUS2        69  1 
+ 0.00001    49     63
+ 0.00000    47     61
+ 0.00000    15    K+6  WTBTB60              15      BUS15       69  1 
+ 0.00000    14    K+3  WTBTB60              15      BUS15       69  1 
+ 0.00000    52     69
+ 0.00000    13    K+2  WTBTB60              15      BUS15       69  1 
+ 0.00000    25    K+6  WTBTB60              17      BUS17       13  1 
+ 0.00000    24    K+3  WTBTB60              17      BUS17       13  1 
+ 0.00000    12    K+1  WTBTB60              15      BUS15       69  1 
+ 0.00000    23    K+2  WTBTB60              17      BUS17       13  1 
+ 0.00000    45     59
+ 0.00000    22    K+1  WTBTB60              17      BUS17       13  1 
+ 0.00000    11    K    WTBTB60              15      BUS15       69  1 
+ 0.00000    21    K    WTBTB60              17      BUS17       13  1 
+ 0.00000    41     54
+ 0.00000    20    K+6  WTBTB60              16      BUS16       69  1 
+ 0.00000    19    K+3  WTBTB60              16      BUS16       69  1 
+ 0.00000    18    K+2  WTBTB60              16      BUS16       69  1 
+ 0.00000    17    K+1  WTBTB60              16      BUS16       69  1 
+ 0.00000    16    K    WTBTB60              16      BUS16       69  1 

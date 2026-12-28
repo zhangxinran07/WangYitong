@@ -1,0 +1,2 @@
+﻿tag,n,mode,frequency_Hz,damping_pct,phase_deg_A,sigma,tau_s,positive_real,max_real,A_real_gt_0p01,mismatch,questionable
+looseV0,51,9,2.85222,14.1619,172.49,-2.5638,0.39,,3.7e-08,,0,4

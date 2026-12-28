@@ -1,0 +1,116 @@
+[
+  {
+    "tag": "ms1",
+    "event": "fault",
+    "dt": 0.001,
+    "changes": {},
+    "end": 22
+  },
+  {
+    "tag": "steady",
+    "event": "quiet",
+    "dt": 0.002,
+    "changes": {},
+    "end": 30
+  },
+  {
+    "tag": "trace",
+    "event": "fault",
+    "dt": 0.002,
+    "changes": {},
+    "end": 22,
+    "trace": true
+  },
+  {
+    "tag": "traceP",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {},
+    "end": 50,
+    "trace": true
+  },
+  {
+    "tag": "mq01",
+    "event": "fault",
+    "dt": 0.002,
+    "changes": {
+      "mq": 0.01
+    },
+    "end": 60,
+    "trace": true
+  },
+  {
+    "tag": "mq01small",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "mq": 0.01
+    },
+    "end": 60,
+    "trace": true
+  },
+  {
+    "tag": "Dzero",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "D": 0
+    }
+  },
+  {
+    "tag": "fixgov",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "DEGOV": "off"
+    }
+  },
+  {
+    "tag": "fixexc",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "SEXS": "off"
+    }
+  },
+  {
+    "tag": "bare",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "SEXS": "off",
+      "DEGOV": "off",
+      "D": 0
+    }
+  },
+  {
+    "tag": "q025",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tqo": 0.025
+    }
+  },
+  {
+    "tag": "q100",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tqo": 0.1
+    }
+  },
+  {
+    "tag": "d025",
+    "event": "shunt",
+    "dt": 0.002,
+    "changes": {
+      "Tdo": 0.025
+    }
+  },
+  {
+    "tag": "strict",
+    "event": "astr",
+    "dt": 0.002,
+    "changes": {}
+  }
+]

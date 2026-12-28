@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>17 节点微电网 · 参数核查</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 'Microsoft YaHei',sans-serif;color:#1b3447;background:#f2f6f8;max-width:1750px;margin:auto;padding:24px 3%}header{color:white;background:#10334a;border-top:5px solid #24ad99;padding:22px 25px;border-radius:7px}
+h1,h2,p{margin:0 0 9px}h1{font-size:26px}header p{color:#d5e4eb}nav,section,.bar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}section{align-items:stretch}
+article{flex:1 1 280px;background:white;padding:16px 19px;border-radius:6px;border:1px solid #dbe5e9}h2{font-size:17px;color:#096959}
+input,select,button{background:white;border:1px solid #b4cbd6;padding:8px 12px;font:inherit;border-radius:5px;color:#133958}button{cursor:pointer}button.sel,button:hover{background:#105e61;color:white}input{width:260px}#num{margin-left:auto;font-weight:bold}
+.frame{overflow:auto;max-height:68vh;border:1px solid #c7d8de;background:white}table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:10px;border-bottom:1px solid #dbe5ea;white-space:nowrap}tr:nth-child(even){background:#f4f8fa}tr:hover{background:#e2f4f1}th{position:sticky;top:0;background:#214660;color:white;z-index:1;cursor:pointer}td.note{white-space:normal;min-width:300px;max-width:490px}td.warn{background:#ffdfd5;color:#922e15;font-weight:bold}td.check{background:#fff2d3;color:#81520a}td.ok{color:#04634f}summary{cursor:pointer}details{margin:16px 0}a{color:#006b79}.sub{color:#496172;font-size:14px}#note{font-size:14px}
+</style>
+<header><h1>17 节点微电网　设备与网络参数核查</h1><p>风电出力占比 50%　 /　PSS/E 36.2.1　 /　2026 年 12 月 28 日</p>50% 算例中的 259 个 CON 和 27 个 ICON 已从运行内存逐项读回，与 DYR 一致。模型录入一致性与实机适用性需分别验证。</header>
+<section><article><h2>柴油机本体</h2>优先核查 X′d、X″d 与 T″qo 的配套数据。保持中点不变时，两者间距从 0.03 到 0.07，阻尼比从 12.70% 到 15.57%。H 主要改变频率和衰减时间。</article><article><h2>无功调压</h2>原模型在本机约 16 秒滑极。只改储能 mq 至 0.01，60 秒内未滑极。该值仅用于对照。线路充电和多点电压调节要一起核实。</article><article><h2>容量及初始化</h2>检查风场的四种功率口径、柴油机能力曲线与保护。风机 K+8 是时钟，K+6 为电流状态，需分别处理。</article></section>
+<nav id="tabs"></nav>
+<div class="bar"><select id="group"></select><select id="state"></select><input type="search" placeholder="查名称、母线、编号或数值" id="query"><button id="reset">清除筛选</button><span id="num"></span><button id="csv">导出筛选结果 CSV</button></div>
+<p id="note"></p><div class="frame"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<details open><summary>读表说明与复现依据</summary><p class="sub">“需处理”表示存在冲突或已观测到异常。“优先核实”表示建议先取得设备证据。“待标定”表示缺少实机依据。“一致”仅表示所列关系成立。“条件项”由开关或运行状态决定。所有灵敏度只用于识别影响，不能当作推荐区间。点击列名可排序。</p>
+<p class="sub">SAV 参数页显示保存值，跨工况页显示两次 FNSL 后的值。仿真采用 60 Hz、100 MVA 系统基准。PSS/E 36.2.1 Model Library 页码按 PDF 页序。风机参数映射来自与现用 DLL 二进制完全相同的 WTBTB60 详细模型归档。控制组均有风机初始化提示，严格 ASTR 未通过。无原厂数据时无法验证绝对定值。</p>
+<p><a href="参数核查说明.md">完整核查说明</a>　<a href="../rerun50/diesel28/results.csv">57 次试验原始汇总</a>　<a href="../rerun50/study/comparison.png">滑极与调压对照</a></p></details>
+<script>
+const sheets=DATA_JSON;
+const el=id=>document.getElementById(id);
+let tab=0,filtered=[],col=-1,asc=1;
+const labels=['参数清单','28 项柴油机试验','13 组潮流对照','电抗配对'];
+const notes=['每行保留一项动态参数或一组直接相关的潮流量。柴油机的两组试验按“试验取值 → 频率 / 阻尼比 / 时间常数”展示。可横向滚动。','两台同时改同一项。基准 2.8878 Hz、14.001%、0.3898 s。按两点阻尼比差值的绝对值排列。试验跨度不一，不可直接作为标准化灵敏度排序。','数字表示风电百分比，base1–5 为五场景基准，4step、5step 为阶跃输入。两台柴油机均为 18 MVA 基准。风机按 BUS15、16、17 排列。','9 组配对试验。同步调整两机及各自的 ZSORCE。对照中点不变的组和间距不变的组，区分频率和阻尼变化。'];
+function options(id,idx,name){let s=el(id);s.innerHTML='';s.add(new Option(name,''));for(let v of new Set(sheets[tab][1].map(r=>r[idx])))s.add(new Option(v,v));}
+function change(i){tab=i;col=-1;el('query').value='';options('group',0,'全部类别');options('state',7,'全部判断');el('state').hidden=tab!==0;el('group').hidden=tab>=2;[...el('tabs').children].forEach((b,j)=>b.className=i===j?'sel':'');el('note').textContent=notes[tab];draw()}
+function draw(){let [h,rows]=sheets[tab];let q=el('query').value.toLowerCase().trim();
+filtered=rows.filter(r=>(!el('group').value||r[0]===el('group').value)&&(!el('state').value||r[7]===el('state').value)&&r.join(' ').toLowerCase().includes(q));
+if(col>=0)filtered.sort((a,b)=>asc*((!isNaN(a[col])&&!isNaN(b[col]))?Number(a[col])-Number(b[col]):String(a[col]).localeCompare(String(b[col]),'zh-CN',{numeric:true})));
+el('head').innerHTML='';const hh=el('head').insertRow();
+h.forEach((v,i)=>{let c=document.createElement('th');c.textContent=v+(col===i?(asc===1?' ↑':' ↓'):'');c.onclick=()=>{asc=col===i?-asc:1;col=i;draw()};hh.append(c)});
+el('body').innerHTML='';for(let r of filtered){let tr=el('body').insertRow();r.forEach((v,i)=>{let a=tr.insertCell();a.textContent=v;if((tab===0&&[8,10].includes(i))||(tab===2&&i===9))a.className='note';if(v==='需处理')a.className='warn';if(v==='优先核实')a.className='check';if(v==='一致')a.className='ok'})}
+el('num').textContent=filtered.length+' / '+rows.length+' 行'}
+labels.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>change(i);el('tabs').append(b)});
+['group','state','query'].forEach(k=>el(k).oninput=draw);el('reset').onclick=()=>change(tab);
+el('csv').onclick=()=>{let rows=[sheets[tab][0],...filtered];let s=rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',s],{type:'text/csv;charset=utf-8'}));a.download=labels[tab]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+change(0)
+</script></html>

@@ -1,0 +1,213 @@
+
+ PSS(R)E Version 36
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+
+           SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+       1000 BUS POWER SYSTEM SIMULATOR--PSS(R)E-36.2.1
+
+             INITIATED ON MON, DEC 28 2026  21:36
+ Library added:%TEMP%\audit50_znxlna1s\wind36.dll
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\audit50_znxlna1s\case.sav was saved on MON, DEC 14 2026  21:36
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0001(     16     )
+                                                             0.00003(     17     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      9     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 11 loads converted during this step
+
+ 11 of 11 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004      17     [BUS17       138.00]    0.4031E-07    0.1063E-08
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-    150
+  STATES       1-     37
+  VARS         1-    102
+  ICONS        1-     18
+
+ Excitation System models use:
+  CONS       151-    162
+  STATES      38-     41
+
+ Turbine Governor models use:
+  CONS       163-    182
+  STATES      42-     51
+  VARS       103-    128
+
+ Renewable Generator models use:
+  CONS       183-    214
+  STATES      52-     63
+  VARS       129-    140
+  ICONS       19-     21
+
+ Renewable Electrical models use:
+  CONS       215-    259
+  STATES      64-     69
+  VARS       141-    149
+  ICONS       22-     27
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENSAL
+           2
+
+ EXSYS: SEXS
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ USER:  USRMDL
+           3
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     260      70     150      28
+
+ Compile models not supplied by PSSE and create user dll
+
+ There are no Plot Channels for deletion
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        8     150      28
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       15     150      28
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       22     150      28
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       29     150      28
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       46     150      28
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       63     167      45
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       70     167      45
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       77     167      45
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.264288E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  21:36
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 1.4289   12.00   -2.12 0.9848  53.43   0.4563   0.4819
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 1.7082   12.00    1.94 0.9872  44.51   0.5217   0.4077
+     15     BUS15       69.000 1  1.0190 0.0000    8.00    0.00 1.0000   0.00  -0.0110   0.6830
+     16     BUS16       69.000 1  1.0199 0.0000    8.00    0.00 1.0000   0.00  -0.0103   0.6824
+     17     BUS17       138.00 1  1.0163 0.0000    8.00    0.00 1.0000   0.00  -0.0140   0.6848
+
+ Initial conditions suspect:
+      I   DSTATE(I)    STATE(I)     MODEL             STATE     BUS#-SCT X-- NAME --X BASKV  ID
+      19    1.0000       0.0000     WTBTB60            K+8        15     BUS15       69.000  1
+      28    1.0000       0.0000     WTBTB60            K+8        16     BUS16       69.000  1
+      37    1.0000       0.0000     WTBTB60            K+8        17     BUS17       138.00  1
+
+ Channel output file is "verify.out"

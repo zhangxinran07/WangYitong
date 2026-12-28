@@ -1,0 +1,126 @@
+
+ PSS(R)E auxiliary program - NT Version
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+          SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+ LINEAR SYSTEM ANALYSIS PROGRAM INITIATED ON MON, DEC 28 2026  21:04
+
+ ACTIVITY?  ENTER MATRIX INPUT FILE NAME (0 TO EXIT): 
+ *** ELIMINATING A MATRIX ROWS WITH ALL ZEROES ***
+select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>       PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 28 2026  21:04
+  08/19/93 UW ARCHIVE           100.0  1962 W                         ELIMINATED
+  IEEE 14 BUS TEST CASE                                                     ROWS
+
+   ROW   BUS  X-- NAME --X  MC  MODEL   STATE
+    15    15      BUS15       69  1   WTBTB60             K+4
+    16    15      BUS15       69  1   WTBTB60             K+5
+    18    15      BUS15       69  1   WTBTB60             K+7
+    19    15      BUS15       69  1   WTBTB60             K+8
+    24    16      BUS16       69  1   WTBTB60             K+4
+    25    16      BUS16       69  1   WTBTB60             K+5
+    27    16      BUS16       69  1   WTBTB60             K+7
+    28    16      BUS16       69  1   WTBTB60             K+8
+    33    17      BUS17       13  1   WTBTB60             K+4
+    34    17      BUS17       13  1   WTBTB60             K+5
+    36    17      BUS17       13  1   WTBTB60             K+7
+    37    17      BUS17       13  1   WTBTB60             K+8
+    46     2      BUS2        69  1   DEGOV               K+4
+    51     8      BUS8        69  1   DEGOV               K+4
+    52                                    52
+    53                                    53
+    56                                    56
+    57                                    57
+    58                                    58
+    65                                    65
+    66                                    66
+    68                                    68
+
+ ACTIVITY? 
+ ACTIVITY?  ISOLATED NATURAL MODE CORRESPONDING TO EIGENVALUE    19
+ FREQUENCY RESPONSE RESULTS WILL BE QUESTIONABLE
+select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>       PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 28 2026  21:04
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NABLA                      THETA
+
+ -0.250E+02 J 0.433E+02   0.154E-02 J-0.107E-02   0.109E-01 J-0.481E-02
+ -0.250E+02 J-0.433E+02   0.152E-02 J 0.107E-02   0.109E-01 J 0.481E-02
+ -0.250E+02 J 0.433E+02   0.905E-02 J-0.822E-02   0.427E-02 J 0.938E-02
+ -0.250E+02 J-0.433E+02   0.905E-02 J 0.822E-02   0.427E-02 J-0.938E-02
+ -0.231E+01 J 0.180E+02   0.772E-01 J-0.429E+00  -0.395E-01 J 0.410E+00
+ -0.231E+01 J-0.180E+02   0.772E-01 J 0.429E+00  -0.395E-01 J-0.410E+00
+ -0.449E+02 J 0.174E+02  -0.541E+00 J-0.302E+00  -0.443E+00 J-0.862E-01
+ -0.449E+02 J-0.174E+02  -0.541E+00 J 0.302E+00  -0.443E+00 J 0.862E-01
+ -0.200E+01 J 0.687E+01   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.200E+01 J-0.687E+01   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.200E+01 J 0.687E+01   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.200E+01 J-0.687E+01   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.200E+01 J 0.687E+01   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.200E+01 J-0.687E+01   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.194E+01 J 0.236E+01   0.384E+01 J-0.209E+01   0.598E+01 J-0.222E+01
+ -0.194E+01 J-0.236E+01   0.384E+01 J 0.209E+01   0.598E+01 J 0.222E+01
+ -0.380E+00 J 0.154E+00   0.680E+01 J-0.233E+01  -0.520E+01 J-0.302E+01
+ -0.380E+00 J-0.154E+00   0.680E+01 J 0.233E+01  -0.520E+01 J 0.302E+01
+ -0.131E+04 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.198E+03 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.198E+03 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.198E+03 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.174E+03 J 0.000E+00   0.196E-01 J-0.209E-06   0.147E-01 J 0.416E-07
+ -0.144E+03 J 0.000E+00   0.137E-01 J-0.421E-06   0.861E-02 J-0.430E-06
+ -0.559E+02 J 0.000E+00   0.882E+00 J-0.114E-05   0.613E+00 J-0.138E-05
+ -0.500E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.500E+02 J 0.000E+00   0.136E-03 J-0.144E-08  -0.855E-04 J-0.246E-06
+ -0.500E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.354E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.354E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.354E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.333E+02 J 0.000E+00  -0.117E-02 J-0.872E-08  -0.301E-02 J-0.720E-08
+ -0.333E+02 J 0.000E+00  -0.538E-02 J 0.118E-06  -0.172E-02 J-0.145E-06
+ -0.236E+02 J 0.000E+00  -0.890E+00 J-0.230E-06   0.110E+01 J 0.773E-06
+ -0.206E+02 J 0.000E+00   0.180E+01 J 0.181E-06   0.131E+01 J 0.264E-06
+ -0.141E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.141E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.141E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.100E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.989E+01 J 0.000E+00   0.890E+02 J-0.854E-06  -0.380E+02 J-0.184E-05
+ -0.944E+01 J 0.000E+00   0.809E+01 J-0.106E-05   0.928E+02 J 0.575E-05
+ -0.574E+01 J 0.000E+00   0.386E+00 J-0.265E-07   0.643E+00 J 0.158E-06
+ -0.129E+01 J 0.000E+00   0.106E+02 J-0.586E-05   0.291E+02 J 0.630E-04
+ -0.110E+01 J 0.000E+00  -0.397E+01 J 0.180E-05  -0.124E+02 J-0.733E-04
+ -0.155E+00 J 0.000E+00  -0.180E+02 J-0.209E-07  -0.276E+01 J 0.166E-05
+ -0.454E-07 J 0.000E+00   0.765E-03 J 0.230E-08   0.274E-03 J 0.191E-08
+  0.318E-08 J 0.000E+00   0.481E-04 J-0.421E-08   0.568E-05 J 0.816E-08
+
+ ACTIVITY? select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>  ENTER OUTPUT FILE NAME:  ENTER FILE OPTIONS [LIST|FTNCC] [REWIND|APPEND]: 
+ ACTIVITY? 
+ ENTER DESIRED OUTPUT OF EIGEN ANALYSIS RESULTS:
+   0 TO EXIT            1 FOR EIGENVALUES
+   2 FOR EIGENVECTORS   3 FOR EIGENVALUES AND EIGENVECTORS
+   4 FOR EIGENVALUES AND EIGENVECTORS OF SYNCHRONOUS MACHINE ANGLES: select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>  ENTER OUTPUT FILE NAME:  ENTER FILE OPTIONS [LIST|FTNCC] [REWIND|APPEND]:  ENTER 0 TO EXIT, 1 FOR NEXT PAGE: 
+ ACTIVITY? 

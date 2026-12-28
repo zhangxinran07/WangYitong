@@ -1,0 +1,675 @@
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUES:
+
+   NO.    REAL         IMAG         DAMP         FREQ
+     1  -25.000       43.301      0.50000       6.8916    
+     2  -25.000      -43.301      0.50000       6.8916    
+
+     3  -25.000       43.301      0.50000       6.8916    
+     4  -25.000      -43.301      0.50000       6.8916    
+
+     5  -2.3584       15.952      0.14626       2.5388    
+     6  -2.3584      -15.952      0.14626       2.5388    
+
+     7  -45.911       14.085      0.95602       2.2418    
+     8  -45.911      -14.085      0.95602       2.2418    
+
+     9  -1.7914       6.1351      0.28029      0.97642    
+    10  -1.7914      -6.1351      0.28029      0.97642    
+
+    11  -1.7914       6.1351      0.28029      0.97642    
+    12  -1.7914      -6.1351      0.28029      0.97642    
+
+    13  -1.7914       6.1351      0.28029      0.97642    
+    14  -1.7914      -6.1351      0.28029      0.97642    
+
+    15  -2.0249       2.8449      0.57987      0.45278    
+    16  -2.0249      -2.8449      0.57987      0.45278    
+
+    17  -1.2812      0.21438      0.98629      0.34119E-01
+    18  -1.2812     -0.21438      0.98629      0.34119E-01
+
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUES:
+
+   NO.    REAL     TIME CONSTANT
+    19  -1289.9      0.77525E-03
+    20  -198.33      0.50420E-02
+    21  -198.33      0.50420E-02
+    22  -198.33      0.50420E-02
+    23  -186.11      0.53733E-02
+    24  -143.44      0.69713E-02
+    25  -50.000      0.20000E-01
+    26  -50.000      0.20000E-01
+    27  -50.000      0.20000E-01
+    28  -43.223      0.23136E-01
+    29  -35.368      0.28274E-01
+    30  -35.368      0.28274E-01
+    31  -35.368      0.28274E-01
+    32  -33.334      0.29999E-01
+    33  -33.333      0.30000E-01
+    34  -23.895      0.41850E-01
+    35  -19.914      0.50217E-01
+    36  -14.137      0.70736E-01
+    37  -14.137      0.70736E-01
+    38  -14.137      0.70736E-01
+    39  -10.030      0.99703E-01
+    40  -9.8768      0.10125    
+    41  -9.4064      0.10631    
+    42  -5.7336      0.17441    
+    43 -0.59547       1.6793    
+    44 -0.37260       2.6838    
+    45 -0.13882       7.2038    
+    46  0.82904E-06 -0.12062E+07
+    47 -0.64988E-08  0.15387E+09
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     1: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434      -24.425      0.70504     -0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       4.0880      0.99746      0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     2: REAL=   -25.000     IMAG=   -43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.77434       24.425      0.70504      0.32019        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -4.0880      0.99746     -0.71289E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     3: REAL=   -25.000     IMAG=    43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.76290       49.632      0.49413      0.58125        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       78.177      0.20489      0.97879        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     4: REAL=   -25.000     IMAG=   -43.301    
+                   DAMP=   0.50000     FREQ=    6.8916    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.76290      -49.632      0.49413     -0.58125        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -78.177      0.20489     -0.97879        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     5: REAL=   -2.3584     IMAG=    15.952    
+                   DAMP=   0.14626     FREQ=    2.5388    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.98850       175.70     -0.98571      0.74185E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     6: REAL=   -2.3584     IMAG=   -15.952    
+                   DAMP=   0.14626     FREQ=    2.5388    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.98850      -175.70     -0.98571     -0.74185E-01    K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     7: REAL=   -45.911     IMAG=    14.085    
+                   DAMP=   0.95602     FREQ=    2.2418    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       77.416      0.21788      0.97598        K+4  GENSAL                2      BUS2        69   1 
+    10   0.48410       78.209      0.98919E-01  0.47389        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     8: REAL=   -45.911     IMAG=   -14.085    
+                   DAMP=   0.95602     FREQ=    2.2418    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000      -77.416      0.21788     -0.97598        K+4  GENSAL                2      BUS2        69   1 
+    10   0.48410      -78.209      0.98919E-01 -0.47389        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE     9: REAL=   -1.7914     IMAG=    6.1351    
+                   DAMP=   0.28029     FREQ=   0.97642    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.95556      -159.63     -0.89583     -0.33255        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -158.15     -0.92816     -0.37217        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    10: REAL=   -1.7914     IMAG=   -6.1351    
+                   DAMP=   0.28029     FREQ=   0.97642    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.95556       159.63     -0.89583      0.33255        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       158.15     -0.92816      0.37217        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    11: REAL=   -1.7914     IMAG=    6.1351    
+                   DAMP=   0.28029     FREQ=   0.97642    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.95444      -161.95     -0.90745     -0.29578        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -160.46     -0.94243     -0.33440        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    12: REAL=   -1.7914     IMAG=   -6.1351    
+                   DAMP=   0.28029     FREQ=   0.97642    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.95444       161.95     -0.90745      0.29578        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       160.46     -0.94243      0.33440        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    13: REAL=   -1.7914     IMAG=    6.1351    
+                   DAMP=   0.28029     FREQ=   0.97642    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.95944      -159.41     -0.89817     -0.33738        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -157.93     -0.92674     -0.37569        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    14: REAL=   -1.7914     IMAG=   -6.1351    
+                   DAMP=   0.28029     FREQ=   0.97642    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.95944       159.41     -0.89817      0.33738        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       157.93     -0.92674      0.37569        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    15: REAL=   -2.0249     IMAG=    2.8449    
+                   DAMP=   0.57987     FREQ=   0.45278    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.98908     -0.82667      0.98898     -0.14270E-01    K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    16: REAL=   -2.0249     IMAG=   -2.8449    
+                   DAMP=   0.57987     FREQ=   0.45278    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.98908      0.82667      0.98898      0.14270E-01    K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    17: REAL=   -1.2812     IMAG=   0.21438    
+                   DAMP=   0.98629     FREQ=   0.34119E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.93775       163.40     -0.89866      0.26796        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       160.15     -0.94056      0.33962        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    18: REAL=   -1.2812     IMAG=  -0.21438    
+                   DAMP=   0.98629     FREQ=   0.34119E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X   ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.93775      -163.40     -0.89866     -0.26796        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -160.15     -0.94056     -0.33962        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    19: REAL=   -1289.9    
+          TIME CONSTANT=   0.77525E-03
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.88337       0.0000      0.88337       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    20: REAL=   -198.33    
+          TIME CONSTANT=   0.50420E-02
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.42110       0.0000      0.42110       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    21: REAL=   -198.33    
+          TIME CONSTANT=   0.50420E-02
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.47919       0.0000      0.47919       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    22: REAL=   -198.33    
+          TIME CONSTANT=   0.50420E-02
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.46886       0.0000      0.46886       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    23: REAL=   -186.11    
+          TIME CONSTANT=   0.53733E-02
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.42482       0.0000      0.42482       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    24: REAL=   -143.44    
+          TIME CONSTANT=   0.69713E-02
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.44206      -180.00     -0.44206      -0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    25: REAL=   -50.000    
+          TIME CONSTANT=   0.20000E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       180.00      -1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.46553       180.00     -0.46553       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    26: REAL=   -50.000    
+          TIME CONSTANT=   0.20000E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000      -180.00      -1.0000      -0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.42052      -180.00     -0.42052      -0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    27: REAL=   -50.000    
+          TIME CONSTANT=   0.20000E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000      -180.00      -1.0000      -0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.42029      -180.00     -0.42029      -0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    28: REAL=   -43.223    
+          TIME CONSTANT=   0.23136E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.49813       0.0000      0.49813       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    29: REAL=   -35.368    
+          TIME CONSTANT=   0.28274E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.55675       0.0000      0.55675       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    30: REAL=   -35.368    
+          TIME CONSTANT=   0.28274E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.55848       0.0000      0.55848       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    31: REAL=   -35.368    
+          TIME CONSTANT=   0.28274E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.56087       0.0000      0.56087       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    32: REAL=   -33.334    
+          TIME CONSTANT=   0.29999E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.65074       0.0000      0.65074       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    33: REAL=   -33.333    
+          TIME CONSTANT=   0.30000E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.65063       0.0000      0.65063       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    34: REAL=   -23.895    
+          TIME CONSTANT=   0.41850E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.90824       0.0000      0.90824       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -180.00      -1.0000      -0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    35: REAL=   -19.914    
+          TIME CONSTANT=   0.50217E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.90019       0.0000      0.90019       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    36: REAL=   -14.137    
+          TIME CONSTANT=   0.70736E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.82993       0.0000      0.82993       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    37: REAL=   -14.137    
+          TIME CONSTANT=   0.70736E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.83427       0.0000      0.83427       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    38: REAL=   -14.137    
+          TIME CONSTANT=   0.70736E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.83216       0.0000      0.83216       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    39: REAL=   -10.030    
+          TIME CONSTANT=   0.99703E-01
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.28328       0.0000      0.28328       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    40: REAL=   -9.8768    
+          TIME CONSTANT=   0.10125    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.43133       0.0000      0.43133       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000      -180.00      -1.0000      -0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    41: REAL=   -9.4064    
+          TIME CONSTANT=   0.10631    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       180.00      -1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.44881       0.0000      0.44881       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    42: REAL=   -5.7336    
+          TIME CONSTANT=   0.17441    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.99816       0.0000      0.99816       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    43: REAL=  -0.59547    
+          TIME CONSTANT=    1.6793    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.49240       180.00     -0.49240       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    44: REAL=  -0.37260    
+          TIME CONSTANT=    2.6838    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.88604      -180.00     -0.88604      -0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    45: REAL=  -0.13882    
+          TIME CONSTANT=    7.2038    
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10   0.24164       0.0000      0.24164       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    46: REAL=   0.82904E-06
+          TIME CONSTANT=  -0.12062E+07
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.25114       0.0000      0.25114       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                8      BUS8        69   1 
+      PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 21 2026  17:51
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ EIGENVALUE    47: REAL=  -0.64988E-08
+          TIME CONSTANT=   0.15387E+09
+
+   ROW  X---------------- VECTOR  ELEMENT ----------------X  STATE  MODEL     BUS  X-- NAME --X  ID
+         MAGNITUDE      PHASE        REAL      IMAGINARY
+     5   0.25098       0.0000      0.25098       0.0000        K+4  GENSAL                2      BUS2        69   1 
+    10    1.0000       0.0000       1.0000       0.0000        K+4  GENSAL                8      BUS8        69   1 

@@ -1,0 +1,501 @@
+
+ PSS(R)E Version 36
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+
+           SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+       1000 BUS POWER SYSTEM SIMULATOR--PSS(R)E-36.2.1
+
+             INITIATED ON MON, DEC 28 2026  21:46
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on MON, DEC 14 2026  21:10
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(     17     )    0.0006(     16     )
+                                                             0.00010(     16     )   0.00002(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 16 [BUS16       69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.6     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     16     )   0.00000(     17     )
+   1         0.0000(      5     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 4 [BUS4        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.6     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on MON, DEC 14 2026  21:28
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0600(     16     )    0.0001(     17     )
+                                                             0.00022(     16     )   0.01226(     16     )
+   1         0.0000(      4     )    0.0003(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.03 Mvar      0.03 MVA at bus 16 [BUS16       69.000]
+ System total absolute mismatch:                    0.05 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.7     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      4     )    0.0003(     16     )
+                                                             0.00005(     16     )   0.00000(      6     )
+   1         0.0000(      4     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 16 [BUS16       69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.7     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on MON, DEC 14 2026  21:36
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0001(     16     )
+                                                             0.00003(     17     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      9     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on MON, DEC 14 2026  21:51
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0100(      8     )    0.0002(      5     )
+                                                             0.00021(     17     )   0.00433(      8     )
+   1         0.0000(      2     )    0.0000(      7     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 7 [BUS7        138.00]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.1     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      2     )    0.0000(      7     )
+                                                             0.00000(      7     )   0.00000(      6     )
+   1         0.0000(      6     )    0.0000(      7     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.1     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on MON, DEC 14 2026  21:58
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0004(     17     )    0.0005(      5     )
+                                                             0.00031(     17     )   0.00011(     17     )
+   1         0.0000(     17     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 17 [BUS17       138.00]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.3     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(     17     )    0.0000(      6     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.3     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on MON, DEC 14 2026  22:08
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0840(      2     )    0.0001(     17     )
+                                                             0.00490(     13     )   0.02902(     17     )
+   1         0.0007(     17     )    0.0008(      7     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.07 MW      0.05 Mvar      0.09 MVA at bus 17 [BUS17       138.00]
+ System total absolute mismatch:                    0.48 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.4     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0007(     17     )    0.0008(      7     )
+                                                             0.00050(     17     )   0.00018(     17     )
+   1         0.0000(     17     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 17 [BUS17       138.00]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.4     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on FRI, DEC 11 2026  21:41
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0001(     17     )
+                                                             0.00002(     17     )   0.00000(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 5 [BUS5        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.8     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      4     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 5 [BUS5        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.8     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  14+3 REMOTE ISLAND MICROGRID 5.6 MW
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on SAT, DEC 12 2026  19:26
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0001(     17     )
+                                                             0.00005(     17     )   0.00001(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 5 [BUS5        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.2     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      5     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 5 [BUS5        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -5.2     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  14+3 FOREST FARM MICROGRID 4.5 MW
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on SAT, DEC 12 2026  18:56
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00001(     17     )   0.00000(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -5.5     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(     12     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -5.5     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  14+3 BORDER OUTPOST MICROGRID 3.8 MW
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on SAT, DEC 12 2026  19:10
+
+ Output completed
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0047(     17     )
+                                                             0.00190(     17     )   0.00033(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 17 [BUS17       138.00]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -5.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -5.9     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on SAT, DEC 12 2026  19:20
+
+ Output completed
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00002(     17     )   0.00000(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      4     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -4.9     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  14+3 BORDER OUTPOST MICROGRID 3.8 MW
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on SAT, DEC 12 2026  19:10
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0047(     17     )
+                                                             0.00190(     17     )   0.00033(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 17 [BUS17       138.00]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -5.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -5.9     20.0   -20.0
+
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ The Saved Case in file %TEMP%\tmp1lc748al\tmp.sav was saved on SAT, DEC 12 2026  19:20
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00002(     17     )   0.00000(     17     )
+   1         0.0000(      6     )    0.0000(     17     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(      6     )    0.0000(     17     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      4     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.1     20.0   -20.0      -4.9     20.0   -20.0

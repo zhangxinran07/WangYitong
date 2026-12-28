@@ -1,0 +1,505 @@
+!==============================================================================
+!  WTBTB60 — 1MW 高空风力发电系统（S500 多机等效并联）背靠背一体化自定义模型
+!            PSS/E 36.2 接口（USE PSSDM, VINDP）
+!
+!  物理：气动(CT 插值表) -> PMSG(变速) -> 机侧换流器(可控 MPPT/弱磁 或 不控二极管)
+!        -> 直流(C_dc+chopper) -> 网侧换流器(控 V_dc+Q) -> 电流注入 PCC
+!  核心物理在 wt_btb_core.f90（纯 Fortran，无 PSS/E 依赖）。
+!  对齐《高空风能发电系统多时间尺度动态建模与参数辨识》第 2/3/4 章。
+!
+!  数据结构：IC=1 IT=1 NI=6 NC=42 NS=9 NV=34
+!    ICON: M   = 极对数 pole_pairs
+!          M+1 = 机侧工况 rect_mode（1=可控整流 2=不控整流）
+!          M+2 = 气动-电气耦合 coupling（0=关 1=开）
+!          M+3 = 能量分布层次2 高度寻优 opt_z（0=固定高度 1=升降寻优）
+!          M+4 = 额定功率限幅 pitch_mode（0=关 1=等效变桨）
+!          M+5 = 层次3 湍流 turb_mode（0=关 1=确定性谐波叠加）
+!    CON : J   = Rs(ohm)     J+1 = Ld(H)       J+2 = Lq(H)
+!          J+3 = psi_f(Wb)   J+4 = J(kg*m2)    J+5 = B(N*m/(rad/s))
+!          J+6 = rho0(kg/m3, 海平面密度) J+7 = R_eff(m) J+8 = v_ref(m/s, 参考高度风速)
+!          J+9 = C_dc(F)     J+10= V_dc_ref(V) J+11= R_chop(ohm)
+!          J+12= V_chop_on(V) J+13= V_chop_off(V)
+!          J+14= Kp_vdc(W/V) J+15= Ki_vdc(W/(V*s))
+!          J+16= Q_ref(var)  J+17= V_lvrt(pu)  J+18= K_lvrt(var/pu)
+!          J+19= P_lvrt_max(W) J+20= I_max(pu)
+!          J+21= Kp_w(A/(rad/s)) J+22= Ki_w(A/(rad/s^2))
+!          J+23= T_i(s, 电流内环滞后)
+!          J+24= alpha(不控整流) J+25= beta(不控整流)
+!          J+26= a1(耦合)  J+27= a2(耦合)  J+28= b0(耦合)  J+29= k_veff(1/度)
+!          J+30= z_ref(m, 风廓线参考高度) J+31= z_op(m, 运行高度)
+!          J+32= shear(风切变指数 alpha) J+33= k_rho(kg/m3/m, 密度递减率)
+!          J+34= tau_z(s, 垂直惯性) J+35= z_min(m) J+36= z_max(m)
+!          J+37= P_rated(W)  J+38= omega_rated(rad/s)
+!          J+39= i_ref(湍流强度) J+40= turb_f_min(Hz) J+41= turb_f_max(Hz)
+!    STATE: K   = omega_m(rad/s)  K+1 = V_dc(V)  K+2 = x_pi(V*s)
+!           K+3 = x_w(rad, 转速环积分)  K+4 = theta(deg)  K+5 = theta_dot(deg/s)
+!           K+6 = iq(A, 电流内环滞后状态)  K+7 = z(m, 运行高度)
+!           K+8 = t(s, 仿真时钟)
+!    VAR : L..L+24 = id,iq,Te,Pe,P_copper,T_drive,lambda,P_aero,
+!                    P_gsc,Q_gsc,P_chopper,f_e,residual,valid,V_pcc,
+!                    P_MW,Q_Mvar,err_code,omega_ref,id_ref,iq_ref,Idc,theta,v_eff,CT
+!          L+25..L+29 = rho,v_geo,z,z_star,wpd（能量分布）
+!          L+30..L+31 = k_pitch,P_aero_raw（额定限幅）
+!          L+32..L+33 = v_turb,I_z（层次3 湍流）
+!
+!  模型名 WTBTB60，T-entry 名 TTBTB60（coordinated call，网侧电流注入）。
+!==============================================================================
+subroutine WTBTB60(MC, SLOT)
+  use PSSDM
+  use wt_btb_core, only: dp, btb_params, btb_valid, btb_eval, btb_init
+  use, intrinsic :: ieee_arithmetic, only: ieee_is_finite
+  implicit none
+  integer :: MC, SLOT
+  integer :: wp_j, wp_k, wp_l, wp_m, wp_ib, wp_i, wp_err
+  logical :: wp_ok
+  type(btb_params) :: wp_p
+  real(dp) :: wp_x(9), wp_dx(9), wp_y(34), wp_vpcc
+  real(dp) :: wp_mb, wp_sb
+
+  !---- MODE 8：返回 CON/ICON/STATE/VAR 描述符 ----
+  if (GET_MODE() == 8) then
+    call SET_CON_DSCRPT('Rs (ohm), stator resistance', 1)
+    call SET_CON_DSCRPT('Ld (H), d-axis inductance', 2)
+    call SET_CON_DSCRPT('Lq (H), q-axis inductance', 3)
+    call SET_CON_DSCRPT('psi_f (Wb), PM flux linkage', 4)
+    call SET_CON_DSCRPT('J (kg*m2), generator inertia', 5)
+    call SET_CON_DSCRPT('B (N*m/(rad/s)), damping', 6)
+    call SET_CON_DSCRPT('rho0 (kg/m3), sea-level density', 7)
+    call SET_CON_DSCRPT('R_eff (m), equiv radius R/G', 8)
+    call SET_CON_DSCRPT('v_ref (m/s), wind speed at z_ref', 9)
+    call SET_CON_DSCRPT('C_dc (F), DC capacitance', 10)
+    call SET_CON_DSCRPT('V_dc_ref (V), DC voltage ref', 11)
+    call SET_CON_DSCRPT('R_chop (ohm), chopper resistance', 12)
+    call SET_CON_DSCRPT('V_chop_on (V), chopper on', 13)
+    call SET_CON_DSCRPT('V_chop_off (V), chopper off', 14)
+    call SET_CON_DSCRPT('Kp_vdc (W/V), DC voltage P-gain', 15)
+    call SET_CON_DSCRPT('Ki_vdc (W/(V*s)), DC voltage I-gain', 16)
+    call SET_CON_DSCRPT('Q_ref (var), grid reactive ref', 17)
+    call SET_CON_DSCRPT('V_lvrt (pu), LVRT threshold', 18)
+    call SET_CON_DSCRPT('K_lvrt (var/pu), LVRT reactive gain', 19)
+    call SET_CON_DSCRPT('P_lvrt_max (W), LVRT active limit', 20)
+    call SET_CON_DSCRPT('I_max (pu), converter current limit', 21)
+    call SET_CON_DSCRPT('Kp_w (A/(rad/s)), speed loop P', 22)
+    call SET_CON_DSCRPT('Ki_w (A/(rad/s^2)), speed loop I', 23)
+    call SET_CON_DSCRPT('T_i (s), current loop lag', 24)
+    call SET_CON_DSCRPT('alpha, diode rect voltage coeff', 25)
+    call SET_CON_DSCRPT('beta, diode rect torque coeff', 26)
+    call SET_CON_DSCRPT('a1, pitch 2nd-order damping', 27)
+    call SET_CON_DSCRPT('a2, pitch 2nd-order stiffness', 28)
+    call SET_CON_DSCRPT('b0, pitch wind excitation', 29)
+    call SET_CON_DSCRPT('k_veff (1/deg), equiv wind gain', 30)
+    call SET_CON_DSCRPT('z_ref (m), wind shear ref height', 31)
+    call SET_CON_DSCRPT('z_op (m), operating altitude', 32)
+    call SET_CON_DSCRPT('shear, wind shear exponent alpha', 33)
+    call SET_CON_DSCRPT('k_rho (kg/m3/m), density lapse rate', 34)
+    call SET_CON_DSCRPT('tau_z (s), altitude motion inertia', 35)
+    call SET_CON_DSCRPT('z_min (m), altitude lower bound', 36)
+    call SET_CON_DSCRPT('z_max (m), altitude upper bound', 37)
+    call SET_CON_DSCRPT('P_rated (W), rated power', 38)
+    call SET_CON_DSCRPT('omega_rated (rad/s), rated speed', 39)
+    call SET_CON_DSCRPT('i_ref, turbulence intensity at z_ref', 40)
+    call SET_CON_DSCRPT('turb_f_min (Hz), turbulence low freq', 41)
+    call SET_CON_DSCRPT('turb_f_max (Hz), turbulence high freq', 42)
+    call SET_ICON_DSCRPT('PMSG pole pairs', 1)
+    call SET_ICON_DSCRPT('rect mode: 1=ctrl 2=diode', 2)
+    call SET_ICON_DSCRPT('aero-elec coupling: 0/1', 3)
+    call SET_ICON_DSCRPT('altitude optimization: 0=fixed 1=opt', 4)
+    call SET_ICON_DSCRPT('rated power limit: 0=off 1=pitch-eq', 5)
+    call SET_ICON_DSCRPT('turbulence: 0=off 1=harmonic', 6)
+    call SET_STATE_DSCRPT('omega_m (rad/s)', 1)
+    call SET_STATE_DSCRPT('V_dc (V)', 2)
+    call SET_STATE_DSCRPT('x_pi (V*s), Vdc PI integrator', 3)
+    call SET_STATE_DSCRPT('x_w (rad), speed loop integrator', 4)
+    call SET_STATE_DSCRPT('theta (deg), pitch angle', 5)
+    call SET_STATE_DSCRPT('theta_dot (deg/s), pitch rate', 6)
+    call SET_STATE_DSCRPT('iq (A), current loop lag state', 7)
+    call SET_STATE_DSCRPT('z (m), operating altitude', 8)
+    call SET_STATE_DSCRPT('t (s), simulation clock', 9)
+    call SET_VAR_DSCRPT('id (A)', 1)
+    call SET_VAR_DSCRPT('iq (A)', 2)
+    call SET_VAR_DSCRPT('Te (N*m)', 3)
+    call SET_VAR_DSCRPT('Pe (W), machine power', 4)
+    call SET_VAR_DSCRPT('P_copper (W)', 5)
+    call SET_VAR_DSCRPT('T_drive (N*m)', 6)
+    call SET_VAR_DSCRPT('lambda (tip speed ratio)', 7)
+    call SET_VAR_DSCRPT('P_aero (W)', 8)
+    call SET_VAR_DSCRPT('P_gsc (W), grid active', 9)
+    call SET_VAR_DSCRPT('Q_gsc (var), grid reactive', 10)
+    call SET_VAR_DSCRPT('P_chopper (W)', 11)
+    call SET_VAR_DSCRPT('f_e (Hz)', 12)
+    call SET_VAR_DSCRPT('power balance residual (W)', 13)
+    call SET_VAR_DSCRPT('valid flag (0/1)', 14)
+    call SET_VAR_DSCRPT('V_pcc (pu)', 15)
+    call SET_VAR_DSCRPT('P total (MW)', 16)
+    call SET_VAR_DSCRPT('Q total (Mvar)', 17)
+    call SET_VAR_DSCRPT('error code', 18)
+    call SET_VAR_DSCRPT('omega_ref (rad/s)', 19)
+    call SET_VAR_DSCRPT('id_ref (A)', 20)
+    call SET_VAR_DSCRPT('iq_ref (A)', 21)
+    call SET_VAR_DSCRPT('Idc (A), diode DC current', 22)
+    call SET_VAR_DSCRPT('theta (deg)', 23)
+    call SET_VAR_DSCRPT('v_eff (m/s), equiv wind', 24)
+    call SET_VAR_DSCRPT('CT (N*m*s^2/m^2)', 25)
+    call SET_VAR_DSCRPT('rho (kg/m3), density at z', 26)
+    call SET_VAR_DSCRPT('v_geo (m/s), geostrophic wind at z', 27)
+    call SET_VAR_DSCRPT('z (m), altitude', 28)
+    call SET_VAR_DSCRPT('z_star (m), optimal altitude', 29)
+    call SET_VAR_DSCRPT('wpd (W/m2), wind power density', 30)
+    call SET_VAR_DSCRPT('k_pitch, pitch-equivalent derate', 31)
+    call SET_VAR_DSCRPT('P_aero_raw (W), un-derated aero', 32)
+    call SET_VAR_DSCRPT('v_turb (m/s), turbulence fluctuation', 33)
+    call SET_VAR_DSCRPT('I_z, turbulence intensity at z', 34)
+    return
+  endif
+
+  !---- 获取分配索引 ----
+  wp_j = GET_STRTIN(1, SLOT)
+  wp_k = GET_STRTIN(2, SLOT)
+  wp_l = GET_STRTIN(3, SLOT)
+  wp_m = GET_STRTIN(4, SLOT)
+  wp_ib = GET_NUMTRM(MC)
+
+  if (GET_MODE() > 4) goto 100
+
+  if (wp_ib <= 0) return
+
+  if (GET_MIDTRM()) then
+    call NOTMID
+    return
+  endif
+
+  call wp_read_inputs(wp_ok)
+  if (.not. wp_ok) then
+    if (nint(GET_VAR(wp_l+17)) /= 101 .or. GET_MODE() == 1 .or. GET_MODE() == 7) call wp_report(101)
+    call SET_VAR(101.0, wp_l+17)
+    call SET_VAR(0.0, wp_l+13)
+    call SET_DSTATE(0.0, wp_k)
+    call SET_DSTATE(0.0, wp_k+1)
+    call SET_DSTATE(0.0, wp_k+2)
+    call SET_DSTATE(0.0, wp_k+3)
+    call SET_DSTATE(0.0, wp_k+4)
+    call SET_DSTATE(0.0, wp_k+5)
+    call SET_DSTATE(0.0, wp_k+6)
+    call SET_DSTATE(0.0, wp_k+7)
+    call SET_DSTATE(0.0, wp_k+8)
+    return
+  endif
+
+  !---- MODE 4：更新 NINTEG ----
+  if (GET_MODE() == 4) then
+    if (wp_k + 8 > GET_NINTEG()) call SET_NINTEG(wp_k + 8)
+    return
+  endif
+
+  !---- MODE 1：初始化 ----
+  if (GET_MODE() == 1) then
+    call SET_VAR(0.0, wp_l+13)
+    call SET_VAR(0.0, wp_l+14)
+    call SET_VAR(0.0, wp_l+15)
+    call SET_VAR(0.0, wp_l+16)
+    call SET_VAR(0.0, wp_l+17)
+    wp_vpcc = real(abs(GET_VOLT(wp_ib)), dp)
+    call btb_init(wp_p, wp_vpcc, wp_x, ierr=wp_err)
+    if (wp_err /= 0) then
+      call SET_STATE(0.0, wp_k)
+      call SET_STATE(real(wp_p%vdc_ref, kind=4), wp_k+1)
+      call SET_STATE(0.0, wp_k+2)
+      call SET_STATE(0.0, wp_k+3)
+      call SET_STATE(0.0, wp_k+4)
+      call SET_STATE(0.0, wp_k+5)
+      call SET_STATE(0.0, wp_k+6)
+      call SET_STATE(real(wp_p%z_op, kind=4), wp_k+7)
+      call SET_STATE(0.0, wp_k+8)
+      call SET_DSTATE(0.0, wp_k)
+      call SET_DSTATE(0.0, wp_k+1)
+      call SET_DSTATE(0.0, wp_k+2)
+      call SET_DSTATE(0.0, wp_k+3)
+      call SET_DSTATE(0.0, wp_k+4)
+      call SET_DSTATE(0.0, wp_k+5)
+      call SET_DSTATE(0.0, wp_k+6)
+      call SET_DSTATE(0.0, wp_k+7)
+      call SET_DSTATE(0.0, wp_k+8)
+      call SET_VAR(real(wp_err, kind=4), wp_l+17)
+      call wp_report(wp_err)
+      return
+    endif
+    call SET_STATE(real(wp_x(1), kind=4), wp_k)
+    call SET_STATE(real(wp_x(2), kind=4), wp_k+1)
+    call SET_STATE(real(wp_x(3), kind=4), wp_k+2)
+    call SET_STATE(real(wp_x(4), kind=4), wp_k+3)
+    call SET_STATE(real(wp_x(5), kind=4), wp_k+4)
+    call SET_STATE(real(wp_x(6), kind=4), wp_k+5)
+    call SET_STATE(real(wp_x(7), kind=4), wp_k+6)
+    call SET_STATE(real(wp_x(8), kind=4), wp_k+7)
+    call SET_STATE(real(wp_x(9), kind=4), wp_k+8)
+    call SET_VAR(1.0, wp_l+13)
+  endif
+
+  if (GET_VAR(wp_l+13) < 0.5) return
+
+  wp_x = [real(GET_STATE(wp_k), dp), real(GET_STATE(wp_k+1), dp), &
+          real(GET_STATE(wp_k+2), dp), real(GET_STATE(wp_k+3), dp), &
+          real(GET_STATE(wp_k+4), dp), real(GET_STATE(wp_k+5), dp), &
+          real(GET_STATE(wp_k+6), dp), real(GET_STATE(wp_k+7), dp), &
+          real(GET_STATE(wp_k+8), dp)]
+  wp_vpcc = real(abs(GET_VOLT(wp_ib)), dp)
+  call SET_VAR(real(wp_vpcc, kind=4), wp_l+14)
+
+  call btb_eval(wp_p, wp_x, wp_vpcc, wp_dx, wp_y, wp_err)
+  if (wp_err /= 0) then
+    if (nint(GET_VAR(wp_l+17)) /= wp_err) call wp_report(wp_err)
+    call SET_VAR(real(wp_err, kind=4), wp_l+17)
+    call SET_VAR(0.0, wp_l+13)
+    call SET_DSTATE(0.0, wp_k)
+    call SET_DSTATE(0.0, wp_k+1)
+    call SET_DSTATE(0.0, wp_k+2)
+    call SET_DSTATE(0.0, wp_k+3)
+    call SET_DSTATE(0.0, wp_k+4)
+    call SET_DSTATE(0.0, wp_k+5)
+    call SET_DSTATE(0.0, wp_k+6)
+    call SET_DSTATE(0.0, wp_k+7)
+    call SET_DSTATE(0.0, wp_k+8)
+    return
+  endif
+
+  ! 写 VAR 输出（y(1..13) 物理量，y(19..25) 控制/耦合量，y(26..30) 能量分布）
+  call SET_VAR(real(wp_y(1), kind=4),  wp_l+0)
+  call SET_VAR(real(wp_y(2), kind=4),  wp_l+1)
+  call SET_VAR(real(wp_y(3), kind=4),  wp_l+2)
+  call SET_VAR(real(wp_y(4), kind=4),  wp_l+3)
+  call SET_VAR(real(wp_y(5), kind=4),  wp_l+4)
+  call SET_VAR(real(wp_y(6), kind=4),  wp_l+5)
+  call SET_VAR(real(wp_y(7), kind=4),  wp_l+6)
+  call SET_VAR(real(wp_y(8), kind=4),  wp_l+7)
+  call SET_VAR(real(wp_y(9), kind=4),  wp_l+8)
+  call SET_VAR(real(wp_y(10), kind=4), wp_l+9)
+  call SET_VAR(real(wp_y(11), kind=4), wp_l+10)
+  call SET_VAR(real(wp_y(12), kind=4), wp_l+11)
+  call SET_VAR(real(wp_y(13), kind=4), wp_l+12)
+  call SET_VAR(real(wp_y(19), kind=4), wp_l+18)
+  call SET_VAR(real(wp_y(20), kind=4), wp_l+19)
+  call SET_VAR(real(wp_y(21), kind=4), wp_l+20)
+  call SET_VAR(real(wp_y(22), kind=4), wp_l+21)
+  call SET_VAR(real(wp_y(23), kind=4), wp_l+22)
+  call SET_VAR(real(wp_y(24), kind=4), wp_l+23)
+  call SET_VAR(real(wp_y(25), kind=4), wp_l+24)
+  call SET_VAR(real(wp_y(26), kind=4), wp_l+25)
+  call SET_VAR(real(wp_y(27), kind=4), wp_l+26)
+  call SET_VAR(real(wp_y(28), kind=4), wp_l+27)
+  call SET_VAR(real(wp_y(29), kind=4), wp_l+28)
+  call SET_VAR(real(wp_y(30), kind=4), wp_l+29)
+  call SET_VAR(real(wp_y(31), kind=4), wp_l+30)
+  call SET_VAR(real(wp_y(32), kind=4), wp_l+31)
+  call SET_VAR(real(wp_y(33), kind=4), wp_l+32)
+  call SET_VAR(real(wp_y(34), kind=4), wp_l+33)
+
+  !---- MODE 2：时间导数 ----
+  if (GET_MODE() == 2) then
+    call SET_DSTATE(real(wp_dx(1), kind=4), wp_k)
+    call SET_DSTATE(real(wp_dx(2), kind=4), wp_k+1)
+    call SET_DSTATE(real(wp_dx(3), kind=4), wp_k+2)
+    call SET_DSTATE(real(wp_dx(4), kind=4), wp_k+3)
+    call SET_DSTATE(real(wp_dx(5), kind=4), wp_k+4)
+    call SET_DSTATE(real(wp_dx(6), kind=4), wp_k+5)
+    call SET_DSTATE(real(wp_dx(7), kind=4), wp_k+6)
+    call SET_DSTATE(real(wp_dx(8), kind=4), wp_k+7)
+    call SET_DSTATE(real(wp_dx(9), kind=4), wp_k+8)
+  endif
+
+  ! 更新标准发电机数组（供 PSS/E 引擎与输出通道）
+  call SET_PELEC(real(wp_y(9)/(wp_sb*1.e6_dp), kind=4), MC)
+  call SET_QELEC(real(wp_y(10)/(wp_sb*1.e6_dp), kind=4), MC)
+  call SET_ETERM(real(wp_vpcc, kind=4), MC)
+  call SET_SPEED(0.0, MC)
+  call SET_ANGLE(0.0, MC)
+  call SET_PMECH(real(wp_y(8)/(wp_mb*1.e6_dp), kind=4), MC)
+  call SET_VAR(real(wp_y(9)*1.e-6_dp, kind=4), wp_l+15)
+  call SET_VAR(real(wp_y(10)*1.e-6_dp, kind=4), wp_l+16)
+  return
+
+  !==================== MODE 5/6/7：文档与数据检查 =====================
+100 continue
+  wp_ib = abs(wp_ib)
+  call wp_read_inputs(wp_ok)
+
+  if (GET_MODE() == 6) then
+    write(DBUF01, 610) NUMBUS(wp_ib), trim(GET_MACHID(MC)), &
+                       GET_ICON(wp_m), GET_ICON(wp_m+1), GET_ICON(wp_m+2), GET_ICON(wp_m+3), GET_ICON(wp_m+4), GET_ICON(wp_m+5), &
+                       (GET_CON(wp_j+wp_i), wp_i=0, 41)
+    call REPORTS(GET_IPRT(), DBUF01, 11)
+    return
+  endif
+
+  if (GET_MODE() == 5 .or. GET_MODE() == 7) then
+    if (GET_MODE() == 5) call DOCUHEADING
+    if (wp_p%rs < 0 .or. wp_p%ld <= 0 .or. wp_p%lq <= 0 .or. wp_p%psi_f <= 0) then
+      write(DBUF01, '(A,I7,A)') 'WTBTB60 bus ', NUMBUS(wp_ib), &
+        ' : suspect motor parameters'
+      call REPORTS(GET_IPRT(), DBUF01, 1)
+    endif
+    call SHOW_MODEL_INDICIES(wp_m, wp_m+5, wp_j, wp_j+41, wp_k, wp_k+8, &
+                             wp_l, wp_l+33, 0, 0)
+    write(DBUF01, 614) (GET_CON(wp_j+wp_i), wp_i=0, 41)
+    call REPORTS(GET_IPRT(), DBUF01, 9)
+    return
+  endif
+
+  return
+
+  ! USRMDL 记录输出格式（MODE 6 文档回写，NC=42 NS=9）
+  !   DBUF01 为多行缓冲，单次 WRITE 用 '/' 换行，再由 REPORTS 一次 flush
+  610 format(I7, ' ''USRMDL'' ', A, ' ''WTBTB60''  1  1  6  42  9  34'/ &
+           7X, 6(I8, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 5(ES19.10, 3X)/ &
+           7X, 2(ES19.10, 3X), '  /')
+  614 format(5(ES19.10, 3X))
+contains
+  !--------------------------------------------------------------------------
+  subroutine wp_read_inputs(ok)
+    logical, intent(out) :: ok
+    ok = .false.
+    wp_p%pole_pairs = GET_ICON(wp_m)
+    wp_p%rect_mode  = GET_ICON(wp_m+1)
+    wp_p%coupling   = GET_ICON(wp_m+2)
+    wp_p%opt_z      = GET_ICON(wp_m+3)
+    wp_p%pitch_mode = GET_ICON(wp_m+4)
+    wp_p%turb_mode  = GET_ICON(wp_m+5)
+    if (wp_p%pole_pairs <= 0) return
+    if (wp_p%rect_mode /= 1 .and. wp_p%rect_mode /= 2) return
+    if (wp_p%coupling /= 0 .and. wp_p%coupling /= 1) return
+    if (wp_p%opt_z /= 0 .and. wp_p%opt_z /= 1) return
+    if (wp_p%pitch_mode /= 0 .and. wp_p%pitch_mode /= 1) return
+    if (wp_p%turb_mode /= 0 .and. wp_p%turb_mode /= 1) return
+    wp_p%rs      = GET_CON(wp_j)
+    wp_p%ld      = GET_CON(wp_j+1)
+    wp_p%lq      = GET_CON(wp_j+2)
+    wp_p%psi_f   = GET_CON(wp_j+3)
+    wp_p%inertia = GET_CON(wp_j+4)
+    wp_p%damping = GET_CON(wp_j+5)
+    wp_p%rho0    = GET_CON(wp_j+6)
+    wp_p%r_eff   = GET_CON(wp_j+7)
+    wp_p%v_ref   = GET_CON(wp_j+8)
+    wp_p%c_dc    = GET_CON(wp_j+9)
+    wp_p%vdc_ref = GET_CON(wp_j+10)
+    wp_p%r_chop  = GET_CON(wp_j+11)
+    wp_p%v_chop_on  = GET_CON(wp_j+12)
+    wp_p%v_chop_off = GET_CON(wp_j+13)
+    wp_p%kp_vdc  = GET_CON(wp_j+14)
+    wp_p%ki_vdc  = GET_CON(wp_j+15)
+    wp_p%q_ref   = GET_CON(wp_j+16)
+    wp_p%v_lvrt  = GET_CON(wp_j+17)
+    wp_p%k_lvrt  = GET_CON(wp_j+18)
+    wp_p%p_lvrt_max = GET_CON(wp_j+19)
+    wp_p%i_max      = GET_CON(wp_j+20)
+    wp_p%kp_w    = GET_CON(wp_j+21)
+    wp_p%ki_w    = GET_CON(wp_j+22)
+    wp_p%t_i     = GET_CON(wp_j+23)
+    wp_p%alpha   = GET_CON(wp_j+24)
+    wp_p%beta    = GET_CON(wp_j+25)
+    wp_p%a1      = GET_CON(wp_j+26)
+    wp_p%a2      = GET_CON(wp_j+27)
+    wp_p%b0      = GET_CON(wp_j+28)
+    wp_p%k_veff  = GET_CON(wp_j+29)
+    wp_p%z_ref   = GET_CON(wp_j+30)
+    wp_p%z_op    = GET_CON(wp_j+31)
+    wp_p%shear   = GET_CON(wp_j+32)
+    wp_p%k_rho   = GET_CON(wp_j+33)
+    wp_p%tau_z   = GET_CON(wp_j+34)
+    wp_p%z_min   = GET_CON(wp_j+35)
+    wp_p%z_max   = GET_CON(wp_j+36)
+    wp_p%p_rated = GET_CON(wp_j+37)
+    wp_p%omega_rated = GET_CON(wp_j+38)
+    wp_p%i_ref      = GET_CON(wp_j+39)
+    wp_p%turb_f_min = GET_CON(wp_j+40)
+    wp_p%turb_f_max = GET_CON(wp_j+41)
+    wp_mb = GET_MBASE(MC)
+    wp_sb = GET_SBASE()
+    if (wp_mb <= 0._dp .or. wp_sb <= 0._dp) return
+    if (.not. btb_valid(wp_p)) return
+    ok = .true.
+  end subroutine wp_read_inputs
+
+  subroutine wp_report(code)
+    integer, intent(in) :: code
+    write(DBUF01, '(A,I7,A,A,A,I5)') 'WTBTB60 bus ', NUMBUS(wp_ib), &
+      ' machine ', trim(GET_MACHID(MC)), ' error ', code
+    call PROGRESS(DBUF01, 1)
+  end subroutine wp_report
+end subroutine WTBTB60
+
+
+!==============================================================================
+!  T-entry：coordinated call，网络求解迭代时注入网侧换流器电流（MODE 3）
+!==============================================================================
+subroutine TTBTB60(MC, SLOT)
+  use PSSDM
+  use wt_btb_core, only: dp
+  implicit none
+  integer :: MC, SLOT
+  integer :: wp_j, wp_l, wp_ib
+  real(dp) :: wp_sb, wp_pg, wp_qg, wp_mb, wp_imax_con, wp_imax_sb, wp_imag
+  real(dp) :: wp_vmag, wp_veff, wp_theta, wp_id, wp_iq, wp_floor
+  complex(dp) :: wp_v, wp_iout, wp_z, wp_norton, wp_delta
+  complex :: ccurnt
+
+  if (GET_MODE() /= 3) return
+
+  wp_j = GET_STRTIN(1, SLOT)
+  wp_l = GET_STRTIN(3, SLOT)
+  wp_ib = GET_NUMTRM(MC)
+  if (wp_ib <= 0) return
+
+  if (GET_VAR(wp_l+13) < 0.5) return
+
+  wp_sb = GET_SBASE()
+  wp_pg = real(GET_VAR(wp_l+8), dp)      ! P_gsc (W)
+  wp_qg = real(GET_VAR(wp_l+9), dp)      ! Q_gsc (var)
+  wp_v  = cmplx(GET_VOLT(wp_ib), kind=dp)
+  wp_vmag = abs(wp_v)
+
+  ! 网侧换流器作为电流源（d 轴对齐并网点电压）：
+  !   I = (I_d + j*I_q) * exp(j*theta)，I_d = P/V_eff, I_q = -Q/V_eff。
+  !   电压下限 V_floor 防止低压时 1/V 发散（功率源 I=conj(S/V) 在 V->0
+  !   时 dI/dV 发散，导致网络求解器不收敛；电流源形式则解耦）。
+  wp_floor = 0.15_dp                     ! 电压下限 pu（电流源钳位）
+  wp_veff = max(wp_vmag, wp_floor)
+  wp_theta = atan2(aimag(wp_v), real(wp_v))
+
+  wp_id =  wp_pg / (wp_sb * 1.e6_dp) / wp_veff
+  wp_iq = -wp_qg / (wp_sb * 1.e6_dp) / wp_veff
+
+  ! 换流器电流限幅（pu，基于 MBASE，折算到 SBASE）
+  wp_mb = GET_MBASE(MC)
+  wp_imax_con = GET_CON(wp_j+20)          ! I_max（pu，基于 MBASE）
+  wp_imax_sb = wp_imax_con * (wp_mb / wp_sb)
+  wp_imag = hypot(wp_id, wp_iq)
+  if (wp_imag > wp_imax_sb .and. wp_imag > 1.e-12_dp) then
+    wp_id = wp_id * (wp_imax_sb / wp_imag)
+    wp_iq = wp_iq * (wp_imax_sb / wp_imag)
+  endif
+
+  ! 旋到网络坐标系
+  wp_iout = cmplx(wp_id, wp_iq, dp) * cmplx(cos(wp_theta), sin(wp_theta), dp)
+
+  ! Norton 补偿：电流源 + 源阻抗并联（ZSORCE 为换流器接口电抗）
+  wp_z = cmplx(GET_ZSORCE(MC), kind=dp) * (wp_sb / GET_MBASE(MC))
+  if (abs(wp_z) > 1.e-10_dp) then
+    wp_norton = wp_iout + wp_v/wp_z
+  else
+    wp_norton = wp_iout
+  endif
+
+  if (.not. GET_IFLAG()) then
+    wp_delta = wp_norton - cmplx(GET_ISORCE(MC), kind=dp)
+    ccurnt = GET_CURNT(wp_ib) + cmplx(real(wp_delta), aimag(wp_delta), kind=4)
+    call SET_CURNT(ccurnt, wp_ib)
+  endif
+  return
+end subroutine TTBTB60
