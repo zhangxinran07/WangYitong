@@ -4,6 +4,7 @@
 
 [下载完整归档 WangYitong.zip](https://github.com/zhangxinran07/WangYitong/releases/tag/v1.1.0) · [机组参数与试验说明](diesel50/模型说明与对照.md) · [完整对照表](diesel50/comparison.csv) · [6 Hz 复核表](diesel50/frequency_checks.csv)
 
+[新增的 6 Hz 对照试验](diesel50/six_hz.md) · [逐项结果](diesel50/six_hz.csv)
 
 ## 6 Hz 是怎么来的
 

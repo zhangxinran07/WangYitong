@@ -1,0 +1,124 @@
+
+ PSS(R)E auxiliary program - NT Version
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+          SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+ LINEAR SYSTEM ANALYSIS PROGRAM INITIATED ON MON, DEC 28 2026  22:20
+
+ ACTIVITY?  ENTER MATRIX INPUT FILE NAME (0 TO EXIT): 
+ *** ELIMINATING A MATRIX ROWS WITH ALL ZEROES ***
+select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>       PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 28 2026  22:20
+  08/19/93 UW ARCHIVE           100.0  1962 W                         ELIMINATED
+  IEEE 14 BUS TEST CASE                                                     ROWS
+
+   ROW   BUS  X-- NAME --X  MC  MODEL   STATE
+     4     2      BUS2        69  1   GENTPJ1             K+3
+    10     8      BUS8        69  1   GENTPJ1             K+3
+    36                                    36
+    41                                    41
+    48                                    48
+    49                                    49
+    51                                    51
+
+ ACTIVITY? 
+ ACTIVITY?  ISOLATED NATURAL MODE CORRESPONDING TO EIGENVALUE    29
+ FREQUENCY RESPONSE RESULTS WILL BE QUESTIONABLE
+select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>       PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 28 2026  22:20
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NABLA                      THETA
+
+ -0.601E+02 J 0.971E+02  -0.351E+02 J 0.650E+02  -0.232E+02 J 0.344E+02
+ -0.601E+02 J-0.971E+02  -0.351E+02 J-0.650E+02  -0.231E+02 J-0.344E+02
+ -0.103E+03 J 0.409E+02  -0.256E+04 J 0.343E+03   0.204E+04 J 0.992E+03
+ -0.103E+03 J-0.409E+02  -0.256E+04 J-0.343E+03   0.204E+04 J-0.992E+03
+ -0.111E+03 J 0.372E+02   0.225E+04 J-0.821E+03   0.617E+03 J-0.886E+03
+ -0.111E+03 J-0.372E+02   0.225E+04 J 0.821E+03   0.617E+03 J 0.886E+03
+ -0.431E+02 J 0.325E+02   0.120E+04 J 0.144E+03   0.314E+03 J-0.106E+03
+ -0.431E+02 J-0.325E+02   0.120E+04 J-0.144E+03   0.315E+03 J 0.106E+03
+ -0.281E+01 J 0.324E+02   0.450E+02 J-0.750E+02  -0.374E+02 J 0.806E+02
+ -0.281E+01 J-0.324E+02   0.450E+02 J 0.750E+02  -0.374E+02 J-0.806E+02
+ -0.239E+02 J 0.221E+02  -0.670E+02 J-0.234E+03   0.835E+02 J 0.137E+03
+ -0.239E+02 J-0.221E+02  -0.670E+02 J 0.234E+03   0.835E+02 J-0.137E+03
+ -0.363E+02 J 0.183E+02  -0.110E+04 J-0.731E+03   0.915E+03 J 0.105E+04
+ -0.363E+02 J-0.183E+02  -0.110E+04 J 0.731E+03   0.915E+03 J-0.105E+04
+ -0.238E+02 J 0.159E+02   0.396E+02 J 0.216E+02  -0.246E+02 J-0.300E+02
+ -0.238E+02 J-0.159E+02   0.396E+02 J-0.216E+02  -0.246E+02 J 0.300E+02
+ -0.522E+02 J 0.143E+02   0.122E+04 J-0.149E+04   0.855E+03 J-0.820E+03
+ -0.522E+02 J-0.143E+02   0.122E+04 J 0.149E+04   0.855E+03 J 0.820E+03
+ -0.972E+02 J 0.492E+01   0.104E+00 J-0.621E+02   0.381E+00 J-0.255E+02
+ -0.972E+02 J-0.492E+01   0.103E+00 J 0.621E+02   0.381E+00 J 0.255E+02
+ -0.841E+00 J 0.168E+01  -0.166E+02 J-0.638E+02  -0.801E+02 J 0.494E+02
+ -0.841E+00 J-0.168E+01  -0.166E+02 J 0.638E+02  -0.801E+02 J-0.494E+02
+ -0.126E+01 J 0.944E+00  -0.106E+03 J-0.195E+02  -0.825E+02 J 0.285E+02
+ -0.126E+01 J-0.944E+00  -0.106E+03 J 0.195E+02  -0.825E+02 J-0.285E+02
+ -0.588E+02 J 0.518E-04   0.817E+01 J 0.259E+03   0.393E+02 J 0.449E+02
+ -0.588E+02 J-0.518E-04   0.817E+01 J-0.259E+03   0.393E+02 J-0.449E+02
+ -0.131E+04 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.173E+03 J 0.000E+00  -0.357E+02 J-0.456E-03   0.444E+02 J-0.459E-03
+ -0.172E+03 J 0.000E+00   0.382E+02 J 0.570E-03  -0.461E+02 J 0.508E-03
+ -0.151E+03 J 0.000E+00   0.665E+03 J 0.213E-02   0.911E+03 J-0.213E-02
+ -0.148E+03 J 0.000E+00   0.652E+03 J-0.913E-02   0.960E+03 J-0.230E-02
+ -0.141E+03 J 0.000E+00   0.154E+04 J-0.761E-02  -0.479E+03 J-0.265E-03
+ -0.500E+02 J 0.000E+00  -0.599E-02 J-0.500E-08   0.176E-02 J 0.297E-08
+ -0.500E+02 J 0.000E+00   0.205E-02 J 0.309E-08  -0.115E-02 J-0.456E-08
+ -0.500E+02 J 0.000E+00  -0.849E-05 J 0.342E-05  -0.164E-04 J-0.638E-05
+ -0.395E+02 J 0.000E+00  -0.256E+04 J 0.290E-02  -0.127E+04 J 0.467E-03
+ -0.153E+02 J 0.000E+00  -0.681E+01 J 0.872E-03  -0.440E+01 J 0.124E-03
+ -0.100E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.371E+01 J 0.000E+00   0.637E+02 J 0.913E-03   0.804E+02 J-0.381E-03
+  0.365E+01 J 0.000E+00  -0.286E+01 J-0.200E-03   0.184E+01 J 0.117E-03
+ -0.100E+01 J 0.000E+00  -0.209E-05 J 0.925E-11  -0.104E-05 J-0.112E-10
+ -0.100E+01 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+  0.997E+00 J 0.000E+00   0.145E+02 J-0.823E-05   0.704E+01 J 0.472E-05
+  0.136E-04 J 0.000E+00   0.487E-04 J-0.266E-04  -0.948E-03 J-0.149E-03
+ -0.370E-10 J 0.000E+00   0.338E-04 J-0.367E-04   0.116E-02 J 0.488E-04
+ B MATRIX MISMATCH     13      1 -0.6836E-02 -0.1087E-01. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     13      2  0.2560E-02 -0.8678E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     14      1 -0.5859E-02 -0.1146E-01. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     14      2  0.3666E-02 -0.6719E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     15      1 -0.6686E-03  0.3924E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     15      2 -0.4847E-02 -0.1073E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     19      1 -0.1445E-02 -0.8365E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     19      2 -0.5859E-02 -0.6956E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     20      1 -0.2865E-02 -0.1285E-01. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     20      2 -0.3418E-02 -0.8691E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     21      1 -0.2193E-02  0.1328E-01. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     21      2 -0.2094E-02  0.6689E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     27      1  0.3546E-03  0.1233E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     32      1 -0.6283E-04 -0.1043E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     33      1 -0.1056E-02 -0.3124E-02. FRRS AND PRFA QUESTIONABLE
+
+ ACTIVITY? select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>  ENTER OUTPUT FILE NAME:  ENTER FILE OPTIONS [LIST|FTNCC] [REWIND|APPEND]: 
+ ACTIVITY? 
+ ENTER DESIRED OUTPUT OF EIGEN ANALYSIS RESULTS:
+   0 TO EXIT            1 FOR EIGENVALUES
+   2 FOR EIGENVECTORS   3 FOR EIGENVALUES AND EIGENVECTORS
+   4 FOR EIGENVALUES AND EIGENVECTORS OF SYNCHRONOUS MACHINE ANGLES: select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>  ENTER OUTPUT FILE NAME:  ENTER FILE OPTIONS [LIST|FTNCC] [REWIND|APPEND]:  ENTER 0 TO EXIT, 1 FOR NEXT PAGE: 
+ ACTIVITY? 

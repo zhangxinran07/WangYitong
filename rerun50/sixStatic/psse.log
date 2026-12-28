@@ -1,0 +1,4975 @@
+
+ PSS(R)E Version 36
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+
+           SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+       1000 BUS POWER SYSTEM SIMULATOR--PSS(R)E-36.2.1
+
+             INITIATED ON MON, DEC 28 2026  22:19
+ Library added:%TEMP%\wyt50_9tzy9tv1\wind36.dll
+BEGIN_JOB std0
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ There are no Plot Channels for deletion
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "std0.out"
+
+ Channel output file is "std0.out"
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+ -0.0040  5.58114E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24677E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    4.00573E-04 POWR     1[BUS1        69.000]1   0.12000     POWR     2[BUS2        69.000]1
+     7   -1.95359E-09 POWR     4[BUS4        69.000]1   0.12000     POWR     8[BUS8        69.000]1
+     9   -4.92760E-02 VARS     1[BUS1        69.000]1  -2.11669E-02 VARS     2[BUS2        69.000]1
+    11    4.41208E-02 VARS     4[BUS4        69.000]1   1.94184E-02 VARS     8[BUS8        69.000]1
+    13     0.0000     SPD      1[BUS1        69.000]1    0.0000     SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1    0.0000     SPD      8[BUS8        69.000]1
+    17     0.0000     FREQ      1 [BUS1        69.000]   0.0000     FREQ      2 [BUS2        69.000]
+    19     0.0000     FREQ      3 [BUS3        69.000]   0.0000     FREQ      4 [BUS4        69.000]
+    21     0.0000     FREQ      5 [BUS5        69.000]   0.0000     FREQ      6 [BUS6        138.00]
+    23     0.0000     FREQ      7 [BUS7        138.00]   0.0000     FREQ      8 [BUS8        69.000]
+    25     0.0000     FREQ      9 [BUS9        138.00]   0.0000     FREQ     10 [BUS10       138.00]
+    27     0.0000     FREQ     11 [BUS11       138.00]   0.0000     FREQ     12 [BUS12       138.00]
+    29     0.0000     FREQ     13 [BUS13       138.00]   0.0000     FREQ     14 [BUS14       138.00]
+    31     0.0000     FREQ     15 [BUS15       69.000]   0.0000     FREQ     16 [BUS16       69.000]
+    33     0.0000     FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.0000  5.57904E-03   54.156      7.24647E-02   44.161      4.00560E-04  0.12000
+     7   -3.62358E-31  0.12000     -4.92755E-02 -2.11669E-02  4.41208E-02  1.94183E-02
+    13   -5.45988E-09 -2.27192E-08   0.0000      3.47471E-08  2.71303E-09  2.49237E-09
+    19    2.55000E-09  2.59209E-09  2.60792E-09  2.69336E-09  2.86952E-09  3.13357E-09
+    25    2.77754E-09  2.76645E-09  2.73459E-09  2.68056E-09  2.70865E-09  2.74388E-09
+    31    2.62532E-09  2.59939E-09  2.67200E-09   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0200       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3179       0.0000       2.7662
+    55    2.00287E-03  0.67355       0.0000      0.67352
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) added ***
+
+ Channel output file is "std0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.0000  5.57904E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24652E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    1.95356E-03 POWR     1[BUS1        69.000]1   0.12059     POWR     2[BUS2        69.000]1
+     7   -3.62362E-31 POWR     4[BUS4        69.000]1   0.12034     POWR     8[BUS8        69.000]1
+     9   -4.93545E-02 VARS     1[BUS1        69.000]1  -2.10439E-02 VARS     2[BUS2        69.000]1
+    11    4.41213E-02 VARS     4[BUS4        69.000]1   1.94901E-02 VARS     8[BUS8        69.000]1
+    13   -5.45988E-09 SPD      1[BUS1        69.000]1  -2.27192E-08 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1   3.47471E-08 SPD      8[BUS8        69.000]1
+    17    2.71303E-09 FREQ      1 [BUS1        69.000]  2.49237E-09 FREQ      2 [BUS2        69.000]
+    19    2.55000E-09 FREQ      3 [BUS3        69.000]  2.59209E-09 FREQ      4 [BUS4        69.000]
+    21    2.60792E-09 FREQ      5 [BUS5        69.000]  2.69336E-09 FREQ      6 [BUS6        138.00]
+    23    2.86952E-09 FREQ      7 [BUS7        138.00]  3.13357E-09 FREQ      8 [BUS8        69.000]
+    25    2.77754E-09 FREQ      9 [BUS9        138.00]  2.76645E-09 FREQ     10 [BUS10       138.00]
+    27    2.73459E-09 FREQ     11 [BUS11       138.00]  2.68056E-09 FREQ     12 [BUS12       138.00]
+    29    2.70865E-09 FREQ     13 [BUS13       138.00]  2.74388E-09 FREQ     14 [BUS14       138.00]
+    31    2.62532E-09 FREQ     15 [BUS15       69.000]  2.59939E-09 FREQ     16 [BUS16       69.000]
+    33    2.67200E-09 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0093     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.1000 -0.41535       53.778     -0.35302       43.842      1.60417E-03  0.12050
+     7   -2.49565E-33  0.12082     -4.95611E-02 -2.10275E-02  4.40554E-02  1.97439E-02
+    13   -2.90147E-04 -2.75399E-04   0.0000     -2.98203E-04 -2.24547E-04 -2.25022E-04
+    19   -2.25009E-04 -2.24966E-04 -2.24932E-04 -2.25012E-04 -2.25084E-04 -2.25200E-04
+    25   -2.25070E-04 -2.25073E-04 -2.25056E-04 -2.25006E-04 -2.24992E-04 -2.25044E-04
+    31   -2.24860E-04 -2.24900E-04 -2.24929E-04   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0201       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3161       0.0000       2.7592
+    55    2.00287E-03  0.67603       0.0000      0.67533
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) deleted ***
+
+ Channel output file is "std0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.1000 -0.41535     ANGL     1[BUS1        69.000]1    53.778     ANGL     2[BUS2        69.000]1
+     3   -0.36564     ANGL     4[BUS4        69.000]1    43.842     ANGL     8[BUS8        69.000]1
+     5    8.95190E-05 POWR     1[BUS1        69.000]1   0.11992     POWR     2[BUS2        69.000]1
+     7   -2.49565E-33 POWR     4[BUS4        69.000]1   0.12050     POWR     8[BUS8        69.000]1
+     9   -4.95148E-02 VARS     1[BUS1        69.000]1  -2.11576E-02 VARS     2[BUS2        69.000]1
+    11    4.40554E-02 VARS     4[BUS4        69.000]1   1.96607E-02 VARS     8[BUS8        69.000]1
+    13   -2.90147E-04 SPD      1[BUS1        69.000]1  -2.75399E-04 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1  -2.98203E-04 SPD      8[BUS8        69.000]1
+    17   -2.24547E-04 FREQ      1 [BUS1        69.000] -2.25022E-04 FREQ      2 [BUS2        69.000]
+    19   -2.25009E-04 FREQ      3 [BUS3        69.000] -2.24966E-04 FREQ      4 [BUS4        69.000]
+    21   -2.24932E-04 FREQ      5 [BUS5        69.000] -2.25012E-04 FREQ      6 [BUS6        138.00]
+    23   -2.25084E-04 FREQ      7 [BUS7        138.00] -2.25200E-04 FREQ      8 [BUS8        69.000]
+    25   -2.25070E-04 FREQ      9 [BUS9        138.00] -2.25073E-04 FREQ     10 [BUS10       138.00]
+    27   -2.25056E-04 FREQ     11 [BUS11       138.00] -2.25006E-04 FREQ     12 [BUS12       138.00]
+    29   -2.24992E-04 FREQ     13 [BUS13       138.00] -2.25044E-04 FREQ     14 [BUS14       138.00]
+    31   -2.24860E-04 FREQ     15 [BUS15       69.000] -2.24900E-04 FREQ     16 [BUS16       69.000]
+    33   -2.24929E-04 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0201     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3161     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7592     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67603     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67533     PMEC     8[BUS8        69.000]1
+
+  5.0000 -7.09708E-02   54.150     -3.05663E-03   44.112      4.09323E-04  0.12000
+     7    -0.0000      0.12001     -4.84680E-02 -2.14208E-02  4.36800E-02  1.92966E-02
+    13   -2.16713E-06  1.05008E-06   0.0000     -1.15188E-06 -2.04830E-06 -2.02575E-06
+    19   -2.01939E-06 -2.01068E-06 -2.01891E-06 -2.02311E-06 -2.02039E-06 -2.03355E-06
+    25   -2.01623E-06 -2.01665E-06 -2.01906E-06 -2.02336E-06 -2.02297E-06 -2.01873E-06
+    31   -2.02218E-06 -2.01324E-06 -2.02548E-06   1.0201       1.0201       1.0201
+    37     1.0201       1.0192       1.0135       1.0169       1.0201       1.0135
+    43     1.0107       1.0093       1.0139       1.0165       1.0139       1.0191
+    49     1.0200       1.0164       0.0000       2.3124       0.0000       2.7641
+    55    2.00287E-03  0.67354       0.0000      0.67359
+END_JOB std0
+BEGIN_JOB std100
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "std100.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT std100 0
+END_JOB std100
+BEGIN_JOB std10
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "std10.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT std10 0
+END_JOB std10
+BEGIN_JOB std1
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "std1.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT std1 0
+END_JOB std1
+BEGIN_JOB fast0
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fast0.out"
+
+ Channel output file is "fast0.out"
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+ -0.0040  5.58114E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24677E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    4.00573E-04 POWR     1[BUS1        69.000]1   0.12000     POWR     2[BUS2        69.000]1
+     7   -1.95359E-09 POWR     4[BUS4        69.000]1   0.12000     POWR     8[BUS8        69.000]1
+     9   -4.92760E-02 VARS     1[BUS1        69.000]1  -2.11669E-02 VARS     2[BUS2        69.000]1
+    11    4.41208E-02 VARS     4[BUS4        69.000]1   1.94184E-02 VARS     8[BUS8        69.000]1
+    13     0.0000     SPD      1[BUS1        69.000]1    0.0000     SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1    0.0000     SPD      8[BUS8        69.000]1
+    17     0.0000     FREQ      1 [BUS1        69.000]   0.0000     FREQ      2 [BUS2        69.000]
+    19     0.0000     FREQ      3 [BUS3        69.000]   0.0000     FREQ      4 [BUS4        69.000]
+    21     0.0000     FREQ      5 [BUS5        69.000]   0.0000     FREQ      6 [BUS6        138.00]
+    23     0.0000     FREQ      7 [BUS7        138.00]   0.0000     FREQ      8 [BUS8        69.000]
+    25     0.0000     FREQ      9 [BUS9        138.00]   0.0000     FREQ     10 [BUS10       138.00]
+    27     0.0000     FREQ     11 [BUS11       138.00]   0.0000     FREQ     12 [BUS12       138.00]
+    29     0.0000     FREQ     13 [BUS13       138.00]   0.0000     FREQ     14 [BUS14       138.00]
+    31     0.0000     FREQ     15 [BUS15       69.000]   0.0000     FREQ     16 [BUS16       69.000]
+    33     0.0000     FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.0000  5.57904E-03   54.156      7.24647E-02   44.161      4.00560E-04  0.12000
+     7   -3.62358E-31  0.12000     -4.92755E-02 -2.11669E-02  4.41208E-02  1.94183E-02
+    13   -5.45988E-09 -2.27192E-08   0.0000      3.47471E-08  2.71303E-09  2.49237E-09
+    19    2.55000E-09  2.59209E-09  2.60792E-09  2.69336E-09  2.86952E-09  3.13357E-09
+    25    2.77754E-09  2.76645E-09  2.73459E-09  2.68056E-09  2.70865E-09  2.74388E-09
+    31    2.62532E-09  2.59939E-09  2.67200E-09   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0200       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3179       0.0000       2.7662
+    55    2.00287E-03  0.67355       0.0000      0.67352
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) added ***
+
+ Channel output file is "fast0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.0000  5.57904E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24652E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    1.95356E-03 POWR     1[BUS1        69.000]1   0.12059     POWR     2[BUS2        69.000]1
+     7   -3.62362E-31 POWR     4[BUS4        69.000]1   0.12034     POWR     8[BUS8        69.000]1
+     9   -4.93545E-02 VARS     1[BUS1        69.000]1  -2.10439E-02 VARS     2[BUS2        69.000]1
+    11    4.41213E-02 VARS     4[BUS4        69.000]1   1.94901E-02 VARS     8[BUS8        69.000]1
+    13   -5.45988E-09 SPD      1[BUS1        69.000]1  -2.27192E-08 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1   3.47471E-08 SPD      8[BUS8        69.000]1
+    17    2.71303E-09 FREQ      1 [BUS1        69.000]  2.49237E-09 FREQ      2 [BUS2        69.000]
+    19    2.55000E-09 FREQ      3 [BUS3        69.000]  2.59209E-09 FREQ      4 [BUS4        69.000]
+    21    2.60792E-09 FREQ      5 [BUS5        69.000]  2.69336E-09 FREQ      6 [BUS6        138.00]
+    23    2.86952E-09 FREQ      7 [BUS7        138.00]  3.13357E-09 FREQ      8 [BUS8        69.000]
+    25    2.77754E-09 FREQ      9 [BUS9        138.00]  2.76645E-09 FREQ     10 [BUS10       138.00]
+    27    2.73459E-09 FREQ     11 [BUS11       138.00]  2.68056E-09 FREQ     12 [BUS12       138.00]
+    29    2.70865E-09 FREQ     13 [BUS13       138.00]  2.74388E-09 FREQ     14 [BUS14       138.00]
+    31    2.62532E-09 FREQ     15 [BUS15       69.000]  2.59939E-09 FREQ     16 [BUS16       69.000]
+    33    2.67200E-09 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0093     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.1000 -0.40638       53.793     -0.34350       43.854      1.52618E-03  0.12056
+     7   -2.49567E-33  0.12084     -4.95886E-02 -2.10051E-02  4.40539E-02  1.97477E-02
+    13   -2.73707E-04 -2.55717E-04   0.0000     -2.78038E-04 -2.16327E-04 -2.16683E-04
+    19   -2.16665E-04 -2.16620E-04 -2.16599E-04 -2.16644E-04 -2.16654E-04 -2.16660E-04
+    25   -2.16664E-04 -2.16673E-04 -2.16671E-04 -2.16636E-04 -2.16621E-04 -2.16652E-04
+    31   -2.16531E-04 -2.16557E-04 -2.16561E-04   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0201       1.0135
+    43     1.0107       1.0093       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3159       0.0000       2.7591
+    55    2.00287E-03  0.67661       0.0000      0.67599
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) deleted ***
+
+ Channel output file is "fast0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.1000 -0.40638     ANGL     1[BUS1        69.000]1    53.793     ANGL     2[BUS2        69.000]1
+     3   -0.35539     ANGL     4[BUS4        69.000]1    43.854     ANGL     8[BUS8        69.000]1
+     5    9.38337E-06 POWR     1[BUS1        69.000]1   0.11999     POWR     2[BUS2        69.000]1
+     7   -2.49566E-33 POWR     4[BUS4        69.000]1   0.12052     POWR     8[BUS8        69.000]1
+     9   -4.95401E-02 VARS     1[BUS1        69.000]1  -2.11346E-02 VARS     2[BUS2        69.000]1
+    11    4.40538E-02 VARS     4[BUS4        69.000]1   1.96656E-02 VARS     8[BUS8        69.000]1
+    13   -2.73707E-04 SPD      1[BUS1        69.000]1  -2.55717E-04 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1  -2.78038E-04 SPD      8[BUS8        69.000]1
+    17   -2.16327E-04 FREQ      1 [BUS1        69.000] -2.16683E-04 FREQ      2 [BUS2        69.000]
+    19   -2.16665E-04 FREQ      3 [BUS3        69.000] -2.16620E-04 FREQ      4 [BUS4        69.000]
+    21   -2.16599E-04 FREQ      5 [BUS5        69.000] -2.16644E-04 FREQ      6 [BUS6        138.00]
+    23   -2.16654E-04 FREQ      7 [BUS7        138.00] -2.16660E-04 FREQ      8 [BUS8        69.000]
+    25   -2.16664E-04 FREQ      9 [BUS9        138.00] -2.16673E-04 FREQ     10 [BUS10       138.00]
+    27   -2.16671E-04 FREQ     11 [BUS11       138.00] -2.16636E-04 FREQ     12 [BUS12       138.00]
+    29   -2.16621E-04 FREQ     13 [BUS13       138.00] -2.16652E-04 FREQ     14 [BUS14       138.00]
+    31   -2.16531E-04 FREQ     15 [BUS15       69.000] -2.16557E-04 FREQ     16 [BUS16       69.000]
+    33   -2.16561E-04 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0201     VOLT      8 [BUS8        69.000]   1.0135     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0093     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3159     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7591     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67661     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67599     PMEC     8[BUS8        69.000]1
+
+  5.0000 -6.39146E-02   54.151      3.90670E-03   44.116      4.08419E-04  0.12000
+     7    -0.0000      0.12001     -4.85432E-02 -2.13974E-02  4.37206E-02  1.93087E-02
+    13   -1.94998E-06  9.54791E-07   0.0000     -9.62364E-07 -1.82942E-06 -1.80946E-06
+    19   -1.80215E-06 -1.79308E-06 -1.80102E-06 -1.80266E-06 -1.79585E-06 -1.80006E-06
+    25   -1.79366E-06 -1.79444E-06 -1.79770E-06 -1.80272E-06 -1.80232E-06 -1.79698E-06
+    31   -1.80434E-06 -1.79581E-06 -1.80484E-06   1.0201       1.0201       1.0201
+    37     1.0201       1.0192       1.0135       1.0169       1.0200       1.0135
+    43     1.0107       1.0093       1.0139       1.0165       1.0139       1.0191
+    49     1.0200       1.0164       0.0000       2.3129       0.0000       2.7643
+    55    2.00287E-03  0.67354       0.0000      0.67358
+END_JOB fast0
+BEGIN_JOB fast100
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fast100.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT fast100 0
+END_JOB fast100
+BEGIN_JOB fast10
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fast10.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT fast10 0
+END_JOB fast10
+BEGIN_JOB fast1
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fast1.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT fast1 0
+END_JOB fast1
+BEGIN_JOB slow0
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "slow0.out"
+
+ Channel output file is "slow0.out"
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+ -0.0040  5.58114E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24677E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    4.00573E-04 POWR     1[BUS1        69.000]1   0.12000     POWR     2[BUS2        69.000]1
+     7   -1.95359E-09 POWR     4[BUS4        69.000]1   0.12000     POWR     8[BUS8        69.000]1
+     9   -4.92760E-02 VARS     1[BUS1        69.000]1  -2.11669E-02 VARS     2[BUS2        69.000]1
+    11    4.41208E-02 VARS     4[BUS4        69.000]1   1.94184E-02 VARS     8[BUS8        69.000]1
+    13     0.0000     SPD      1[BUS1        69.000]1    0.0000     SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1    0.0000     SPD      8[BUS8        69.000]1
+    17     0.0000     FREQ      1 [BUS1        69.000]   0.0000     FREQ      2 [BUS2        69.000]
+    19     0.0000     FREQ      3 [BUS3        69.000]   0.0000     FREQ      4 [BUS4        69.000]
+    21     0.0000     FREQ      5 [BUS5        69.000]   0.0000     FREQ      6 [BUS6        138.00]
+    23     0.0000     FREQ      7 [BUS7        138.00]   0.0000     FREQ      8 [BUS8        69.000]
+    25     0.0000     FREQ      9 [BUS9        138.00]   0.0000     FREQ     10 [BUS10       138.00]
+    27     0.0000     FREQ     11 [BUS11       138.00]   0.0000     FREQ     12 [BUS12       138.00]
+    29     0.0000     FREQ     13 [BUS13       138.00]   0.0000     FREQ     14 [BUS14       138.00]
+    31     0.0000     FREQ     15 [BUS15       69.000]   0.0000     FREQ     16 [BUS16       69.000]
+    33     0.0000     FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.0000  5.57904E-03   54.156      7.24647E-02   44.161      4.00560E-04  0.12000
+     7   -3.62358E-31  0.12000     -4.92755E-02 -2.11669E-02  4.41208E-02  1.94183E-02
+    13   -5.45988E-09 -2.27192E-08   0.0000      3.47471E-08  2.71303E-09  2.49237E-09
+    19    2.55000E-09  2.59209E-09  2.60792E-09  2.69336E-09  2.86952E-09  3.13357E-09
+    25    2.77754E-09  2.76645E-09  2.73459E-09  2.68056E-09  2.70865E-09  2.74388E-09
+    31    2.62532E-09  2.59939E-09  2.67200E-09   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0200       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3179       0.0000       2.7662
+    55    2.00287E-03  0.67355       0.0000      0.67352
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) added ***
+
+ Channel output file is "slow0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.0000  5.57904E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24652E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    1.95356E-03 POWR     1[BUS1        69.000]1   0.12059     POWR     2[BUS2        69.000]1
+     7   -3.62362E-31 POWR     4[BUS4        69.000]1   0.12034     POWR     8[BUS8        69.000]1
+     9   -4.93545E-02 VARS     1[BUS1        69.000]1  -2.10439E-02 VARS     2[BUS2        69.000]1
+    11    4.41213E-02 VARS     4[BUS4        69.000]1   1.94901E-02 VARS     8[BUS8        69.000]1
+    13   -5.45988E-09 SPD      1[BUS1        69.000]1  -2.27192E-08 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1   3.47471E-08 SPD      8[BUS8        69.000]1
+    17    2.71303E-09 FREQ      1 [BUS1        69.000]  2.49237E-09 FREQ      2 [BUS2        69.000]
+    19    2.55000E-09 FREQ      3 [BUS3        69.000]  2.59209E-09 FREQ      4 [BUS4        69.000]
+    21    2.60792E-09 FREQ      5 [BUS5        69.000]  2.69336E-09 FREQ      6 [BUS6        138.00]
+    23    2.86952E-09 FREQ      7 [BUS7        138.00]  3.13357E-09 FREQ      8 [BUS8        69.000]
+    25    2.77754E-09 FREQ      9 [BUS9        138.00]  2.76645E-09 FREQ     10 [BUS10       138.00]
+    27    2.73459E-09 FREQ     11 [BUS11       138.00]  2.68056E-09 FREQ     12 [BUS12       138.00]
+    29    2.70865E-09 FREQ     13 [BUS13       138.00]  2.74388E-09 FREQ     14 [BUS14       138.00]
+    31    2.62532E-09 FREQ     15 [BUS15       69.000]  2.59939E-09 FREQ     16 [BUS16       69.000]
+    33    2.67200E-09 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0093     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.1000 -0.41850       53.772     -0.35645       43.837      1.64249E-03  0.12047
+     7   -2.49564E-33  0.12082     -4.95482E-02 -2.10387E-02  4.40559E-02  1.97427E-02
+    13   -2.97622E-04 -2.85769E-04   0.0000     -3.07493E-04 -2.27742E-04 -2.28285E-04
+    19   -2.28271E-04 -2.28227E-04 -2.28187E-04 -2.28281E-04 -2.28379E-04 -2.28536E-04
+    25   -2.28354E-04 -2.28356E-04 -2.28332E-04 -2.28276E-04 -2.28262E-04 -2.28322E-04
+    31   -2.28112E-04 -2.28159E-04 -2.28197E-04   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0201       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3162       0.0000       2.7593
+    55    2.00287E-03  0.67560       0.0000      0.67493
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) deleted ***
+
+ Channel output file is "slow0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.1000 -0.41850     ANGL     1[BUS1        69.000]1    53.772     ANGL     2[BUS2        69.000]1
+     3   -0.36941     ANGL     4[BUS4        69.000]1    43.837     ANGL     8[BUS8        69.000]1
+     5    1.28973E-04 POWR     1[BUS1        69.000]1   0.11989     POWR     2[BUS2        69.000]1
+     7   -2.49564E-33 POWR     4[BUS4        69.000]1   0.12049     POWR     8[BUS8        69.000]1
+     9   -4.95028E-02 VARS     1[BUS1        69.000]1  -2.11690E-02 VARS     2[BUS2        69.000]1
+    11    4.40559E-02 VARS     4[BUS4        69.000]1   1.96594E-02 VARS     8[BUS8        69.000]1
+    13   -2.97622E-04 SPD      1[BUS1        69.000]1  -2.85769E-04 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1  -3.07493E-04 SPD      8[BUS8        69.000]1
+    17   -2.27742E-04 FREQ      1 [BUS1        69.000] -2.28285E-04 FREQ      2 [BUS2        69.000]
+    19   -2.28271E-04 FREQ      3 [BUS3        69.000] -2.28227E-04 FREQ      4 [BUS4        69.000]
+    21   -2.28187E-04 FREQ      5 [BUS5        69.000] -2.28281E-04 FREQ      6 [BUS6        138.00]
+    23   -2.28379E-04 FREQ      7 [BUS7        138.00] -2.28536E-04 FREQ      8 [BUS8        69.000]
+    25   -2.28354E-04 FREQ      9 [BUS9        138.00] -2.28356E-04 FREQ     10 [BUS10       138.00]
+    27   -2.28332E-04 FREQ     11 [BUS11       138.00] -2.28276E-04 FREQ     12 [BUS12       138.00]
+    29   -2.28262E-04 FREQ     13 [BUS13       138.00] -2.28322E-04 FREQ     14 [BUS14       138.00]
+    31   -2.28112E-04 FREQ     15 [BUS15       69.000] -2.28159E-04 FREQ     16 [BUS16       69.000]
+    33   -2.28197E-04 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0201     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3162     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7593     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67560     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67493     PMEC     8[BUS8        69.000]1
+
+  5.0000 -6.92451E-02   54.149     -1.32454E-03   44.114      4.09459E-04  0.11998
+     7    -0.0000      0.12003     -4.84916E-02 -2.14190E-02  4.36918E-02  1.93079E-02
+    13   -2.31575E-06  2.42029E-07   0.0000     -2.88483E-08 -2.25064E-06 -2.23510E-06
+    19   -2.20204E-06 -2.17252E-06 -2.18904E-06 -2.14659E-06 -2.06220E-06 -1.91939E-06
+    25   -2.09411E-06 -2.10252E-06 -2.12340E-06 -2.14327E-06 -2.14052E-06 -2.11396E-06
+    31   -2.19302E-06 -2.17598E-06 -2.14403E-06   1.0201       1.0201       1.0201
+    37     1.0201       1.0192       1.0135       1.0169       1.0201       1.0135
+    43     1.0107       1.0093       1.0139       1.0165       1.0139       1.0191
+    49     1.0200       1.0164       0.0000       2.3126       0.0000       2.7641
+    55    2.00287E-03  0.67355       0.0000      0.67359
+END_JOB slow0
+BEGIN_JOB slow100
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "slow100.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT slow100 0
+END_JOB slow100
+BEGIN_JOB slow10
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "slow10.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT slow10 0
+END_JOB slow10
+BEGIN_JOB slow1
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Turbine Governor models use:
+  CONS        71-     90
+  STATES      25-     34
+  VARS         7-     32
+
+ Renewable Generator models use:
+  CONS        91-    122
+  STATES      35-     46
+  VARS        33-     44
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       123-    167
+  STATES      47-     52
+  VARS        45-     53
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     168      53      54      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      54      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      54      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      71      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      71      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "slow1.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     52 TO BE USED
+ASTR_RESULT slow1 0
+END_JOB slow1
+BEGIN_JOB fixed0
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Renewable Generator models use:
+  CONS        71-    102
+  STATES      25-     36
+  VARS         7-     18
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       103-    147
+  STATES      37-     42
+  VARS        19-     27
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     148      43      28      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      45      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fixed0.out"
+
+ Channel output file is "fixed0.out"
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+ -0.0040  5.58114E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24677E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    4.00573E-04 POWR     1[BUS1        69.000]1   0.12000     POWR     2[BUS2        69.000]1
+     7   -1.95359E-09 POWR     4[BUS4        69.000]1   0.12000     POWR     8[BUS8        69.000]1
+     9   -4.92760E-02 VARS     1[BUS1        69.000]1  -2.11669E-02 VARS     2[BUS2        69.000]1
+    11    4.41208E-02 VARS     4[BUS4        69.000]1   1.94184E-02 VARS     8[BUS8        69.000]1
+    13     0.0000     SPD      1[BUS1        69.000]1    0.0000     SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1    0.0000     SPD      8[BUS8        69.000]1
+    17     0.0000     FREQ      1 [BUS1        69.000]   0.0000     FREQ      2 [BUS2        69.000]
+    19     0.0000     FREQ      3 [BUS3        69.000]   0.0000     FREQ      4 [BUS4        69.000]
+    21     0.0000     FREQ      5 [BUS5        69.000]   0.0000     FREQ      6 [BUS6        138.00]
+    23     0.0000     FREQ      7 [BUS7        138.00]   0.0000     FREQ      8 [BUS8        69.000]
+    25     0.0000     FREQ      9 [BUS9        138.00]   0.0000     FREQ     10 [BUS10       138.00]
+    27     0.0000     FREQ     11 [BUS11       138.00]   0.0000     FREQ     12 [BUS12       138.00]
+    29     0.0000     FREQ     13 [BUS13       138.00]   0.0000     FREQ     14 [BUS14       138.00]
+    31     0.0000     FREQ     15 [BUS15       69.000]   0.0000     FREQ     16 [BUS16       69.000]
+    33     0.0000     FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.0000  5.59114E-03   54.156      7.24770E-02   44.161      4.00583E-04  0.12000
+     7   -3.62358E-31  0.12000     -4.92755E-02 -2.11667E-02  4.41208E-02  1.94181E-02
+    13    9.42964E-10 -2.59996E-08   0.0000      2.64855E-08  5.35381E-10  6.20177E-10
+    19    5.61519E-10  5.23364E-10  5.37733E-10  4.97861E-10  3.68478E-10  2.86176E-10
+    25    4.53643E-10  4.65775E-10  4.76334E-10  4.99632E-10  4.87546E-10  4.61154E-10
+    31    6.00320E-10  5.54383E-10  5.23659E-10   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0200       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3179       0.0000       2.7662
+    55    2.00287E-03  0.67355       0.0000      0.67352
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) added ***
+
+ Channel output file is "fixed0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.0000  5.59114E-03 ANGL     1[BUS1        69.000]1    54.156     ANGL     2[BUS2        69.000]1
+     3    7.24766E-02 ANGL     4[BUS4        69.000]1    44.161     ANGL     8[BUS8        69.000]1
+     5    1.95352E-03 POWR     1[BUS1        69.000]1   0.12059     POWR     2[BUS2        69.000]1
+     7   -3.62362E-31 POWR     4[BUS4        69.000]1   0.12034     POWR     8[BUS8        69.000]1
+     9   -4.93545E-02 VARS     1[BUS1        69.000]1  -2.10439E-02 VARS     2[BUS2        69.000]1
+    11    4.41213E-02 VARS     4[BUS4        69.000]1   1.94900E-02 VARS     8[BUS8        69.000]1
+    13    9.42964E-10 SPD      1[BUS1        69.000]1  -2.59996E-08 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1   2.64855E-08 SPD      8[BUS8        69.000]1
+    17    5.35381E-10 FREQ      1 [BUS1        69.000]  6.20177E-10 FREQ      2 [BUS2        69.000]
+    19    5.61519E-10 FREQ      3 [BUS3        69.000]  5.23364E-10 FREQ      4 [BUS4        69.000]
+    21    5.37733E-10 FREQ      5 [BUS5        69.000]  4.97861E-10 FREQ      6 [BUS6        138.00]
+    23    3.68478E-10 FREQ      7 [BUS7        138.00]  2.86176E-10 FREQ      8 [BUS8        69.000]
+    25    4.53643E-10 FREQ      9 [BUS9        138.00]  4.65775E-10 FREQ     10 [BUS10       138.00]
+    27    4.76334E-10 FREQ     11 [BUS11       138.00]  4.99632E-10 FREQ     12 [BUS12       138.00]
+    29    4.87546E-10 FREQ     13 [BUS13       138.00]  4.61154E-10 FREQ     14 [BUS14       138.00]
+    31    6.00320E-10 FREQ     15 [BUS15       69.000]  5.54383E-10 FREQ     16 [BUS16       69.000]
+    33    5.23659E-10 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0200     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0093     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3179     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7662     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  1.1000 -0.41944       53.766     -0.35799       43.835      1.71172E-03  0.12040
+     7   -2.49562E-33  0.12081     -4.95277E-02 -2.10579E-02  4.40558E-02  1.97433E-02
+    13   -3.07505E-04 -3.09147E-04   0.0000     -3.22938E-04 -2.30041E-04 -2.30747E-04
+    19   -2.30725E-04 -2.30673E-04 -2.30619E-04 -2.30734E-04 -2.30870E-04 -2.31088E-04
+    25   -2.30833E-04 -2.30831E-04 -2.30798E-04 -2.30730E-04 -2.30717E-04 -2.30791E-04
+    31   -2.30539E-04 -2.30599E-04 -2.30647E-04   1.0200       1.0199       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0201       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3162       0.0000       2.7593
+    55    2.00287E-03  0.67355       0.0000      0.67352
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) deleted ***
+
+ Channel output file is "fixed0.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.1000 -0.41944     ANGL     1[BUS1        69.000]1    53.766     ANGL     2[BUS2        69.000]1
+     3   -0.37147     ANGL     4[BUS4        69.000]1    43.835     ANGL     8[BUS8        69.000]1
+     5    1.99706E-04 POWR     1[BUS1        69.000]1   0.11982     POWR     2[BUS2        69.000]1
+     7   -2.49562E-33 POWR     4[BUS4        69.000]1   0.12048     POWR     8[BUS8        69.000]1
+     9   -4.94832E-02 VARS     1[BUS1        69.000]1  -2.11885E-02 VARS     2[BUS2        69.000]1
+    11    4.40558E-02 VARS     4[BUS4        69.000]1   1.96597E-02 VARS     8[BUS8        69.000]1
+    13   -3.07505E-04 SPD      1[BUS1        69.000]1  -3.09147E-04 SPD      2[BUS2        69.000]1
+    15     0.0000     SPD      4[BUS4        69.000]1  -3.22938E-04 SPD      8[BUS8        69.000]1
+    17   -2.30041E-04 FREQ      1 [BUS1        69.000] -2.30747E-04 FREQ      2 [BUS2        69.000]
+    19   -2.30725E-04 FREQ      3 [BUS3        69.000] -2.30673E-04 FREQ      4 [BUS4        69.000]
+    21   -2.30619E-04 FREQ      5 [BUS5        69.000] -2.30734E-04 FREQ      6 [BUS6        138.00]
+    23   -2.30870E-04 FREQ      7 [BUS7        138.00] -2.31088E-04 FREQ      8 [BUS8        69.000]
+    25   -2.30833E-04 FREQ      9 [BUS9        138.00] -2.30831E-04 FREQ     10 [BUS10       138.00]
+    27   -2.30798E-04 FREQ     11 [BUS11       138.00] -2.30730E-04 FREQ     12 [BUS12       138.00]
+    29   -2.30717E-04 FREQ     13 [BUS13       138.00] -2.30791E-04 FREQ     14 [BUS14       138.00]
+    31   -2.30539E-04 FREQ     15 [BUS15       69.000] -2.30599E-04 FREQ     16 [BUS16       69.000]
+    33   -2.30647E-04 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    35     1.0200     VOLT      2 [BUS2        69.000]   1.0200     VOLT      3 [BUS3        69.000]
+    37     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    39     1.0134     VOLT      6 [BUS6        138.00]   1.0169     VOLT      7 [BUS7        138.00]
+    41     1.0201     VOLT      8 [BUS8        69.000]   1.0134     VOLT      9 [BUS9        138.00]
+    43     1.0107     VOLT     10 [BUS10       138.00]   1.0092     VOLT     11 [BUS11       138.00]
+    45     1.0138     VOLT     12 [BUS12       138.00]   1.0164     VOLT     13 [BUS13       138.00]
+    47     1.0138     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    49     1.0199     VOLT     16 [BUS16       69.000]   1.0163     VOLT     17 [BUS17       138.00]
+    51     0.0000     EFD      1[BUS1        69.000]1    2.3162     EFD      2[BUS2        69.000]1
+    53     0.0000     EFD      4[BUS4        69.000]1    2.7593     EFD      8[BUS8        69.000]1
+    55    2.00287E-03 PMEC     1[BUS1        69.000]1   0.67355     PMEC     2[BUS2        69.000]1
+    57     0.0000     PMEC     4[BUS4        69.000]1   0.67352     PMEC     8[BUS8        69.000]1
+
+  5.0000  -1.2260       52.919      -1.1592       42.927      3.99445E-04  0.12000
+     7    -0.0000      0.12000     -4.93363E-02 -2.11482E-02  4.41553E-02  1.94262E-02
+    13    3.06917E-07  1.94193E-07   0.0000      2.72299E-07  2.74042E-07  2.73164E-07
+    19    2.72323E-07  2.71632E-07  2.72069E-07  2.71937E-07  2.70488E-07  2.69559E-07
+    25    2.70716E-07  2.70823E-07  2.71281E-07  2.71706E-07  2.71702E-07  2.71209E-07
+    31    2.72484E-07  2.71812E-07  2.72033E-07   1.0200       1.0200       1.0200
+    37     1.0200       1.0191       1.0134       1.0169       1.0200       1.0134
+    43     1.0107       1.0092       1.0138       1.0164       1.0138       1.0190
+    49     1.0199       1.0163       0.0000       2.3182       0.0000       2.7664
+    55    2.00287E-03  0.67355       0.0000      0.67352
+END_JOB fixed0
+BEGIN_JOB fixed100
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Renewable Generator models use:
+  CONS        71-    102
+  STATES      25-     36
+  VARS         7-     18
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       103-    147
+  STATES      37-     42
+  VARS        19-     27
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     148      43      28      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      45      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fixed100.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     42 TO BE USED
+ASTR_RESULT fixed100 0
+END_JOB fixed100
+BEGIN_JOB fixed10
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Renewable Generator models use:
+  CONS        71-    102
+  STATES      25-     36
+  VARS         7-     18
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       103-    147
+  STATES      37-     42
+  VARS        19-     27
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     148      43      28      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      45      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fixed10.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     42 TO BE USED
+ASTR_RESULT fixed10 0
+END_JOB fixed10
+BEGIN_JOB fixed1
+
+ Reading IC, SBASE, REV, XFRRAT, NXFRAT, BASFRQ...
+
+ Reading two line case heading...
+
+ Reading system-wide data...
+
+ Reading bus data...
+
+ Reading load data...
+
+ Reading fixed bus shunt data...
+
+ Reading voltage droop control data...
+
+ Reading generator data...
+
+ Reading Switching Device Ratings Table data...
+
+ Reading non-transformer branch data...
+
+ Reading system switching device data...
+
+ Reading transformer data...
+
+ Reading area interchange data...
+
+ Reading two-terminal dc line data...
+
+ Reading VSC dc line data...
+
+ Reading transformer impedance correction data...
+
+ Reading multi-terminal dc line data...
+
+ Reading multi-section line data...
+
+ Reading zone name data...
+
+ Reading inter-area transfer data...
+
+ Reading owner name data...
+
+ Reading FACTS device data...
+
+ Reading switched shunt data...
+
+ Reading GNE device data...
+
+ Reading induction machine data...
+
+ Reading load type data...
+
+ Reading interface data...
+
+ Reading interface element data...
+
+ Reading substation data...
+
+ Power flow data changed for machine "1" at bus 2 [BUS2        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Power flow data changed for machine "1" at bus 8 [BUS8        69.000]:
+ X--ORIGINAL--X  X-NEW VALUE--X  DATA ITEM
+    18.0000         14.4000      PT
+    0.00000        0.156250E-01  ZR
+   0.200000        0.131868      ZX
+
+ Ordering network...
+ Diagonals = 16   Off-diagonals = 25   Maximum size = 42
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0001(      4     )    0.0003(      5     )
+                                                             0.00003(     13     )   0.00001(     17     )
+   1         0.0000(     17     )    0.0000(     16     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     16     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(      2     )    0.0000(     13     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 3 [BUS3        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.9     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 14 loads converted during this step
+
+ 14 of 14 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       2     [BUS2        69.000]    0.3733E-07    0.9541E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-     32
+  STATES       1-     12
+  VARS         1-      2
+
+ Compensator models use:
+  CONS        33-     34
+
+ Excitation System models use:
+  CONS        35-     70
+  STATES      13-     24
+  VARS         3-      6
+  ICONS        1-      4
+
+ Renewable Generator models use:
+  CONS        71-    102
+  STATES      25-     36
+  VARS         7-     18
+  ICONS        5-      7
+
+ Renewable Electrical models use:
+  CONS       103-    147
+  STATES      37-     42
+  VARS        19-     27
+  ICONS        8-     13
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     148      43      28      14
+
+ Only PSSE supplied models in case. Compilation is not required
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        5      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        9      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       13      28      14
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       17      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       34      28      14
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       51      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       55      45      31
+
+ 4 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       59      45      31
+
+ 17 diagonal and 27 off-diagonal elements
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ Initial conditions check O.K.
+
+ Channel output file is "fixed1.out"
+
+ Model REECA1 Bus 4 [BUS4        69.000] Machine "1 " :
+  Active current command= -0.191529E-07 below minimum IPMIN=   0.00000
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     MON, DEC 28 2026  22:19
+  08/19/93 UW ARCHIVE           100.0  1962 W
+  IEEE 14 BUS TEST CASE
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -4.93 0.0000   0.01  -0.2415   0.0000
+      2     BUS2        69.000 1  1.0200 2.3179   12.00   -2.12 0.9848  54.16   0.4624   0.4761
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    4.41 0.0000   0.07   0.4326  -0.0000
+      8     BUS8        69.000 1  1.0200 2.7662   12.00    1.94 0.9872  44.16   0.5192   0.4108
+
+ INITIAL CONDITIONS CHECK O.K.
+
+ NO STATES SELECTED--ALL     42 TO BE USED
+ASTR_RESULT fixed1 0
+END_JOB fixed1

@@ -1,0 +1,109 @@
+
+ PSS(R)E auxiliary program - NT Version
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+          SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+ LINEAR SYSTEM ANALYSIS PROGRAM INITIATED ON MON, DEC 28 2026  22:20
+
+ ACTIVITY?  ENTER MATRIX INPUT FILE NAME (0 TO EXIT): 
+ *** ELIMINATING A MATRIX ROWS WITH ALL ZEROES ***
+select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>       PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 28 2026  22:20
+  08/19/93 UW ARCHIVE           100.0  1962 W                         ELIMINATED
+  IEEE 14 BUS TEST CASE                                                     ROWS
+
+   ROW   BUS  X-- NAME --X  MC  MODEL   STATE
+     4     2      BUS2        69  1   GENTPJ1             K+3
+    10     8      BUS8        69  1   GENTPJ1             K+3
+    26                                    26
+    31                                    31
+    38                                    38
+    39                                    39
+    41                                    41
+
+ ACTIVITY? 
+ ACTIVITY? select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>       PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS/E      MON, DEC 28 2026  22:20
+  08/19/93 UW ARCHIVE           100.0  1962 W                
+  IEEE 14 BUS TEST CASE                                      
+
+ NABLA                      THETA
+
+ -0.101E+02 J 0.205E+03   0.148E+01 J-0.447E+01   0.147E+01 J-0.401E+01
+ -0.101E+02 J-0.205E+03   0.148E+01 J 0.447E+01   0.147E+01 J 0.401E+01
+ -0.998E+02 J 0.466E+02   0.118E+04 J-0.115E+04   0.274E+04 J 0.497E+03
+ -0.998E+02 J-0.466E+02   0.118E+04 J 0.115E+04   0.274E+04 J-0.497E+03
+ -0.101E+03 J 0.429E+02   0.145E+04 J 0.156E+04  -0.285E+04 J-0.493E+03
+ -0.101E+03 J-0.429E+02   0.145E+04 J-0.156E+04  -0.285E+04 J 0.493E+03
+ -0.468E+01 J 0.428E+02   0.448E+02 J 0.123E+03   0.744E+01 J 0.133E+02
+ -0.468E+01 J-0.428E+02   0.449E+02 J-0.123E+03   0.744E+01 J-0.133E+02
+ -0.419E+01 J 0.293E+02  -0.203E+02 J 0.214E+02  -0.103E+03 J 0.158E+03
+ -0.419E+01 J-0.293E+02  -0.203E+02 J-0.214E+02  -0.103E+03 J-0.158E+03
+ -0.319E+02 J 0.229E+02   0.365E+03 J-0.118E+02   0.124E+04 J 0.622E+02
+ -0.319E+02 J-0.229E+02   0.365E+03 J 0.118E+02   0.124E+04 J-0.622E+02
+ -0.367E+02 J 0.180E+02   0.122E+04 J 0.110E+04  -0.613E+03 J-0.596E+03
+ -0.367E+02 J-0.180E+02   0.122E+04 J-0.110E+04  -0.613E+03 J 0.596E+03
+ -0.495E+02 J 0.120E+02  -0.163E+03 J 0.373E+03  -0.882E+02 J 0.246E+03
+ -0.495E+02 J-0.120E+02  -0.163E+03 J-0.373E+03  -0.882E+02 J-0.246E+03
+ -0.149E+03 J 0.905E+01   0.164E+04 J-0.317E+03   0.112E+04 J 0.346E+03
+ -0.149E+03 J-0.905E+01   0.164E+04 J 0.317E+03   0.112E+04 J-0.346E+03
+ -0.110E+01 J 0.160E+01  -0.146E+03 J 0.336E+01  -0.739E+02 J 0.234E+03
+ -0.110E+01 J-0.160E+01  -0.146E+03 J-0.336E+01  -0.739E+02 J-0.234E+03
+ -0.948E+00 J 0.140E+01  -0.516E+02 J 0.215E+03   0.188E+03 J 0.823E+02
+ -0.948E+00 J-0.140E+01  -0.516E+02 J-0.215E+03   0.188E+03 J-0.823E+02
+ -0.131E+06 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.100E+04 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.150E+03 J 0.000E+00  -0.194E+04 J 0.706E-02  -0.180E+04 J 0.816E-02
+ -0.142E+03 J 0.000E+00  -0.130E+04 J 0.349E-03   0.352E+03 J 0.585E-02
+ -0.101E+03 J 0.000E+00   0.176E+02 J-0.471E-03   0.151E+02 J 0.617E-03
+ -0.999E+02 J 0.000E+00   0.187E+02 J 0.101E-03   0.969E+00 J-0.679E-03
+ -0.500E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.500E+02 J 0.000E+00   0.187E-04 J 0.316E-05   0.151E-04 J 0.420E-05
+ -0.500E+02 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.196E+01 J 0.000E+00   0.708E+02 J 0.803E-04   0.734E+02 J 0.498E-04
+ -0.100E+01 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+ -0.100E+01 J 0.000E+00   0.000E+00 J 0.000E+00   0.000E+00 J 0.000E+00
+  0.972E+00 J 0.000E+00   0.118E+02 J-0.351E-05   0.570E+01 J 0.910E-05
+ B MATRIX MISMATCH     13      1  0.4883E-02  0.6955E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     13      2 -0.3386E-03  0.1106E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     14      1  0.3418E-02  0.4391E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     15      1  0.1971E-02 -0.1712E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     15      2 -0.1371E-02  0.1535E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     19      1 -0.2773E-02  0.4871E-03. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     19      2  0.1953E-02 -0.1950E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     20      1 -0.2377E-02 -0.1771E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     20      2  0.9766E-03 -0.1583E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     21      1  0.3196E-02  0.3905E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     23      1 -0.1026E-02  0.1751E-02. FRRS AND PRFA QUESTIONABLE
+ B MATRIX MISMATCH     23      2  0.2418E-02  0.1841E-03. FRRS AND PRFA QUESTIONABLE
+
+ ACTIVITY? select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>  ENTER OUTPUT FILE NAME:  ENTER FILE OPTIONS [LIST|FTNCC] [REWIND|APPEND]: 
+ ACTIVITY? 
+ ENTER DESIRED OUTPUT OF EIGEN ANALYSIS RESULTS:
+   0 TO EXIT            1 FOR EIGENVALUES
+   2 FOR EIGENVECTORS   3 FOR EIGENVALUES AND EIGENVECTORS
+   4 FOR EIGENVALUES AND EIGENVECTORS OF SYNCHRONOUS MACHINE ANGLES: select from the following:
+ 0: cancel                       1: use standard output
+ 2: send output to a file        3: write directly to HP1365FA (HP LaserJet Pro MFP 3101-3108)
+ 4: send output to current progress device
+ 6: specify a printer           ==>  ENTER OUTPUT FILE NAME:  ENTER FILE OPTIONS [LIST|FTNCC] [REWIND|APPEND]:  ENTER 0 TO EXIT, 1 FOR NEXT PAGE: 
+ ACTIVITY? 
