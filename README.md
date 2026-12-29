@@ -1,4 +1,25 @@
-# WangYitong
+# WangYitong · 默认 50 Hz
+
+**[下载 50 Hz 算例、代码及 PSS/E 对照输出](https://github.com/zhangxinran07/WangYitong/releases/download/v1.2.0/WangYitong-50Hz.zip)** · [50 Hz 建模说明](model50Hz/README.md) · [试验数据](model50Hz/results.csv)
+
+17 节点孤立微电网，50% 风电出力。自 v1.2.0 起仿真默认基频为 50 Hz。两处柴油机各按 50 台 360 kVA 等值，额定 1500 rpm，保持每处 18 MVA 和 12 MW 出力。小扰动主频约 6.10 Hz、阻尼约 1.32%（2 ms 步长），原 60 Hz 文献组为 6.01 Hz、4.02%。两种基频下原储能设置均出现长时无功偏移。结果依赖整套轴系惯量和控制参数假设。
+
+请用 [grid50Hz.sav](model50Hz/grid50Hz.sav) 配 [grid50Hz.dyr](model50Hz/grid50Hz.dyr) 与 psse36/dsusr.dll。重算使用 Python 3.12、PSS/E 36.2.1。离线分析使用 NumPy、SciPy 和 Matplotlib。
+
+~~~powershell
+# 50 Hz 仿真
+python -X utf8 run_grid.py
+# 需要重跑 50 Hz 和 60 Hz 配对试验时
+python -X utf8 run_grid.py --compare
+# 使用归档通道复核，免启动 PSS/E
+python -X utf8 grid_review.py
+~~~
+
+![50 Hz 与 60 Hz 的时域对照](model50Hz/compare.png)
+
+## 以下为历史 60 Hz 工况
+
+历史资料中 50% 均指风电占比。旧的柴油机文献算例和 six_、audit_ 系列研究代码对应 60 Hz。新版历史复现入口为 diesel_benchmark.py --legacy-60 或 rerun50.py --legacy-60。所有仿真请在副本中运行。
 
 王一同 · 17 节点孤立微电网 · 50% 风电工况 · PSS/E 36.2.1
 
@@ -6,7 +27,7 @@
 
 [新增的 6 Hz 对照试验](diesel50/six_hz.md) · [逐项结果](diesel50/six_hz.csv)
 
-## 6 Hz 是怎么来的
+### 6 Hz 是怎么来的
 
 BUS2 施加 0.25 MW 并联电导脉冲，1.0 s 投入，1.1 s 撤除。两台柴油机各供 12 MW，三座风场各供 8 MW。系统额定频率仍是 60 Hz。表中频率是两台机组转速差的早期主振荡频率，阻尼比由 1.2–4.8 s 的时域数据估算。
 
@@ -25,7 +46,7 @@ BUS2 施加 0.25 MW 并联电导脉冲，1.0 s 投入，1.1 s 撤除。两台柴
 
 ![短时与长时对照](diesel50/compare.png)
 
-## 如何使用
+### 如何使用历史数据
 
 公开 ZIP 收录项目代码、算例、原始输出和试验日志。已去除本机账号路径和文档作者元数据。论文及厂家资料请用报告内来源链接，Intel Fortran 运行时请使用已授权安装环境。仓库主分支用于浏览代码、模型和分析结果。目录结构相同。解压前可用 Release 旁的 SHA-256 核验，解压后可核对包内 MANIFEST.sha256。二进制算例及用户模型库请在受信任的本机 PSS/E 环境使用。
 
@@ -46,6 +67,6 @@ python -X utf8 compare_diesel.py
 python -X utf8 -m unittest -q test_50 test_review
 ~~~
 
-重新仿真需要已授权的 PSS/E 环境及 psse3602、psspy、dyntools 和用户库所需运行时。请在工作副本运行，程序会更新相应试验目录的输出。先运行 diesel_benchmark.py，再运行 compare_diesel.py 和 check_six_hz.py。切勿用原始 SAV 搭配新 DYR，源阻抗和有功限值已经同步修改。
+重新仿真需要已授权的 PSS/E 环境及 psse3602、psspy、dyntools 和用户库所需运行时。请在工作副本运行，程序会更新相应试验目录的输出。先运行 diesel_benchmark.py --legacy-60，再运行 compare_diesel.py 和 check_six_hz.py。切勿用原始 SAV 搭配新 DYR，源阻抗和有功限值已经同步修改。
 
 **建模边界。** 每处 18 MVA 假定为 45 台 400 kVA 同调机组，电磁、轴系及控制参数取自不同论文和厂家资料。实际台数、并联分担、升压变漏抗和励磁限制仍需核实。50% 表示名义有功出力占比。短路和小扰动分开分析，储能 mq=0.01 只作对照。不得把 6 Hz 或建议参数直接用作设备定值。

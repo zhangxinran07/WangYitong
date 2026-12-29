@@ -76,7 +76,7 @@ def run(jobs,folder,case_file=None):
             proc=subprocess.run([sys.executable,'-X','utf8',str(ROOT/'psse50_worker.py')],
                                 cwd=d,stdout=fp,stderr=subprocess.STDOUT,timeout=600)
         for file in d.iterdir():
-            if file.suffix in ('.json','.lsa','.out','.dyr') or (file.suffix=='.sav' and file.name!='case.sav'):
+            if file.suffix in ('.json','.lsa','.out','.dyr') or file.name.endswith('_solved.raw') or (file.suffix=='.sav' and file.name!='case.sav'):
                 shutil.copyfile(file,dest/file.name)
         proc.check_returncode()
         log=(dest/'psse.log').read_text(errors='replace')
@@ -185,6 +185,12 @@ def study():
 
 
 if __name__=='__main__':
+    # Historical functions above remain available for exact reproduction.
+    if '--legacy-60' not in sys.argv:
+        from run_grid import main
+        main()
+        sys.exit(0)
+    sys.argv.remove('--legacy-60')
     import argparse
     parser=argparse.ArgumentParser(description='50% case. Default: paired runs and strict ASTR.')
     parser.add_argument('--all',action='store_true',help='Include exploratory and nonconvergent tests and separately flagged ASTR at tolerance 1.')

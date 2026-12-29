@@ -38,6 +38,12 @@ def setup(cfg):
     meta={'bus':call(p.amachint,-1,4,['NUMBER'])[0], 'frequency':call(p.base_frequency),
           'zsorce':[str(z) for z in call(p.amachcplx,-1,4,['ZSORCE'])[0]]}
     meta.update(zip(fields,call(p.amachreal,-1,4,fields)))
+    if 'expected_hz' in cfg:
+        if abs(meta['frequency']-cfg['expected_hz'])>1e-5:
+            raise ValueError(('wrong system frequency',meta['frequency'],cfg['expected_hz']))
+        meta['voltage']=call(p.abusreal,-1,2,['PU'])[0]
+        if cfg.get('save_case'):
+            call(p.rawd_2,0,1,[1,1,1,0,0,0,0],0,tag+'_solved.raw')
     call(p.cong,0)
     for k in [1,2,3]:
         call(p.conl,0,1,k,[0,0],[100.,0.,0.,100.])

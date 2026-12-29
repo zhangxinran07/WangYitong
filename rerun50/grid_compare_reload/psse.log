@@ -1,0 +1,837 @@
+
+ PSS(R)E Version 36
+ Copyright (c) 1976-2026
+ Siemens Industry, Inc.,
+ Power Technologies International                            (PTI)
+ This program is a confidential  unpublished  work  created  and  first
+ licensed in 1976.  It is a trade secret which is the property of  PTI.
+ All use,  disclosure,  and/or reproduction not specifically authorized
+ by  PTI  is prohibited.   This  program is protected  under  copyright
+ laws  of  non-U.S.  countries  and  by  application  of  international
+ treaties.  All  Rights  Reserved  Under  The  Copyright  Laws.
+
+
+           SIEMENS POWER TECHNOLOGIES INTERNATIONAL
+
+       1000 BUS POWER SYSTEM SIMULATOR--PSS(R)E-36.2.1
+
+             INITIATED ON TUE, DEC 29 2026  15:44
+ Library added:%TEMP%\wyt50_f_xfxe2r\wind36.dll
+BEGIN_JOB reloadP
+
+  50 HZ | 50 PERCENT WIND DISPATCH | FULL
+  17 BUSES | 18 MVA DIESEL EQUIVALENTS | 100 MVA SYSTEM
+
+ The Saved Case in file %TEMP%\wyt50_f_xfxe2r\case.sav was saved on TUE, DEC 29 2026  15:44
+
+ The following option settings are changed to the settings contained in the Saved Case File:
+
+ ** BASE FREQUENCY option setting set to 50.0000
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     13     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(     11     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.0     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     11     )    0.0000(      5     )
+                                                             0.00000(     12     )   0.00000(     13     )
+   1         0.0000(      5     )    0.0000(      7     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.0     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 11 loads converted during this step
+
+ 11 of 11 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       8     [BUS8        69.000]    0.4134E-07   -0.6807E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-    158
+  STATES       1-     39
+  VARS         1-    104
+  ICONS        1-     18
+
+ Compensator models use:
+  CONS       159-    160
+
+ Excitation System models use:
+  CONS       161-    196
+  STATES      40-     51
+  VARS       105-    108
+  ICONS       19-     22
+
+ Turbine Governor models use:
+  CONS       197-    216
+  STATES      52-     61
+  VARS       109-    134
+
+ Renewable Generator models use:
+  CONS       217-    248
+  STATES      62-     73
+  VARS       135-    146
+  ICONS       23-     25
+
+ Renewable Electrical models use:
+  CONS       249-    293
+  STATES      74-     79
+  VARS       147-    155
+  ICONS       26-     31
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ USER:  USRMDL
+           3
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     294      80     156      32
+
+ Compile models not supplied by PSSE and create user dll
+
+ There are no Plot Channels for deletion
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        8     156      32
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       15     156      32
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       22     156      32
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       29     156      32
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       46     156      32
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       63     173      49
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       70     173      49
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       77     173      49
+
+ CHANNEL   77 WITH IDENTIFIER "VCMD" ADDED
+
+ CHANNEL   78 WITH IDENTIFIER "EDROOP" ADDED
+
+ CHANNEL   79 WITH IDENTIFIER "IMAG1" ADDED
+
+ CHANNEL   80 WITH IDENTIFIER "VREF1" ADDED
+
+ CHANNEL   81 WITH IDENTIFIER "QFILT" ADDED
+
+ CHANNEL   82 WITH IDENTIFIER "VFILT" ADDED
+
+ CHANNEL   83 WITH IDENTIFIER "VIINT" ADDED
+
+ 17 diagonal and 27 off-diagonal elements
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     TUE, DEC 29 2026  15:44
+  50 HZ | 50 PERCENT WIND DISPATCH | FULL
+  17 BUSES | 18 MVA DIESEL EQUIVALENTS | 100 MVA SYSTEM
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -3.96 0.0000   0.00  -0.1939   0.0000
+      2     BUS2        69.000 1  1.0200 2.6329   12.00   -0.20 0.9999  50.32   0.4962   0.4255
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    5.35 0.0000   0.06   0.5247  -0.0000
+      8     BUS8        69.000 1  1.0200 2.8903   12.00    1.92 0.9875  45.79   0.5317   0.3942
+     15     BUS15       69.000 1  1.0190 0.0000    8.00    0.00 1.0000   0.00  -0.0093   0.6830
+     16     BUS16       69.000 1  1.0199 0.0000    8.00    0.00 1.0000   0.00  -0.0086   0.6824
+     17     BUS17       138.00 1  1.0174 0.0000    8.00    0.00 1.0000   0.00  -0.0117   0.6840
+
+ Initial conditions suspect:
+      I   DSTATE(I)    STATE(I)     MODEL             STATE     BUS#-SCT X-- NAME --X BASKV  ID
+      21    1.0000       0.0000     WTBTB60            K+8        15     BUS15       69.000  1
+      30    1.0000       0.0000     WTBTB60            K+8        16     BUS16       69.000  1
+      39    1.0000       0.0000     WTBTB60            K+8        17     BUS17       138.00  1
+      62   0.25029E-04  0.20010E-02 REGFMA1            K           1     BUS1        69.000  1
+
+ Channel output file is "reloadP.out"
+
+ Channel output file is "reloadP.out"
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+ -0.0040  4.62814E-03 ANGL     1[BUS1        69.000]1    50.324     ANGL     2[BUS2        69.000]1
+     3    6.23832E-02 ANGL     4[BUS4        69.000]1    45.793     ANGL     8[BUS8        69.000]1
+     5     0.0000     ANGL    15[BUS15       69.000]1    0.0000     ANGL    16[BUS16       69.000]1
+     7     0.0000     ANGL    17[BUS17       138.00]1   4.00252E-04 POWR     1[BUS1        69.000]1
+     9    0.12000     POWR     2[BUS2        69.000]1   1.66256E-09 POWR     4[BUS4        69.000]1
+    11    0.12000     POWR     8[BUS8        69.000]1   8.00000E-02 POWR    15[BUS15       69.000]1
+    13    8.00000E-02 POWR    16[BUS16       69.000]1   8.00000E-02 POWR    17[BUS17       138.00]1
+    15   -3.95582E-02 VARS     1[BUS1        69.000]1  -1.98539E-03 VARS     2[BUS2        69.000]1
+    17    5.35196E-02 VARS     4[BUS4        69.000]1   1.91738E-02 VARS     8[BUS8        69.000]1
+    19     0.0000     VARS    15[BUS15       69.000]1    0.0000     VARS    16[BUS16       69.000]1
+    21     0.0000     VARS    17[BUS17       138.00]1    0.0000     SPD      1[BUS1        69.000]1
+    23     0.0000     SPD      2[BUS2        69.000]1    0.0000     SPD      4[BUS4        69.000]1
+    25     0.0000     SPD      8[BUS8        69.000]1    0.0000     SPD     15[BUS15       69.000]1
+    27     0.0000     SPD     16[BUS16       69.000]1    0.0000     SPD     17[BUS17       138.00]1
+    29     0.0000     FREQ      1 [BUS1        69.000]   0.0000     FREQ      2 [BUS2        69.000]
+    31     0.0000     FREQ      3 [BUS3        69.000]   0.0000     FREQ      4 [BUS4        69.000]
+    33     0.0000     FREQ      5 [BUS5        69.000]   0.0000     FREQ      6 [BUS6        138.00]
+    35     0.0000     FREQ      7 [BUS7        138.00]   0.0000     FREQ      8 [BUS8        69.000]
+    37     0.0000     FREQ      9 [BUS9        138.00]   0.0000     FREQ     10 [BUS10       138.00]
+    39     0.0000     FREQ     11 [BUS11       138.00]   0.0000     FREQ     12 [BUS12       138.00]
+    41     0.0000     FREQ     13 [BUS13       138.00]   0.0000     FREQ     14 [BUS14       138.00]
+    43     0.0000     FREQ     15 [BUS15       69.000]   0.0000     FREQ     16 [BUS16       69.000]
+    45     0.0000     FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    47     1.0200     VOLT      2 [BUS2        69.000]   1.0195     VOLT      3 [BUS3        69.000]
+    49     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    51     1.0145     VOLT      6 [BUS6        138.00]   1.0174     VOLT      7 [BUS7        138.00]
+    53     1.0200     VOLT      8 [BUS8        69.000]   1.0145     VOLT      9 [BUS9        138.00]
+    55     1.0120     VOLT     10 [BUS10       138.00]   1.0107     VOLT     11 [BUS11       138.00]
+    57     1.0149     VOLT     12 [BUS12       138.00]   1.0175     VOLT     13 [BUS13       138.00]
+    59     1.0149     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    61     1.0199     VOLT     16 [BUS16       69.000]   1.0174     VOLT     17 [BUS17       138.00]
+    63     0.0000     EFD      1[BUS1        69.000]1    2.6329     EFD      2[BUS2        69.000]1
+    65     0.0000     EFD      4[BUS4        69.000]1    2.8903     EFD      8[BUS8        69.000]1
+    67     0.0000     EFD     15[BUS15       69.000]1    0.0000     EFD     16[BUS16       69.000]1
+    69     0.0000     EFD     17[BUS17       138.00]1   2.00095E-03 PMEC     1[BUS1        69.000]1
+    71    0.67532     PMEC     2[BUS2        69.000]1    0.0000     PMEC     4[BUS4        69.000]1
+    73    0.67554     PMEC     8[BUS8        69.000]1   0.69476     PMEC    15[BUS15       69.000]1
+    75    0.69476     PMEC    16[BUS16       69.000]1   0.69476     PMEC    17[BUS17       138.00]1
+    77     1.0200     VCMD                               1.0119     EDROOP
+    79    0.19392     IMAG1                              1.0200     VREF1
+    81   -0.19779     QFILT                              1.0200     VFILT
+    83     1.0119     VIINT
+
+  1.0000  4.57924E-03   50.324      6.23351E-02   45.793       0.0000       0.0000
+     7     0.0000      4.00190E-04  0.12000      1.66256E-09  0.12000      8.00000E-02
+    13    8.00000E-02  8.00000E-02 -3.95582E-02 -1.98537E-03  5.35196E-02  1.91738E-02
+    19     0.0000       0.0000       0.0000       0.0000     -3.29081E-08   0.0000
+    25   -3.15435E-08   0.0000       0.0000       0.0000     -1.88176E-10 -1.88197E-10
+    31   -1.83827E-10 -1.82784E-10 -1.83245E-10 -1.79355E-10 -1.69875E-10 -1.52470E-10
+    37   -1.74204E-10 -1.75289E-10 -1.77739E-10 -1.76976E-10 -1.83382E-10 -1.74509E-10
+    43   -1.85034E-10 -1.82782E-10 -1.80688E-10   1.0200       1.0200       1.0195
+    49     1.0200       1.0191       1.0145       1.0174       1.0200       1.0145
+    55     1.0120       1.0107       1.0149       1.0175       1.0149       1.0190
+    61     1.0199       1.0174       0.0000       2.6329       0.0000       2.8903
+    67     0.0000       0.0000       0.0000      2.00095E-03  0.67532       0.0000
+    73    0.67554      0.69476      0.69476      0.69476       1.0200       1.0119
+    79    0.19392       1.0200     -0.19779       1.0200       1.0119
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) added ***
+
+ Channel output file is "reloadP.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.0000  4.57924E-03 ANGL     1[BUS1        69.000]1    50.324     ANGL     2[BUS2        69.000]1
+     3    6.23351E-02 ANGL     4[BUS4        69.000]1    45.793     ANGL     8[BUS8        69.000]1
+     5     0.0000     ANGL    15[BUS15       69.000]1    0.0000     ANGL    16[BUS16       69.000]1
+     7     0.0000     ANGL    17[BUS17       138.00]1   2.09342E-03 POWR     1[BUS1        69.000]1
+     9    0.12046     POWR     2[BUS2        69.000]1   1.66256E-09 POWR     4[BUS4        69.000]1
+    11    0.12031     POWR     8[BUS8        69.000]1   8.00000E-02 POWR    15[BUS15       69.000]1
+    13    8.00000E-02 POWR    16[BUS16       69.000]1   8.00000E-02 POWR    17[BUS17       138.00]1
+    15   -3.96178E-02 VARS     1[BUS1        69.000]1  -1.89580E-03 VARS     2[BUS2        69.000]1
+    17    5.35197E-02 VARS     4[BUS4        69.000]1   1.92278E-02 VARS     8[BUS8        69.000]1
+    19     0.0000     VARS    15[BUS15       69.000]1    0.0000     VARS    16[BUS16       69.000]1
+    21     0.0000     VARS    17[BUS17       138.00]1    0.0000     SPD      1[BUS1        69.000]1
+    23   -3.29081E-08 SPD      2[BUS2        69.000]1    0.0000     SPD      4[BUS4        69.000]1
+    25   -3.15435E-08 SPD      8[BUS8        69.000]1    0.0000     SPD     15[BUS15       69.000]1
+    27     0.0000     SPD     16[BUS16       69.000]1    0.0000     SPD     17[BUS17       138.00]1
+    29   -1.88176E-10 FREQ      1 [BUS1        69.000] -1.88197E-10 FREQ      2 [BUS2        69.000]
+    31   -1.83827E-10 FREQ      3 [BUS3        69.000] -1.82784E-10 FREQ      4 [BUS4        69.000]
+    33   -1.83245E-10 FREQ      5 [BUS5        69.000] -1.79355E-10 FREQ      6 [BUS6        138.00]
+    35   -1.69875E-10 FREQ      7 [BUS7        138.00] -1.52470E-10 FREQ      8 [BUS8        69.000]
+    37   -1.74204E-10 FREQ      9 [BUS9        138.00] -1.75289E-10 FREQ     10 [BUS10       138.00]
+    39   -1.77739E-10 FREQ     11 [BUS11       138.00] -1.76976E-10 FREQ     12 [BUS12       138.00]
+    41   -1.83382E-10 FREQ     13 [BUS13       138.00] -1.74509E-10 FREQ     14 [BUS14       138.00]
+    43   -1.85034E-10 FREQ     15 [BUS15       69.000] -1.82782E-10 FREQ     16 [BUS16       69.000]
+    45   -1.80688E-10 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    47     1.0200     VOLT      2 [BUS2        69.000]   1.0194     VOLT      3 [BUS3        69.000]
+    49     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    51     1.0145     VOLT      6 [BUS6        138.00]   1.0174     VOLT      7 [BUS7        138.00]
+    53     1.0200     VOLT      8 [BUS8        69.000]   1.0145     VOLT      9 [BUS9        138.00]
+    55     1.0120     VOLT     10 [BUS10       138.00]   1.0107     VOLT     11 [BUS11       138.00]
+    57     1.0149     VOLT     12 [BUS12       138.00]   1.0175     VOLT     13 [BUS13       138.00]
+    59     1.0149     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    61     1.0199     VOLT     16 [BUS16       69.000]   1.0174     VOLT     17 [BUS17       138.00]
+    63     0.0000     EFD      1[BUS1        69.000]1    2.6329     EFD      2[BUS2        69.000]1
+    65     0.0000     EFD      4[BUS4        69.000]1    2.8903     EFD      8[BUS8        69.000]1
+    67     0.0000     EFD     15[BUS15       69.000]1    0.0000     EFD     16[BUS16       69.000]1
+    69     0.0000     EFD     17[BUS17       138.00]1   2.00095E-03 PMEC     1[BUS1        69.000]1
+    71    0.67532     PMEC     2[BUS2        69.000]1    0.0000     PMEC     4[BUS4        69.000]1
+    73    0.67554     PMEC     8[BUS8        69.000]1   0.69476     PMEC    15[BUS15       69.000]1
+    75    0.69476     PMEC    16[BUS16       69.000]1   0.69476     PMEC    17[BUS17       138.00]1
+    77     1.0200     VCMD                               1.0119     EDROOP
+    79    0.19447     IMAG1                              1.0200     VREF1
+    81   -0.19779     QFILT                              1.0200     VFILT
+    83     1.0119     VIINT
+
+  1.1000 -0.40462       49.963     -0.35170       45.469       0.0000       0.0000
+     7     0.0000      1.78158E-03  0.12046      1.66243E-09  0.12066      8.00000E-02
+    13    8.00000E-02  8.00000E-02 -3.97860E-02 -1.85551E-03  5.34722E-02  1.93968E-02
+    19     0.0000       0.0000       0.0000     -3.35740E-04 -3.16394E-04   0.0000
+    25   -3.38796E-04   0.0000       0.0000       0.0000     -2.59059E-04 -2.59549E-04
+    31   -2.59599E-04 -2.59607E-04 -2.59540E-04 -2.59748E-04 -2.60177E-04 -2.60915E-04
+    37   -2.60006E-04 -2.59973E-04 -2.59874E-04 -2.59740E-04 -2.59721E-04 -2.59889E-04
+    43   -2.59398E-04 -2.59476E-04 -2.59596E-04   1.0200       1.0199       1.0194
+    49     1.0200       1.0190       1.0144       1.0174       1.0200       1.0145
+    55     1.0120       1.0107       1.0149       1.0175       1.0149       1.0190
+    61     1.0199       1.0174       0.0000       2.6315       0.0000       2.8856
+    67     0.0000       0.0000       0.0000      2.00095E-03  0.67816       0.0000
+    73    0.67785      0.69476      0.69476      0.69476       1.0199       1.0118
+    79    0.19523       1.0200     -0.19914       1.0200       1.0118
+
+ *** Shunt " 1" at bus 2 [BUS2        69.000] ( 0.25000,  0.0000) deleted ***
+
+ Channel output file is "reloadP.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.1000 -0.40462     ANGL     1[BUS1        69.000]1    49.963     ANGL     2[BUS2        69.000]1
+     3   -0.36381     ANGL     4[BUS4        69.000]1    45.469     ANGL     8[BUS8        69.000]1
+     5     0.0000     ANGL    15[BUS15       69.000]1    0.0000     ANGL    16[BUS16       69.000]1
+     7     0.0000     ANGL    17[BUS17       138.00]1   1.41620E-04 POWR     1[BUS1        69.000]1
+     9    0.12002     POWR     2[BUS2        69.000]1   1.66244E-09 POWR     4[BUS4        69.000]1
+    11    0.12037     POWR     8[BUS8        69.000]1   8.00000E-02 POWR    15[BUS15       69.000]1
+    13    8.00000E-02 POWR    16[BUS16       69.000]1   8.00000E-02 POWR    17[BUS17       138.00]1
+    15   -3.97539E-02 VARS     1[BUS1        69.000]1  -1.94869E-03 VARS     2[BUS2        69.000]1
+    17    5.34725E-02 VARS     4[BUS4        69.000]1   1.93370E-02 VARS     8[BUS8        69.000]1
+    19     0.0000     VARS    15[BUS15       69.000]1    0.0000     VARS    16[BUS16       69.000]1
+    21     0.0000     VARS    17[BUS17       138.00]1  -3.35740E-04 SPD      1[BUS1        69.000]1
+    23   -3.16394E-04 SPD      2[BUS2        69.000]1    0.0000     SPD      4[BUS4        69.000]1
+    25   -3.38796E-04 SPD      8[BUS8        69.000]1    0.0000     SPD     15[BUS15       69.000]1
+    27     0.0000     SPD     16[BUS16       69.000]1    0.0000     SPD     17[BUS17       138.00]1
+    29   -2.59059E-04 FREQ      1 [BUS1        69.000] -2.59549E-04 FREQ      2 [BUS2        69.000]
+    31   -2.59599E-04 FREQ      3 [BUS3        69.000] -2.59607E-04 FREQ      4 [BUS4        69.000]
+    33   -2.59540E-04 FREQ      5 [BUS5        69.000] -2.59748E-04 FREQ      6 [BUS6        138.00]
+    35   -2.60177E-04 FREQ      7 [BUS7        138.00] -2.60915E-04 FREQ      8 [BUS8        69.000]
+    37   -2.60006E-04 FREQ      9 [BUS9        138.00] -2.59973E-04 FREQ     10 [BUS10       138.00]
+    39   -2.59874E-04 FREQ     11 [BUS11       138.00] -2.59740E-04 FREQ     12 [BUS12       138.00]
+    41   -2.59721E-04 FREQ     13 [BUS13       138.00] -2.59889E-04 FREQ     14 [BUS14       138.00]
+    43   -2.59398E-04 FREQ     15 [BUS15       69.000] -2.59476E-04 FREQ     16 [BUS16       69.000]
+    45   -2.59596E-04 FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    47     1.0200     VOLT      2 [BUS2        69.000]   1.0194     VOLT      3 [BUS3        69.000]
+    49     1.0200     VOLT      4 [BUS4        69.000]   1.0190     VOLT      5 [BUS5        69.000]
+    51     1.0144     VOLT      6 [BUS6        138.00]   1.0174     VOLT      7 [BUS7        138.00]
+    53     1.0200     VOLT      8 [BUS8        69.000]   1.0145     VOLT      9 [BUS9        138.00]
+    55     1.0120     VOLT     10 [BUS10       138.00]   1.0107     VOLT     11 [BUS11       138.00]
+    57     1.0149     VOLT     12 [BUS12       138.00]   1.0175     VOLT     13 [BUS13       138.00]
+    59     1.0149     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    61     1.0199     VOLT     16 [BUS16       69.000]   1.0174     VOLT     17 [BUS17       138.00]
+    63     0.0000     EFD      1[BUS1        69.000]1    2.6315     EFD      2[BUS2        69.000]1
+    65     0.0000     EFD      4[BUS4        69.000]1    2.8856     EFD      8[BUS8        69.000]1
+    67     0.0000     EFD     15[BUS15       69.000]1    0.0000     EFD     16[BUS16       69.000]1
+    69     0.0000     EFD     17[BUS17       138.00]1   2.00095E-03 PMEC     1[BUS1        69.000]1
+    71    0.67816     PMEC     2[BUS2        69.000]1    0.0000     PMEC     4[BUS4        69.000]1
+    73    0.67785     PMEC     8[BUS8        69.000]1   0.69476     PMEC    15[BUS15       69.000]1
+    75    0.69476     PMEC    16[BUS16       69.000]1   0.69476     PMEC    17[BUS17       138.00]1
+    77     1.0199     VCMD                               1.0118     EDROOP
+    79    0.19488     IMAG1                              1.0200     VREF1
+    81   -0.19914     QFILT                              1.0200     VFILT
+    83     1.0118     VIINT
+
+  5.0000 -0.16805       50.281     -0.10832       45.689       0.0000       0.0000
+     7     0.0000      4.38527E-04  0.11999      1.66257E-09  0.12006      8.00000E-02
+    13    8.00000E-02  8.00000E-02 -3.79167E-02 -2.50394E-03  5.26678E-02  1.89073E-02
+    19     0.0000       0.0000       0.0000     -9.60665E-06 -7.22767E-06   0.0000
+    25    1.97888E-06   0.0000       0.0000       0.0000     -8.78806E-06 -8.74991E-06
+    31   -8.65766E-06 -8.57463E-06 -8.62171E-06 -8.50808E-06 -8.25883E-06 -7.84572E-06
+    37   -8.35196E-06 -8.37753E-06 -8.43985E-06 -8.49977E-06 -8.49210E-06 -8.41222E-06
+    43   -8.63843E-06 -8.58898E-06 -8.50593E-06   1.0203       1.0202       1.0197
+    49     1.0202       1.0193       1.0147       1.0176       1.0201       1.0147
+    55     1.0122       1.0109       1.0151       1.0177       1.0151       1.0192
+    61     1.0201       1.0176       0.0000       2.6217       0.0000       2.8851
+    67     0.0000       0.0000       0.0000      2.00095E-03  0.67537       0.0000
+    73    0.67578      0.69476      0.69476      0.69476       1.0204       1.0126
+    79    0.18582       1.0200     -0.18967       1.0203       1.0126
+END_JOB reloadP
+BEGIN_JOB reloadF
+
+  50 HZ | 50 PERCENT WIND DISPATCH | FULL
+  17 BUSES | 18 MVA DIESEL EQUIVALENTS | 100 MVA SYSTEM
+
+ The Saved Case in file %TEMP%\wyt50_f_xfxe2r\case.sav was saved on TUE, DEC 29 2026  15:44
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     17     )    0.0000(     13     )
+                                                             0.00000(     17     )   0.00000(     17     )
+   1         0.0000(     11     )    0.0000(      5     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.0     20.0   -20.0
+
+  ITER       DELTAP      BUS         DELTAQ      BUS        DELTA/V/      BUS       DELTAANG      BUS
+   0         0.0000(     11     )    0.0000(      5     )
+                                                             0.00000(     12     )   0.00000(     13     )
+   1         0.0000(      5     )    0.0000(      7     )
+
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:      0.00 MW      0.00 Mvar      0.00 MVA at bus 2 [BUS2        69.000]
+ System total absolute mismatch:                    0.00 MVA
+
+ SWING BUS SUMMARY:
+   BUS#-SCT X-- NAME --X BASKV      PGEN     PMAX    PMIN      QGEN     QMAX    QMIN
+      1     BUS1        69.000       0.0     20.0   -20.0      -4.0     20.0   -20.0
+
+ Generator conversion completed using ZSORCE
+
+ 11 loads converted during this step
+
+ 11 of 11 loads converted
+ Diagonals = 17   Off-diagonals = 27   Maximum size = 46
+
+ 17 diagonal and 27 off-diagonal elements
+
+ ITER DELTAV/TOL X----------- AT BUS -----------X  REAL(DELTAV)  IMAG(DELTAV)
+    1     0.004       8     [BUS8        69.000]    0.4134E-07   -0.6807E-09
+
+ Reached tolerance in 1 iterations
+
+ Largest mismatch:     -0.00 MW     -0.00 Mvar      0.00 MVA at bus 1 [BUS1        69.000]
+ System total absolute mismatch:                    0.00 MVA
+ Out of file data--switch to terminal input mode
+
+ Generator models use:
+  CONS         1-    158
+  STATES       1-     39
+  VARS         1-    104
+  ICONS        1-     18
+
+ Compensator models use:
+  CONS       159-    160
+
+ Excitation System models use:
+  CONS       161-    196
+  STATES      40-     51
+  VARS       105-    108
+  ICONS       19-     22
+
+ Turbine Governor models use:
+  CONS       197-    216
+  STATES      52-     61
+  VARS       109-    134
+
+ Renewable Generator models use:
+  CONS       217-    248
+  STATES      62-     73
+  VARS       135-    146
+  ICONS       23-     25
+
+ Renewable Electrical models use:
+  CONS       249-    293
+  STATES      74-     79
+  VARS       147-    155
+  ICONS       26-     31
+
+
+ SUMMARY OF MODELS READ:
+
+ GENS:  GENTPJ1
+           2
+
+ COMPS: COMP
+           2
+
+ EXSYS: DC4B
+           2
+
+ GOVS:  DEGOV
+           2
+
+ REGEN: REGCA1           REGFMA1
+           1                1
+
+ REELC: REECA1
+           1
+
+ USER:  USRMDL
+           3
+
+ NEXT AVAILABLE ADDRESSES ARE:
+     CON   STATE     VAR    ICON
+     294      80     156      32
+
+ Compile models not supplied by PSSE and create user dll
+
+ Deleted all Plot Channels and reset Next Channel (NXTCHN) index to 1
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+        8     156      32
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       15     156      32
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       22     156      32
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       29     156      32
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       46     156      32
+
+ 17 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       63     173      49
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       70     173      49
+
+ 7 Output channels have been added
+
+
+ Next available addresses are:
+   CHANNEL    VAR    ICON
+       77     173      49
+
+ CHANNEL   77 WITH IDENTIFIER "VCMD" ADDED
+
+ CHANNEL   78 WITH IDENTIFIER "EDROOP" ADDED
+
+ CHANNEL   79 WITH IDENTIFIER "IMAG1" ADDED
+
+ CHANNEL   80 WITH IDENTIFIER "VREF1" ADDED
+
+ CHANNEL   81 WITH IDENTIFIER "QFILT" ADDED
+
+ CHANNEL   82 WITH IDENTIFIER "VFILT" ADDED
+
+ CHANNEL   83 WITH IDENTIFIER "VIINT" ADDED
+
+ 17 diagonal and 27 off-diagonal elements
+
+     PTI INTERACTIVE POWER SYSTEM SIMULATOR--PSS(R)E     TUE, DEC 29 2026  15:44
+  50 HZ | 50 PERCENT WIND DISPATCH | FULL
+  17 BUSES | 18 MVA DIESEL EQUIVALENTS | 100 MVA SYSTEM
+
+ Initial condition Load Flow used 1 iterations
+
+ ----------------------------- Machine initial condition -----------------------------
+   BUS#-SCT X-- NAME --X BASKV ID  ETERM   EFD    POWER    VARS   P.F.  ANGLE     ID      IQ
+      1     BUS1        69.000 1  1.0200 0.0000    0.00   -3.96 0.0000   0.00  -0.1939   0.0000
+      2     BUS2        69.000 1  1.0200 2.6329   12.00   -0.20 0.9999  50.32   0.4962   0.4255
+      4     BUS4        69.000 1  1.0200 0.0000    0.00    5.35 0.0000   0.06   0.5247  -0.0000
+      8     BUS8        69.000 1  1.0200 2.8903   12.00    1.92 0.9875  45.79   0.5317   0.3942
+     15     BUS15       69.000 1  1.0190 0.0000    8.00    0.00 1.0000   0.00  -0.0093   0.6830
+     16     BUS16       69.000 1  1.0199 0.0000    8.00    0.00 1.0000   0.00  -0.0086   0.6824
+     17     BUS17       138.00 1  1.0174 0.0000    8.00    0.00 1.0000   0.00  -0.0117   0.6840
+
+ Initial conditions suspect:
+      I   DSTATE(I)    STATE(I)     MODEL             STATE     BUS#-SCT X-- NAME --X BASKV  ID
+      21    1.0000       0.0000     WTBTB60            K+8        15     BUS15       69.000  1
+      30    1.0000       0.0000     WTBTB60            K+8        16     BUS16       69.000  1
+      39    1.0000       0.0000     WTBTB60            K+8        17     BUS17       138.00  1
+      62   0.25029E-04  0.20010E-02 REGFMA1            K           1     BUS1        69.000  1
+
+ Channel output file is "reloadF.out"
+
+ Channel output file is "reloadF.out"
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+ -0.0040  4.62814E-03 ANGL     1[BUS1        69.000]1    50.324     ANGL     2[BUS2        69.000]1
+     3    6.23832E-02 ANGL     4[BUS4        69.000]1    45.793     ANGL     8[BUS8        69.000]1
+     5     0.0000     ANGL    15[BUS15       69.000]1    0.0000     ANGL    16[BUS16       69.000]1
+     7     0.0000     ANGL    17[BUS17       138.00]1   4.00252E-04 POWR     1[BUS1        69.000]1
+     9    0.12000     POWR     2[BUS2        69.000]1   1.66256E-09 POWR     4[BUS4        69.000]1
+    11    0.12000     POWR     8[BUS8        69.000]1   8.00000E-02 POWR    15[BUS15       69.000]1
+    13    8.00000E-02 POWR    16[BUS16       69.000]1   8.00000E-02 POWR    17[BUS17       138.00]1
+    15   -3.95582E-02 VARS     1[BUS1        69.000]1  -1.98539E-03 VARS     2[BUS2        69.000]1
+    17    5.35196E-02 VARS     4[BUS4        69.000]1   1.91738E-02 VARS     8[BUS8        69.000]1
+    19     0.0000     VARS    15[BUS15       69.000]1    0.0000     VARS    16[BUS16       69.000]1
+    21     0.0000     VARS    17[BUS17       138.00]1    0.0000     SPD      1[BUS1        69.000]1
+    23     0.0000     SPD      2[BUS2        69.000]1    0.0000     SPD      4[BUS4        69.000]1
+    25     0.0000     SPD      8[BUS8        69.000]1    0.0000     SPD     15[BUS15       69.000]1
+    27     0.0000     SPD     16[BUS16       69.000]1    0.0000     SPD     17[BUS17       138.00]1
+    29     0.0000     FREQ      1 [BUS1        69.000]   0.0000     FREQ      2 [BUS2        69.000]
+    31     0.0000     FREQ      3 [BUS3        69.000]   0.0000     FREQ      4 [BUS4        69.000]
+    33     0.0000     FREQ      5 [BUS5        69.000]   0.0000     FREQ      6 [BUS6        138.00]
+    35     0.0000     FREQ      7 [BUS7        138.00]   0.0000     FREQ      8 [BUS8        69.000]
+    37     0.0000     FREQ      9 [BUS9        138.00]   0.0000     FREQ     10 [BUS10       138.00]
+    39     0.0000     FREQ     11 [BUS11       138.00]   0.0000     FREQ     12 [BUS12       138.00]
+    41     0.0000     FREQ     13 [BUS13       138.00]   0.0000     FREQ     14 [BUS14       138.00]
+    43     0.0000     FREQ     15 [BUS15       69.000]   0.0000     FREQ     16 [BUS16       69.000]
+    45     0.0000     FREQ     17 [BUS17       138.00]   1.0200     VOLT      1 [BUS1        69.000]
+    47     1.0200     VOLT      2 [BUS2        69.000]   1.0195     VOLT      3 [BUS3        69.000]
+    49     1.0200     VOLT      4 [BUS4        69.000]   1.0191     VOLT      5 [BUS5        69.000]
+    51     1.0145     VOLT      6 [BUS6        138.00]   1.0174     VOLT      7 [BUS7        138.00]
+    53     1.0200     VOLT      8 [BUS8        69.000]   1.0145     VOLT      9 [BUS9        138.00]
+    55     1.0120     VOLT     10 [BUS10       138.00]   1.0107     VOLT     11 [BUS11       138.00]
+    57     1.0149     VOLT     12 [BUS12       138.00]   1.0175     VOLT     13 [BUS13       138.00]
+    59     1.0149     VOLT     14 [BUS14       138.00]   1.0190     VOLT     15 [BUS15       69.000]
+    61     1.0199     VOLT     16 [BUS16       69.000]   1.0174     VOLT     17 [BUS17       138.00]
+    63     0.0000     EFD      1[BUS1        69.000]1    2.6329     EFD      2[BUS2        69.000]1
+    65     0.0000     EFD      4[BUS4        69.000]1    2.8903     EFD      8[BUS8        69.000]1
+    67     0.0000     EFD     15[BUS15       69.000]1    0.0000     EFD     16[BUS16       69.000]1
+    69     0.0000     EFD     17[BUS17       138.00]1   2.00095E-03 PMEC     1[BUS1        69.000]1
+    71    0.67532     PMEC     2[BUS2        69.000]1    0.0000     PMEC     4[BUS4        69.000]1
+    73    0.67554     PMEC     8[BUS8        69.000]1   0.69476     PMEC    15[BUS15       69.000]1
+    75    0.69476     PMEC    16[BUS16       69.000]1   0.69476     PMEC    17[BUS17       138.00]1
+    77     1.0200     VCMD                               1.0119     EDROOP
+    79    0.19392     IMAG1                              1.0200     VREF1
+    81   -0.19779     QFILT                              1.0200     VFILT
+    83     1.0119     VIINT
+
+  1.0000  4.57924E-03   50.324      6.23351E-02   45.793       0.0000       0.0000
+     7     0.0000      4.00190E-04  0.12000      1.66256E-09  0.12000      8.00000E-02
+    13    8.00000E-02  8.00000E-02 -3.95582E-02 -1.98537E-03  5.35196E-02  1.91738E-02
+    19     0.0000       0.0000       0.0000       0.0000     -3.29081E-08   0.0000
+    25   -3.15435E-08   0.0000       0.0000       0.0000     -1.88176E-10 -1.88197E-10
+    31   -1.83827E-10 -1.82784E-10 -1.83245E-10 -1.79355E-10 -1.69875E-10 -1.52470E-10
+    37   -1.74204E-10 -1.75289E-10 -1.77739E-10 -1.76976E-10 -1.83382E-10 -1.74509E-10
+    43   -1.85034E-10 -1.82782E-10 -1.80688E-10   1.0200       1.0200       1.0195
+    49     1.0200       1.0191       1.0145       1.0174       1.0200       1.0145
+    55     1.0120       1.0107       1.0149       1.0175       1.0149       1.0190
+    61     1.0199       1.0174       0.0000       2.6329       0.0000       2.8903
+    67     0.0000       0.0000       0.0000      2.00095E-03  0.67532       0.0000
+    73    0.67554      0.69476      0.69476      0.69476       1.0200       1.0119
+    79    0.19392       1.0200     -0.19779       1.0200       1.0119
+
+ *** Shunt " 1" at bus 14 [BUS14       138.00] (  0.0000,-0.20000E+06) added ***
+
+ Channel output file is "reloadF.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.0000  4.57924E-03 ANGL     1[BUS1        69.000]1    50.324     ANGL     2[BUS2        69.000]1
+     3    6.23351E-02 ANGL     4[BUS4        69.000]1    45.793     ANGL     8[BUS8        69.000]1
+     5     0.0000     ANGL    15[BUS15       69.000]1    0.0000     ANGL    16[BUS16       69.000]1
+     7     0.0000     ANGL    17[BUS17       138.00]1  -5.37480E-03 POWR     1[BUS1        69.000]1
+     9    0.11565     POWR     2[BUS2        69.000]1   1.79337E-10 POWR     4[BUS4        69.000]1
+    11    8.99534E-02 POWR     8[BUS8        69.000]1   5.53457E-03 POWR    15[BUS15       69.000]1
+    13    5.55533E-03 POWR    16[BUS16       69.000]1   3.04413E-03 POWR    17[BUS17       138.00]1
+    15    0.11025     VARS     1[BUS1        69.000]1   0.17631     VARS     2[BUS2        69.000]1
+    17    1.71430E-02 VARS     4[BUS4        69.000]1   0.20811     VARS     8[BUS8        69.000]1
+    19    2.87523E-03 VARS    15[BUS15       69.000]1   2.86914E-03 VARS    16[BUS16       69.000]1
+    21    3.60634E-03 VARS    17[BUS17       138.00]1    0.0000     SPD      1[BUS1        69.000]1
+    23   -3.29081E-08 SPD      2[BUS2        69.000]1    0.0000     SPD      4[BUS4        69.000]1
+    25   -3.15435E-08 SPD      8[BUS8        69.000]1    0.0000     SPD     15[BUS15       69.000]1
+    27     0.0000     SPD     16[BUS16       69.000]1    0.0000     SPD     17[BUS17       138.00]1
+    29   -1.88176E-10 FREQ      1 [BUS1        69.000] -1.88197E-10 FREQ      2 [BUS2        69.000]
+    31   -1.83827E-10 FREQ      3 [BUS3        69.000] -1.82784E-10 FREQ      4 [BUS4        69.000]
+    33   -1.83245E-10 FREQ      5 [BUS5        69.000] -1.79355E-10 FREQ      6 [BUS6        138.00]
+    35   -1.69875E-10 FREQ      7 [BUS7        138.00] -1.52470E-10 FREQ      8 [BUS8        69.000]
+    37   -1.74204E-10 FREQ      9 [BUS9        138.00] -1.75289E-10 FREQ     10 [BUS10       138.00]
+    39   -1.77739E-10 FREQ     11 [BUS11       138.00] -1.76976E-10 FREQ     12 [BUS12       138.00]
+    41   -1.83382E-10 FREQ     13 [BUS13       138.00] -1.74509E-10 FREQ     14 [BUS14       138.00]
+    43   -1.85034E-10 FREQ     15 [BUS15       69.000] -1.82782E-10 FREQ     16 [BUS16       69.000]
+    45   -1.80688E-10 FREQ     17 [BUS17       138.00]  0.36794     VOLT      1 [BUS1        69.000]
+    47    0.36407     VOLT      2 [BUS2        69.000]  0.34360     VOLT      3 [BUS3        69.000]
+    49    0.32672     VOLT      4 [BUS4        69.000]  0.32563     VOLT      5 [BUS5        69.000]
+    51    0.22856     VOLT      6 [BUS6        138.00]  0.29780     VOLT      7 [BUS7        138.00]
+    53    0.37681     VOLT      8 [BUS8        69.000]  0.23686     VOLT      9 [BUS9        138.00]
+    55    0.23416     VOLT     10 [BUS10       138.00]  0.23012     VOLT     11 [BUS11       138.00]
+    57    0.20395     VOLT     12 [BUS12       138.00]  0.17962     VOLT     13 [BUS13       138.00]
+    59    7.21801E-04 VOLT     14 [BUS14       138.00]  0.32495     VOLT     15 [BUS15       69.000]
+    61    0.32617     VOLT     16 [BUS16       69.000]  0.17873     VOLT     17 [BUS17       138.00]
+    63     0.0000     EFD      1[BUS1        69.000]1    2.6329     EFD      2[BUS2        69.000]1
+    65     0.0000     EFD      4[BUS4        69.000]1    2.8903     EFD      8[BUS8        69.000]1
+    67     0.0000     EFD     15[BUS15       69.000]1    0.0000     EFD     16[BUS16       69.000]1
+    69     0.0000     EFD     17[BUS17       138.00]1   2.00095E-03 PMEC     1[BUS1        69.000]1
+    71    0.67532     PMEC     2[BUS2        69.000]1    0.0000     PMEC     4[BUS4        69.000]1
+    73    0.67554     PMEC     8[BUS8        69.000]1   0.69476     PMEC    15[BUS15       69.000]1
+    75    0.69476     PMEC    16[BUS16       69.000]1   0.69476     PMEC    17[BUS17       138.00]1
+    77     1.0200     VCMD                               1.0119     EDROOP
+    79     1.5000     IMAG1                              1.0200     VREF1
+    81   -0.19779     QFILT                              1.0200     VFILT
+    83     1.0119     VIINT
+
+  1.1000  -1.9728       43.344      -5.7080       47.775       0.0000       0.0000
+     7     0.0000      8.00961E-03  7.63865E-02   0.0000      6.73767E-02  3.97525E-03
+    13    3.98872E-03  2.21680E-03  7.90051E-02  6.09720E-02  2.42770E-02  7.80048E-02
+    19    3.33300E-03  3.32904E-03  3.84922E-03 -1.90088E-03  1.62672E-04   0.0000
+    25    6.64558E-03   0.0000       0.0000       0.0000     -3.32751E-03 -3.34219E-03
+    31   -3.32275E-03 -3.24378E-03 -3.34506E-03 -3.52506E-03 -2.33851E-03 -9.88907E-04
+    37   -2.64922E-03 -2.82483E-03 -3.18780E-03 -3.64874E-03 -3.82866E-03 -3.09517E-03
+    43   -3.54107E-03 -3.41921E-03 -4.23028E-03  0.26470      0.25801      0.24381
+    49    0.23208      0.23104      0.16197      0.20035      0.24326      0.16208
+    55    0.16113      0.16058      0.14495      0.12654      4.99569E-04  0.23340
+    61    0.23419      0.13016       0.0000       2.1523       0.0000       2.0632
+    67     0.0000       0.0000       0.0000      2.00095E-03  0.75271       0.0000
+    73    0.67837      0.69476      0.69476      0.69476       1.0500       1.1500
+    79     1.5000       1.0200      0.40292      0.27000       1.1500
+
+ *** Shunt " 1" at bus 14 [BUS14       138.00] (  0.0000,-0.20000E+06) deleted ***
+
+ Channel output file is "reloadF.out"
+
+ 17 diagonal and 27 off-diagonal elements
+
+    TIME X- VALUE --X X--------- IDENTIFIER ---------X X- VALUE --X X--------- IDENTIFIER ---------X
+  1.1000  -1.9728     ANGL     1[BUS1        69.000]1    43.344     ANGL     2[BUS2        69.000]1
+     3    -5.7497     ANGL     4[BUS4        69.000]1    47.775     ANGL     8[BUS8        69.000]1
+     5     0.0000     ANGL    15[BUS15       69.000]1    0.0000     ANGL    16[BUS16       69.000]1
+     7     0.0000     ANGL    17[BUS17       138.00]1   0.14055     POWR     1[BUS1        69.000]1
+     9    8.99059E-02 POWR     2[BUS2        69.000]1   8.49252E-12 POWR     4[BUS4        69.000]1
+    11    0.16531     POWR     8[BUS8        69.000]1   1.46666E-02 POWR    15[BUS15       69.000]1
+    13    1.46584E-02 POWR    16[BUS16       69.000]1   1.44648E-02 POWR    17[BUS17       138.00]1
+    15    0.22234     VARS     1[BUS1        69.000]1  -0.17042     VARS     2[BUS2        69.000]1
+    17    8.99701E-02 VARS     4[BUS4        69.000]1  -0.11619     VARS     8[BUS8        69.000]1
+    19    1.94372E-04 VARS    15[BUS15       69.000]1   1.96769E-04 VARS    16[BUS16       69.000]1
+    21    2.53617E-04 VARS    17[BUS17       138.00]1  -1.90088E-03 SPD      1[BUS1        69.000]1
+    23    1.62672E-04 SPD      2[BUS2        69.000]1    0.0000     SPD      4[BUS4        69.000]1
+    25    6.64558E-03 SPD      8[BUS8        69.000]1    0.0000     SPD     15[BUS15       69.000]1
+    27     0.0000     SPD     16[BUS16       69.000]1    0.0000     SPD     17[BUS17       138.00]1
+    29   -3.32751E-03 FREQ      1 [BUS1        69.000] -3.34219E-03 FREQ      2 [BUS2        69.000]
+    31   -3.32275E-03 FREQ      3 [BUS3        69.000] -3.24378E-03 FREQ      4 [BUS4        69.000]
+    33   -3.34506E-03 FREQ      5 [BUS5        69.000] -3.52506E-03 FREQ      6 [BUS6        138.00]
+    35   -2.33851E-03 FREQ      7 [BUS7        138.00] -9.88907E-04 FREQ      8 [BUS8        69.000]
+    37   -2.64922E-03 FREQ      9 [BUS9        138.00] -2.82483E-03 FREQ     10 [BUS10       138.00]
+    39   -3.18780E-03 FREQ     11 [BUS11       138.00] -3.64874E-03 FREQ     12 [BUS12       138.00]
+    41   -3.82866E-03 FREQ     13 [BUS13       138.00] -3.09517E-03 FREQ     14 [BUS14       138.00]
+    43   -3.54107E-03 FREQ     15 [BUS15       69.000] -3.41921E-03 FREQ     16 [BUS16       69.000]
+    45   -4.23028E-03 FREQ     17 [BUS17       138.00]  0.87679     VOLT      1 [BUS1        69.000]
+    47    0.86395     VOLT      2 [BUS2        69.000]  0.86147     VOLT      3 [BUS3        69.000]
+    49    0.86007     VOLT      4 [BUS4        69.000]  0.86048     VOLT      5 [BUS5        69.000]
+    51    0.84959     VOLT      6 [BUS6        138.00]  0.84035     VOLT      7 [BUS7        138.00]
+    53    0.81900     VOLT      8 [BUS8        69.000]  0.84376     VOLT      9 [BUS9        138.00]
+    55    0.84257     VOLT     10 [BUS10       138.00]  0.84376     VOLT     11 [BUS11       138.00]
+    57    0.84856     VOLT     12 [BUS12       138.00]  0.84864     VOLT     13 [BUS13       138.00]
+    59    0.84502     VOLT     14 [BUS14       138.00]  0.86113     VOLT     15 [BUS15       69.000]
+    61    0.86065     VOLT     16 [BUS16       69.000]  0.84928     VOLT     17 [BUS17       138.00]
+    63     0.0000     EFD      1[BUS1        69.000]1    2.1523     EFD      2[BUS2        69.000]1
+    65     0.0000     EFD      4[BUS4        69.000]1    2.0632     EFD      8[BUS8        69.000]1
+    67     0.0000     EFD     15[BUS15       69.000]1    0.0000     EFD     16[BUS16       69.000]1
+    69     0.0000     EFD     17[BUS17       138.00]1   2.00095E-03 PMEC     1[BUS1        69.000]1
+    71    0.75271     PMEC     2[BUS2        69.000]1    0.0000     PMEC     4[BUS4        69.000]1
+    73    0.67837     PMEC     8[BUS8        69.000]1   0.69476     PMEC    15[BUS15       69.000]1
+    75    0.69476     PMEC    16[BUS16       69.000]1   0.69476     PMEC    17[BUS17       138.00]1
+    77     1.0500     VCMD                               1.1500     EDROOP
+    79     1.5000     IMAG1                              1.0200     VREF1
+    81    0.40292     QFILT                             0.27000     VFILT
+    83     1.1500     VIINT
+
+  5.0000  -36.981       24.826      -36.614       14.666       0.0000       0.0000
+     7     0.0000      4.25711E-04  0.12089      1.31105E-26  0.12583      7.99999E-02
+    13    7.99999E-02  7.99999E-02  0.17997     -4.00764E-02 -0.10806      1.59834E-03
+    19     0.0000       0.0000       0.0000     -4.76898E-05 -1.65308E-05   0.0000
+    25    1.62834E-04   0.0000       0.0000       0.0000     -1.06961E-04 -1.07088E-04
+    31   -1.02930E-04 -9.94460E-05 -1.00920E-04 -9.38767E-05 -8.06712E-05 -5.59011E-05
+    37   -8.63394E-05 -8.77077E-05 -9.07754E-05 -9.32515E-05 -9.27177E-05 -8.91505E-05
+    43   -1.00635E-04 -9.92141E-05 -9.24961E-05   1.0442       1.0370       1.0322
+    49     1.0292       1.0313       1.0249       1.0251       1.0252       1.0231
+    55     1.0209       1.0203       1.0252       1.0276       1.0242       1.0312
+    61     1.0291       1.0276       0.0000       2.3926       0.0000       2.5480
+    67     0.0000       0.0000       0.0000      2.00095E-03  0.70232       0.0000
+    73    0.68830      0.69476      0.69476      0.69476       1.0446       1.0802
+    79    0.86172       1.0200      0.89985       1.0442       1.0802
+END_JOB reloadF

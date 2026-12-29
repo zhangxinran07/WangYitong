@@ -73,6 +73,10 @@ def extra():
     batch('litExtra',jobs)
 
 if __name__=='__main__':
+    if '--legacy-60' not in sys.argv:
+        from run_grid import main as grid_main
+        grid_main()
+        sys.exit(0)
     main()
     saved_check()
     extra()
